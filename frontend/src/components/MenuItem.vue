@@ -4,15 +4,6 @@ import { ref } from 'vue';
 const props = defineProps(['id', 'name', 'description', 'price', 'isVegan', 'isGlutenFree', 'imageUrl', 'nutritionInfo'])
 
 let showNutritionalInfo = ref(false)
-let isWaiterCalled = ref(false)
-
-let callWaiter = () => {
-  isWaiterCalled.value = true
-  setTimeout(() => {
-    isWaiterCalled.value = false
-  }, 5000)
-}
-
 </script>
 
 <template>
@@ -36,11 +27,6 @@ let callWaiter = () => {
       <p>Carbs: {{ props.nutritionInfo.carbs }}g</p>
       <p>Fat: {{ props.nutritionInfo.fat }}g</p>
       <p>Allergens: {{ props.nutritionInfo.allergens }}</p>
-    </div>
-
-    <div>
-      <button @click="callWaiter">Call Waiter</button>
-      <p v-if="isWaiterCalled">Waiter is on the way!</p>
     </div>
   </div>
 
