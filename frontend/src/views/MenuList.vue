@@ -38,6 +38,11 @@
                 </div>
             </div>
         </div>
+
+        <div class="waiter-call">
+            <button @click="callWaiter">Call Waiter</button>
+            <p v-if="waiterCalled" class="waiter-message">A waiter is on the way to assist you!</p>
+        </div>
     </div>
 </template>
 
@@ -75,7 +80,16 @@ export default {
             });
         };
 
-        return { filters, menuItems, filteredMenu, toggleNutrition };
+        const waiterCalled = ref(false);
+
+        const callWaiter = () => {
+            waiterCalled.value = true;
+            setTimeout(() => {
+                waiterCalled.value = false;
+            }, 5000); // Message disappears after 5 seconds
+        };
+
+        return { filters, menuItems, filteredMenu, toggleNutrition, waiterCalled, callWaiter };
     }
 };
 </script>
@@ -106,5 +120,15 @@ export default {
     background-color: #f9f9f9;
     padding: 10px;
     border-radius: 5px;
+}
+
+.waiter-call {
+    margin-top: 20px;
+}
+
+.waiter-message {
+    color: green;
+    font-weight: bold;
+    margin-top: 10px;
 }
 </style>
