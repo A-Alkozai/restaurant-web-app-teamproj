@@ -1,8 +1,14 @@
+import './assets/main.css'
+
 import { createApp } from 'vue'
+import { createPinia } from 'pinia'
 
 import App from './App.vue'
-import MenuList from './views/MenuList.vue'
+import router from './router'
 
 const app = createApp(App)
-app.component('menu-list', MenuList)
+
+app.use(createPinia())
+app.use(router)
+
 app.mount('#app')
