@@ -1,9 +1,35 @@
 <script setup>
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
 
 const props = defineProps(['id', 'name', 'description', 'price', 'isVegan', 'isGlutenFree', 'imageUrl', 'nutritionInfo'])
 
 let showNutritionalInfo = ref(false)
+
+const router = useRouter();
+
+function addToCart(){
+  const cartItem ={
+    id: props.id,
+    name: props.name,
+    price: props.price,
+    quantity: 1,
+  };
+
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const existingItem = cart.find(item => item.id === props.id);
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push(cartItem);
+  }
+
+  localStorage.setItem('cart', JSON.stringify(cart));
+
+  // Navigate to the cart page after adding to the cart
+  router.push('/cart');
+}
+
 </script>
 
 <template>
@@ -28,8 +54,8 @@ let showNutritionalInfo = ref(false)
       <p>Fat: {{ props.nutritionInfo.fat }}g</p>
       <p>Allergens: {{ props.nutritionInfo.allergens }}</p>
     </div>
+    <button @click="addToCart">Add to Cart</button>
   </div>
-
 </template>
 
 <style scoped>

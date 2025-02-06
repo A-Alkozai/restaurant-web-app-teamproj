@@ -5,8 +5,9 @@ import { RouterLink, RouterView } from 'vue-router'
 <template>
   <h1>Restaurant app</h1>
   <nav>
-    <RouterLink to="/">Home</RouterLink>
-    <RouterLink to="/menu">Menu</RouterLink>
+    <RouterLink to="/">Home </RouterLink>
+    <RouterLink to="/menu">Menu </RouterLink>
+    <RouterLink to ="/cart">Cart </RouterLink>
   </nav>
 
   <RouterView />
