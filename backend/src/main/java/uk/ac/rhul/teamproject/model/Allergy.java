@@ -1,10 +1,10 @@
 package uk.ac.rhul.teamproject.model;
 
 /**
-  * This class catergories menu items into different allergy groups.
-  */
+ * This class catergories menu items into different allergy groups.
+ */
 public enum Allergy {
-    
-  MILK, PEANUT;
+
+  MILK, EGGS, FISH, SHELLFISH, TREE_NUTS, PEANUTS, WHEAT, SOYBEANS;
 
 }
