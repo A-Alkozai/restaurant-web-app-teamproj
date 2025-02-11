@@ -35,8 +35,7 @@ function addToCart(){
 <template>
   <div class="card">
     <img :src="props.imageUrl" alt="">
-    <p>{{ props.id }}</p>
-    <p>{{ props.name }}</p>
+    <h2 class="name">{{ props.name }}</h2>
     <p>{{ props.description }}</p>
     <p>
       <span v-if="isVegan">Vegan</span>
@@ -62,6 +61,10 @@ function addToCart(){
 .card {
   margin: 1rem;
   width: 300px;
+}
+
+.name {
+  text-decoration: underline;
 }
 
 </style>
