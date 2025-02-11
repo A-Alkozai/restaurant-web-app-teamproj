@@ -7,10 +7,61 @@ const filters = ref({
 });
 
 const menuItems = ref([
-  { id: 1, name: "Margherita Pizza", description: "Classic pizza with fresh tomatoes and basil.", price: 12.99, isVegan: false, isGlutenFree: false, imageUrl: "https://placehold.co/300x300", nutritionInfo: { calories: 300, protein: 12, carbs: 40, fat: 10, allergens: "Dairy, Gluten" } },
-  { id: 2, name: "Spaghetti Carbonara", description: "Pasta with creamy sauce and pancetta.", price: 14.99, isVegan: false, isGlutenFree: false, imageUrl: "https://placehold.co/300x300", nutritionInfo: { calories: 450, protein: 15, carbs: 55, fat: 18, allergens: "Eggs, Dairy, Gluten" } },
-  { id: 3, name: "Caesar Salad", description: "Crispy romaine lettuce with Caesar dressing.", price: 9.99, isVegan: true, isGlutenFree: true, imageUrl: "https://placehold.co/300x300", nutritionInfo: { calories: 200, protein: 8, carbs: 10, fat: 15, allergens: "Eggs, Fish" } },
-  { id: 4, name: "Grilled Salmon", description: "Salmon fillet with lemon butter sauce.", price: 18.99, isVegan: false, isGlutenFree: true, imageUrl: "https://placehold.co/300x300", nutritionInfo: { calories: 350, protein: 30, carbs: 5, fat: 20, allergens: "Fish, Dairy" } }
+  { 
+    id: 1,
+    name: "Tacos al Pastor",
+    description: "Three corn tortillas filled with marinated pork, pineapple, onions, and cilantro. Served with salsa.",
+    price: 12.99,
+    isVegan: false,
+    isGlutenFree: false,
+    imageUrl: "https://placehold.co/300x300",
+    nutritionInfo: { calories: 550, protein: 35, carbs: 60, fat: 20 },
+    allergens: "Soy, may contain Gluten"
+  },
+  { 
+    id: 2,
+    name: "Enchiladas Verdes",
+    description: "Three corn tortillas rolled with shredded chicken, covered in green tomatillo sauce, melted cheese, and sour cream. Served with rice and beans.",
+    price: 14.99,
+    isVegan: false,
+    isGlutenFree: false,
+    imageUrl: "https://placehold.co/300x300",
+    nutritionInfo: { calories: 700, protein: 40, carbs: 75, fat: 30 },
+    allergens: "Dairy, may contain Gluten"
+  },
+  { 
+    id: 3,
+    name: "Chilles Rellenos",
+    description: "Poblano peppers stuffed with cheese, battered, and fried. Served with tomato sauce, rice, and beans.",
+    price: 15.99,
+    isVegan: true,
+    isGlutenFree: false,
+    imageUrl: "https://placehold.co/300x300",
+    nutritionInfo: { calories: 650, protein: 25, carbs: 50, fat: 35 },
+    allergens: "Dairy, Eggs, Gluten"
+  },
+  { 
+    id: 4,
+    name: "Carne Asada",
+    description: "Grilled marinated steak, served with guacamole, rice, beans, and warm tortillas.",
+    price: 18.99,
+    isVegan: false,
+    isGlutenFree: true,
+    imageUrl: "https://placehold.co/300x300",
+    nutritionInfo: { calories: 800, protein: 50, carbs: 70, fat: 40 },
+    allergens: "Soy"
+  },
+  { 
+    id: 5,
+    name: "Tamales",
+    description: "Two steamed corn masa tamales filled with chicken or pork, wrapped in corn husks. Served with salsa.",
+    price: 10.99,
+    isVegan: false,
+    isGlutenFree: true,
+    imageUrl: "https://placehold.co/300x300",
+    nutritionInfo: { calories: 500, protein: 20, carbs: 60, fat: 15 },
+    allergens: "Soy"
+  }
 ]);
 
 const filteredMenu = computed(() => {

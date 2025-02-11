@@ -61,5 +61,7 @@ function addToCart(){
 <style scoped>
 .card {
   margin: 1rem;
+  width: 300px;
 }
+
 </style>
