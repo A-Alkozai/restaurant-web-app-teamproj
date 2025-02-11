@@ -15,8 +15,7 @@ const menuItems = ref([
     isVegan: false,
     isGlutenFree: false,
     imageUrl: "https://placehold.co/300x300",
-    nutritionInfo: { calories: 550, protein: 35, carbs: 60, fat: 20 },
-    allergens: "Soy, may contain Gluten"
+    nutritionInfo: { calories: 550, protein: 35, carbs: 60, fat: 20, allergens: "Soy, may contain Gluten" }
   },
   { 
     id: 2,
@@ -26,8 +25,7 @@ const menuItems = ref([
     isVegan: false,
     isGlutenFree: false,
     imageUrl: "https://placehold.co/300x300",
-    nutritionInfo: { calories: 700, protein: 40, carbs: 75, fat: 30 },
-    allergens: "Dairy, may contain Gluten"
+    nutritionInfo: { calories: 700, protein: 40, carbs: 75, fat: 30, allergens: "Dairy, may contain Gluten" }
   },
   { 
     id: 3,
@@ -37,8 +35,7 @@ const menuItems = ref([
     isVegan: true,
     isGlutenFree: false,
     imageUrl: "https://placehold.co/300x300",
-    nutritionInfo: { calories: 650, protein: 25, carbs: 50, fat: 35 },
-    allergens: "Dairy, Eggs, Gluten"
+    nutritionInfo: { calories: 650, protein: 25, carbs: 50, fat: 35, allergens: "Dairy, Eggs, Gluten" }
   },
   { 
     id: 4,
@@ -48,8 +45,7 @@ const menuItems = ref([
     isVegan: false,
     isGlutenFree: true,
     imageUrl: "https://placehold.co/300x300",
-    nutritionInfo: { calories: 800, protein: 50, carbs: 70, fat: 40 },
-    allergens: "Soy"
+    nutritionInfo: { calories: 800, protein: 50, carbs: 70, fat: 40, allergens: "Soy" }
   },
   { 
     id: 5,
@@ -59,8 +55,7 @@ const menuItems = ref([
     isVegan: false,
     isGlutenFree: true,
     imageUrl: "https://placehold.co/300x300",
-    nutritionInfo: { calories: 500, protein: 20, carbs: 60, fat: 15 },
-    allergens: "Soy"
+    nutritionInfo: { calories: 500, protein: 20, carbs: 60, fat: 15, allergens: "Soy" }
   }
 ]);
 
