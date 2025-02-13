@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import MenuItem from './MenuItem.vue';
+
 const filters = ref({
   vegan: false,
   glutenFree: false
@@ -66,33 +67,67 @@ const filteredMenu = computed(() => {
     return true;
   });
 });
-
 </script>
 
 <template>
-  <h1>Menu List</h1>
-  <div class="filters">
-    <label>
-      <input type="checkbox" v-model="filters.vegan">
-      Vegan
-    </label>
-    <label>
-      <input type="checkbox" v-model="filters.glutenFree">
-      Gluten-Free
-    </label>
-  </div>
-  <div class="cardContainer">
-    <MenuItem v-for="item in filteredMenu" :id="item.id" :name="item.name" :description="item.description"
-      :price="item.price" :is-vegan="item.isVegan" :is-gluten-free="item.isGlutenFree" :image-url="item.imageUrl"
-      :nutrition-info="item.nutritionInfo" />
+  <div class="menu-container">
+    <h1 class="menu-title">Our Menu</h1>
+    
+    <div class="filter-container">
+      <label class="filter-toggle">
+        <input type="checkbox" v-model="filters.vegan">
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">Vegan</span>
+      </label>
+      
+      <label class="filter-toggle">
+        <input type="checkbox" v-model="filters.glutenFree">
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">Gluten Free</span>
+      </label>
+    </div>
 
+    <div class="card-container">
+      <MenuItem 
+        v-for="item in filteredMenu" 
+        :key="item.id"
+        :id="item.id"
+        :name="item.name"
+        :description="item.description"
+        :price="item.price"
+        :is-vegan="item.isVegan"
+        :is-gluten-free="item.isGlutenFree"
+        :image-url="item.imageUrl"
+        :nutrition-info="item.nutritionInfo"
+      />
+    </div>
   </div>
 </template>
 
 <style scoped>
-.cardContainer {
+.menu-container {
+  padding: 2rem 0;
+}
+
+.menu-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--primary);
+}
+
+.filter-container {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 0 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 </style>
