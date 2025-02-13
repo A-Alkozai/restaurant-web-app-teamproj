@@ -41,10 +41,6 @@ function addToCart() {
   <div class="menu-card">
     <div class="card-image">
       <img :src="props.imageUrl" :alt="props.name" class="food-image">
-      <div class="diet-badges">
-        <span v-if="props.isVegan" class="badge vegan">Vegan</span>
-        <span v-if="props.isGlutenFree" class="badge gluten-free">Gluten Free</span>
-      </div>
     </div>
     
     <div class="card-content">
