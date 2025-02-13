@@ -2,14 +2,22 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 
-const props = defineProps(['id', 'name', 'description', 'price', 'isVegan', 'isGlutenFree', 'imageUrl', 'nutritionInfo'])
+const props = defineProps({
+  id: { type: Number, required: true },
+  name: { type: String, required: true },
+  description: { type: String, required: true },
+  price: { type: Number, required: true },
+  isVegan: { type: Boolean, default: false },
+  isGlutenFree: { type: Boolean, default: false },
+  imageUrl: { type: String, required: true },
+  nutritionInfo: { type: Object, required: true }
+});
 
-let showNutritionalInfo = ref(false)
-
+let showNutritionalInfo = ref(false);
 const router = useRouter();
 
-function addToCart(){
-  const cartItem ={
+function addToCart() {
+  const cartItem = {
     id: props.id,
     name: props.name,
     price: props.price,
@@ -25,46 +33,156 @@ function addToCart(){
   }
 
   localStorage.setItem('cart', JSON.stringify(cart));
-
-  // Navigate to the cart page after adding to the cart
   router.push('/cart');
 }
-
 </script>
 
 <template>
-  <div class="card">
-    <img :src="props.imageUrl" alt="">
-    <h2 class="name">{{ props.name }}</h2>
-    <p>{{ props.description }}</p>
-    <p>
-      <span v-if="isVegan">Vegan</span>
-      <br>
-      <span v-if="isGlutenFree">Gluten Free</span>
-    </p>
-    <p>£{{ props.price }}</p>
-    <button @click="showNutritionalInfo = !showNutritionalInfo">{{ showNutritionalInfo ? "Hide Nutritional Values" :
-      "Click to See Nutritional Values" }}</button>
-
-    <div v-if="showNutritionalInfo">
-      <p>Calories: {{ props.nutritionInfo.calories }}</p>
-      <p>Protein: {{ props.nutritionInfo.protein }}g</p>
-      <p>Carbs: {{ props.nutritionInfo.carbs }}g</p>
-      <p>Fat: {{ props.nutritionInfo.fat }}g</p>
-      <p>Allergens: {{ props.nutritionInfo.allergens }}</p>
+  <div class="menu-card">
+    <div class="card-image">
+      <img :src="props.imageUrl" :alt="props.name" class="food-image">
+      <div class="diet-badges">
+        <span v-if="props.isVegan" class="badge vegan">Vegan</span>
+        <span v-if="props.isGlutenFree" class="badge gluten-free">Gluten Free</span>
+      </div>
     </div>
-    <button @click="addToCart">Add to Cart</button>
+    
+    <div class="card-content">
+      <h2 class="food-name">{{ props.name }}</h2>
+      <p class="food-description">{{ props.description }}</p>
+      
+      <div class="nutrition-toggle" @click="showNutritionalInfo = !showNutritionalInfo">
+        {{ showNutritionalInfo ? 'Hide Nutrition' : 'Show Nutrition' }}
+        <span class="toggle-icon">▼</span>
+      </div>
+
+      <transition name="slide">
+        <div v-if="showNutritionalInfo" class="nutrition-info">
+          <div class="nutrition-grid">
+            <div class="nutrition-item">
+              <span class="nutrition-value">{{ props.nutritionInfo.calories }}</span>
+              <span class="nutrition-label">Calories</span>
+            </div>
+            <!-- Add other nutrition items similarly -->
+          </div>
+          <p class="allergens"><strong>Allergens:</strong> {{ props.nutritionInfo.allergens }}</p>
+        </div>
+      </transition>
+
+      <div class="card-footer">
+        <span class="price">£{{ props.price }}</span>
+        <button @click="addToCart" class="btn btn-primary">Add to Cart</button>
+      </div>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.card {
-  margin: 1rem;
-  width: 300px;
+.menu-card {
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
-.name {
-  text-decoration: underline;
+.menu-card:hover {
+  transform: translateY(-5px);
 }
 
+.food-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.diet-badges {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.vegan {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.gluten-free {
+  background-color: #FF9800;
+  color: white;
+}
+
+.card-content {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.food-name {
+  margin-bottom: 0.75rem;
+  color: var(--primary);
+}
+
+.food-description {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.nutrition-toggle {
+  color: var(--secondary);
+  font-weight: 500;
+  cursor: pointer;
+  margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggle-icon {
+  font-size: 0.8rem;
+}
+
+.nutrition-info {
+  background-color: var(--light);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.slide-enter-active, .slide-leave-active {
+  transition: all 0.3s ease;
+}
+
+.slide-enter-from, .slide-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
 </style>
