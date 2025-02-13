@@ -1,0 +1,15 @@
+package uk.ac.rhul.teamproject;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+/**
+ * Default generated spring boot main class.
+ */
+
+@SpringBootApplication
+public class TeamProjectApplication {
+  public static void main(String[] args) {
+    SpringApplication.run(TeamProjectApplication.class, args);
+  }
+}
