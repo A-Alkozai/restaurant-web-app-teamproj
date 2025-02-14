@@ -1,14 +1,43 @@
 package uk.ac.rhul.teamproject.model;
 
-import java.util.List;
-
 /**
- * This class receives and updates menu items involved in a draft order
- *
+ * This class is for an order draft.
  */
 public class DraftOrder {
   private double totalPrice;
   private int id;
-  private List<BaseItem> addedItems;
+  private String addedItems;
   private int storeId;
+
+  public double getTotalPrice() {
+    return totalPrice;
+  }
+
+  public void setTotalPrice(double totalPrice) {
+    this.totalPrice = totalPrice;
+  }
+
+  public int getId() {
+    return id;
+  }
+
+  public void setId(int id) {
+    this.id = id;
+  }
+
+  public String getAddedItems() {
+    return addedItems;
+  }
+
+  public void setAddedItems(String addedItems) {
+    this.addedItems = addedItems;
+  }
+
+  public int getStoreId() {
+    return storeId;
+  }
+
+  public void setStoreId(int storeId) {
+    this.storeId = storeId;
+  }
 }
