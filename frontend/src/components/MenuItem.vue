@@ -33,8 +33,6 @@ function addToCart() {
   }
 
   localStorage.setItem('cart', JSON.stringify(cart));
-  router.push('/cart');
-}
 </script>
 
 <template>
@@ -42,11 +40,11 @@ function addToCart() {
     <div class="card-image">
       <img :src="props.imageUrl" :alt="props.name" class="food-image">
     </div>
-    
+
     <div class="card-content">
       <h2 class="food-name">{{ props.name }}</h2>
       <p class="food-description">{{ props.description }}</p>
-      
+
       <div class="nutrition-toggle" @click="showNutritionalInfo = !showNutritionalInfo">
         {{ showNutritionalInfo ? 'Hide Nutrition' : 'Show Nutrition' }}
         <span class="toggle-icon">▼</span>
@@ -173,11 +171,13 @@ function addToCart() {
   color: var(--primary);
 }
 
-.slide-enter-active, .slide-leave-active {
+.slide-enter-active,
+.slide-leave-active {
   transition: all 0.3s ease;
 }
 
-.slide-enter-from, .slide-leave-to {
+.slide-enter-from,
+.slide-leave-to {
   opacity: 0;
   transform: translateY(-10px);
 }
