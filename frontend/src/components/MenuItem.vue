@@ -33,6 +33,7 @@ function addToCart() {
   }
 
   localStorage.setItem('cart', JSON.stringify(cart));
+}
 </script>
 
 <template>
