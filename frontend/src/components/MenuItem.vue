@@ -10,7 +10,10 @@ const props = defineProps({
   isVegan: { type: Boolean, default: false },
   isGlutenFree: { type: Boolean, default: false },
   imageUrl: { type: String, required: true },
-  nutritionInfo: { type: Object, required: true }
+  calories: { type: Number, required: true },
+  protein: { type: Number, required: true },
+  carbs: { type: Number, required: true },
+  fat: { type: Number, required: true }
 });
 
 let showNutritionalInfo = ref(false);
@@ -33,6 +36,7 @@ function addToCart() {
   }
 
   localStorage.setItem('cart', JSON.stringify(cart));
+}
 </script>
 
 <template>
@@ -54,12 +58,27 @@ function addToCart() {
         <div v-if="showNutritionalInfo" class="nutrition-info">
           <div class="nutrition-grid">
             <div class="nutrition-item">
-              <span class="nutrition-value">{{ props.nutritionInfo.calories }}</span>
-              <span class="nutrition-label">Calories</span>
+              <span class="nutrition-label">Calories: </span>
+              <span class="nutrition-value">{{ props.calories }}</span>
+              <span class="nutrition-label"> Kcal</span>
             </div>
-            <!-- Add other nutrition items similarly -->
+            <div class="nutrition-item">
+              <span class="nutrition-label">Protein: </span>
+              <span class="nutrition-value">{{ props.protein }}</span>
+              <span class="nutrition-label">g</span>
+            </div>
+            <div class="nutrition-item">
+              <span class="nutrition-label">Carbs: </span>
+              <span class="nutrition-value">{{ props.carbs }}</span>
+              <span class="nutrition-label">g</span>
+            </div>
+            <div class="nutrition-item">
+              <span class="nutrition-label">Fat: </span>
+              <span class="nutrition-value">{{ props.fat }}</span>
+              <span class="nutrition-label">g</span>
+            </div>
           </div>
-          <p class="allergens"><strong>Allergens:</strong> {{ props.nutritionInfo.allergens }}</p>
+          <!-- <p class="allergens"><strong>Allergens:</strong> {{ props.nutritionInfo.allergens }}</p> -->
         </div>
       </transition>
 
