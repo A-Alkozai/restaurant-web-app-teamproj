@@ -9,12 +9,24 @@ public class DraftOrder {
   private String addedItems;
   private int storeId;
 
+
+  public DraftOrder(double totalPrice, int id, String addedItems, int storeId) {
+    this.totalPrice = totalPrice;
+    this.id = id;
+    this.addedItems = addedItems;
+    this.storeId = storeId;
+  }
+
   public double getTotalPrice() {
     return totalPrice;
   }
 
   public void setTotalPrice(double totalPrice) {
     this.totalPrice = totalPrice;
+  }
+
+  public DraftOrder() {
+
   }
 
   public int getId() {
