@@ -49,7 +49,8 @@ function addToCart() {
     <div class="card-content">
       <h2 class="food-name">{{ props.name }}</h2>
       <p class="food-description">{{ props.description }}</p>
-
+      <p v-if="props.isVegan"><strong>Vegan</strong></p>
+      <p v-if="props.isGlutenFree"><strong>Gluten-Free</strong></p>
       <div class="nutrition-toggle" @click="showNutritionalInfo = !showNutritionalInfo">
         {{ showNutritionalInfo ? 'Hide Nutrition' : 'Show Nutrition' }}
         <span class="toggle-icon">▼</span>
