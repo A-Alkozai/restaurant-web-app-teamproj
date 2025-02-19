@@ -9,7 +9,21 @@ public class DraftOrder {
   private String addedItems;
   private int storeId;
 
+  /**
+   * constructor.
+   */
+  public DraftOrder() {
 
+  }
+
+  /**
+   * Constructor for DraftOrder.
+   *
+   * @param totalPrice the total price of the order
+   * @param id order id
+   * @param addedItems items added into the order
+   * @param storeId id store
+   */
   public DraftOrder(double totalPrice, int id, String addedItems, int storeId) {
     this.totalPrice = totalPrice;
     this.id = id;
@@ -23,10 +37,6 @@ public class DraftOrder {
 
   public void setTotalPrice(double totalPrice) {
     this.totalPrice = totalPrice;
-  }
-
-  public DraftOrder() {
-
   }
 
   public int getId() {
