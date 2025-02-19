@@ -63,6 +63,7 @@ const filteredMenu = computed(() => {
         :protein="item.protein"
         :carbs="item.carbs"
         :fat="item.fat"
+        :allergens="item.allergies"
       />
     </div>
   </div>

@@ -13,7 +13,8 @@ const props = defineProps({
   calories: { type: Number, required: true },
   protein: { type: Number, required: true },
   carbs: { type: Number, required: true },
-  fat: { type: Number, required: true }
+  fat: { type: Number, required: true },
+  allergens: { type: Array, required: true }
 });
 
 let showNutritionalInfo = ref(false);
@@ -78,7 +79,7 @@ function addToCart() {
               <span class="nutrition-label">g</span>
             </div>
           </div>
-          <!-- <p class="allergens"><strong>Allergens:</strong> {{ props.nutritionInfo.allergens }}</p> -->
+          <span> <strong>Allergens: </strong> {{ props.allergens.join(', ') }} </span>
         </div>
       </transition>
 
