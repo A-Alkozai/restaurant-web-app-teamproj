@@ -14,7 +14,8 @@ const props = defineProps({
   protein: { type: Number, required: true },
   carbs: { type: Number, required: true },
   fat: { type: Number, required: true },
-  allergens: { type: Array, required: true }
+  allergens: { type: Array, required: true },
+  category: { type: String, required: true}
 });
 
 let showNutritionalInfo = ref(false);
@@ -48,6 +49,7 @@ function addToCart() {
 
     <div class="card-content">
       <h2 class="food-name">{{ props.name }}</h2>
+      <p class="category">{{ props.category }}</p>
       <p class="food-description">{{ props.description }}</p>
       <p v-if="props.isVegan"><strong>Vegan</strong></p>
       <p v-if="props.isGlutenFree"><strong>Gluten-Free</strong></p>
@@ -201,5 +203,10 @@ function addToCart() {
 .slide-leave-to {
   opacity: 0;
   transform: translateY(-10px);
+}
+
+.category {
+  font-style: italic;
+  font-size: 0.9rem;
 }
 </style>
