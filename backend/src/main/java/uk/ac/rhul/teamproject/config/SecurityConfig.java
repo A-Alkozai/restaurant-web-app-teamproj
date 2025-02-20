@@ -38,7 +38,10 @@ public class SecurityConfig {
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     http.csrf((csrf) -> csrf.disable()).cors(withDefaults())
         .authorizeHttpRequests(
-            auth -> auth.requestMatchers("/api/auth/**").permitAll().anyRequest().authenticated())
+            auth -> auth.requestMatchers("/api/auth/**", "/public/**").permitAll()
+                .requestMatchers("/api/admin/**").hasRole("ADMIN").requestMatchers("/api/staff/**")
+                .hasAnyRole("STAFF", "ADMIN").requestMatchers("/api/customer/**")
+                .hasAnyRole("CUSTOMER", "STAFF", "ADMIN").anyRequest().authenticated())
         .sessionManagement(
             session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .userDetailsService(userDetailsService).httpBasic(withDefaults());
