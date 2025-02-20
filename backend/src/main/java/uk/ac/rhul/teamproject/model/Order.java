@@ -3,7 +3,8 @@ package uk.ac.rhul.teamproject.model;
 import java.util.HashMap;
 
 /**
- * This class represents an order in the system.
+ * Represents an order.
+ * An order contains information about the customer, table, ordered items and its current status.
  */
 public class Order {
     private int orderId;
@@ -13,17 +14,17 @@ public class Order {
     private OrderStatus orderStatus;
 
     /**
-     * Order.
+     * Constructs an empty Order object.
      */
     public Order() {}
 
     /**
-     * Constructor for Order.
+     * Constructs a new Order with the specified details.
      *
-     * @param orderId ID of an order
-     * @param customerId ID of a customer
-     * @param tableId ID of the table
-     * @param orderItems Map of item IDs and their quantities
+     * @param orderId    The unique identifier for this order
+     * @param customerId The unique identifier of the customer placing the order
+     * @param tableId    The unique identifier of the table where the order is served
+     * @param orderItems A map containing menu item IDs as keys and their ordered quantities as values
      */
     public Order(int orderId, int customerId, int tableId, HashMap<Integer, Integer> orderItems) {
         this.orderId = orderId;
