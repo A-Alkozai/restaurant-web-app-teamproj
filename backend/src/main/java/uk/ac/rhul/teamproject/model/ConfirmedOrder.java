@@ -9,6 +9,26 @@ public class ConfirmedOrder {
   private boolean isBeingHandled;
   private String addedItems;
 
+  /**
+   * ConfirmedOrder.
+   */
+  public ConfirmedOrder() {}
+
+  /**
+   * Constructor for ConfirmedOrder.
+   *
+   * @param orderId ID of an order
+   * @param customerId ID of a customer
+   * @param isBeingHandled boolean checking whether it is being handled
+   * @param addedItems items added into order
+   */
+  public ConfirmedOrder(int orderId, int customerId, boolean isBeingHandled, String addedItems) {
+    this.orderId = orderId;
+    this.customerId = customerId;
+    this.isBeingHandled = isBeingHandled;
+    this.addedItems = addedItems;
+  }
+
   public String getAddedItems() {
     return addedItems;
   }
