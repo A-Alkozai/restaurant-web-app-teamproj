@@ -70,16 +70,32 @@ public class Customer {
     this.tableId = tableId;
   }
 
-  public void addOrders(int orderId) {
+  public void addOrder(int orderId) {
     this.orders.add(orderId);
   }
 
-  public void addAllergies(Allergen allergy) {
+  public void addAllergy(Allergen allergy) {
     this.allergies.add(allergy);
   }
 
   public void addDietary(Dietary dietary) {
     this.dietary.add(dietary);
+  }
+
+  public void removeOrder(int orderId) {
+    this.orders.remove(orderId);
+  }
+
+  public void removeAllergy(Allergen allergy) {
+    this.allergies.remove(allergy);
+  }
+
+  public void removeDietary(Dietary dietary) {
+    this.dietary.remove(dietary);
+  }
+
+  public void clearOrders() {
+    this.orders.clear();
   }
 
 }
