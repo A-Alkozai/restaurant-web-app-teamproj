@@ -1,0 +1,51 @@
+:root {
+    --primary: #2c3e50;
+    --secondary: #42b983;
+    --accent: #ff7f50;
+    --light: #f8f9fa;
+    --dark: #2c3e50;
+    --danger: #dc3545;
+    --border-radius: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--dark);
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  .flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-primary {
+    background-color: var(--secondary);
+    color: white;
+  }
+  
+  .btn-primary:hover {
+    background-color: #3aa076;
+  }
