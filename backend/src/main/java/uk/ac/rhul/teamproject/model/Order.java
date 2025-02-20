@@ -1,45 +1,75 @@
 package uk.ac.rhul.teamproject.model;
 
-import java.util.HashMap;
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.MapKeyColumn;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
+import java.util.Map;
 
 /**
  * Represents an order. An order contains information about the customer, table, ordered items and
  * its current status.
  */
+
+@Entity
+@Table(name = "orders")
 public class Order {
-  private int orderId;
+  @Id
+  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "order_id_seq")
+  @SequenceGenerator(name = "order_id_seq", sequenceName = "order_id_seq", allocationSize = 1)
+  private Long id;
+
   private int customerId;
   private int tableId;
-  private HashMap<Integer, Integer> orderItems;
+
+  @ElementCollection
+  @CollectionTable(name = "order_items", joinColumns = @JoinColumn(name = "order_id"))
+  @MapKeyColumn(name = "item_id")
+  @Column(name = "quantity")
+  private Map<Integer, Integer> orderItems;
+
+  @Enumerated(EnumType.STRING)
   private OrderStatus orderStatus;
 
   /**
    * Constructs an empty Order object.
    */
-  public Order() {}
+  public Order() {
+    this.customerId = -1;
+    this.tableId = -1;
+  }
 
   /**
    * Constructs a new Order with the specified details.
    *
-   * @param orderId The unique identifier for this order
+   * @param id The unique identifier for this order
    * @param customerId The unique identifier of the customer placing the order
    * @param tableId The unique identifier of the table where the order is served
    * @param orderItems A map containing menu item IDs as keys and their ordered quantities as values
    */
-  public Order(int orderId, int customerId, int tableId, HashMap<Integer, Integer> orderItems) {
-    this.orderId = orderId;
+  public Order(Long id, int customerId, int tableId, Map<Integer, Integer> orderItems) {
+    this.id = id;
     this.customerId = customerId;
     this.tableId = tableId;
     this.orderItems = orderItems;
     this.orderStatus = OrderStatus.CONFIRMED;
   }
 
-  public int getOrderId() {
-    return orderId;
+  public Long getId() {
+    return id;
   }
 
-  public void setOrderId(int orderId) {
-    this.orderId = orderId;
+  public void setId(Long id) {
+    this.id = id;
   }
 
   public int getCustomerId() {
@@ -66,11 +96,11 @@ public class Order {
     this.orderStatus = orderStatus;
   }
 
-  public HashMap<Integer, Integer> getOrderItems() {
+  public Map<Integer, Integer> getOrderItems() {
     return orderItems;
   }
 
-  public void setOrderItems(HashMap<Integer, Integer> orderItems) {
+  public void setOrderItems(Map<Integer, Integer> orderItems) {
     this.orderItems = orderItems;
   }
 }
