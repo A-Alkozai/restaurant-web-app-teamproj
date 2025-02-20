@@ -75,8 +75,8 @@ public class User implements UserDetails, CredentialsContainer {
     return role;
   }
 
-  public void setRole(String role) {
-    this.role = role;
+  public void setRole(Role role) {
+    this.role = role.getAuthority();
   }
 
 }
