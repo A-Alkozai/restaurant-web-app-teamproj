@@ -1,26 +1,39 @@
 <script setup>
-import {ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 
 const cartItems = ref([]);
+const orderPlaced = ref(false); 
+const orderTime = ref(null); 
 
-// Load cart items from localStorage on a component mount
 onMounted(() => {
   const savedCart = JSON.parse(localStorage.getItem('cart')) || [];
   cartItems.value = savedCart;
+
+  const savedOrderTime = localStorage.getItem('orderTime');
+  if (savedOrderTime) {
+    orderPlaced.value = true;
+    orderTime.value = new Date(savedOrderTime);
+  }
 });
 
-//Remove an item from the cart
-function removeItem(index){
-  cartItems.value.splice(index, 1);
-  localStorage.setItem('cart',JSON.stringify(cartItems.value));
+// Place the order
+function placeOrder() {
+  orderPlaced.value = true;
+  orderTime.value = new Date(); // Set the order time to the current time
+  localStorage.setItem('orderTime', orderTime.value.toISOString()); // Save the order time in localStorage
 }
 
-//Compute the total price
-const totalPrice = computed(() =>{
+// Remove an item from the cart
+function removeItem(index) {
+  cartItems.value.splice(index, 1);
+  localStorage.setItem('cart', JSON.stringify(cartItems.value));
+}
+
+// Compute the total price
+const totalPrice = computed(() => {
   return cartItems.value.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2);
 });
 </script>
-
 
 <template>
   <div class="cart-view">
@@ -30,7 +43,7 @@ const totalPrice = computed(() =>{
     </div>
     <div v-else>
       <ul>
-        <li v-for="item,index) in cartItems" :key="item.id" class="cart-item">
+        <li v-for="(item, index) in cartItems" :key="item.id" class="cart-item">
           <p><strong>{{ item.name }}</strong></p>
           <p>Price: £{{ item.price }}</p>
           <p>Quantity: {{ item.quantity }}</p>
@@ -38,17 +51,33 @@ const totalPrice = computed(() =>{
         </li>
       </ul>
       <p><strong>Total Price: £{{ totalPrice }}</strong></p>
+      <button @click="placeOrder" class="btn btn-primary">Place Order</button>
     </div>
   </div>
-  
 </template>
 
 <style scoped>
 .cart-view {
   padding: 1rem;
 }
+
 .cart-item {
   border-bottom: 1px solid #ddd;
   padding: 1rem 0;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
 }
 </style>
