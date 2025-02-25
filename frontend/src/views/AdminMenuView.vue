@@ -38,7 +38,16 @@ const closeModal = () => {
 };
 
 const updateMenuItem = async () => {
-  console.log("item updated.");
+  try {
+    await axios.put(`${apiUrl}/${selectedItem.value.id}`, selectedItem.value);
+    const index = menuItems.value.findIndex(item => item.id === selectedItem.value.id);
+    menuItems.value[index] = { ...selectedItem.value };
+    alert("Menu item updated successfully!");
+    closeModal();
+  } catch (error) {
+    console.error("Error updating menu item:", error);
+    alert("Failed to update menu item.");
+  }
 };
 
 onMounted(fetchMenuItems);
@@ -79,7 +88,7 @@ onMounted(fetchMenuItems);
     <p>Category: {{ item.category }}</p>
     <button @click="openEditModal(item)">Edit</button>
   </div>
-  
+
   <div v-if="showModal" class="modal">
     <div class="modal-content">
       <h3>Edit Menu Item</h3>
