@@ -5,6 +5,8 @@ import axios from 'axios';
 const menuItems = ref([]);
 const newItem = ref({ id: '', name: '', desription: '', price: '', isVegan: '', isGlutenFree: '', imageUrl: '', calories: '', protein: '', carbs: '', fat: '', allergies: [], category: ''});
 const apiUrl = 'http://localhost:2800/api/menu';
+const showModal = ref(false);
+const selectedItem = ref(null);
 
 const fetchMenuItems = async () => {
   try {
@@ -23,6 +25,20 @@ const addItem = async () => {
   } catch (error) {
     console.error('Error adding item:', error);
   }
+};
+
+const openEditModal = (item) => {
+  selectedItem.value = { ...item };
+  showModal.value = true;
+};
+
+const closeModal = () => {
+  showModal.value = false;
+  selectedItem.value = null;
+};
+
+const updateMenuItem = async () => {
+  console.log("item updated.");
 };
 
 onMounted(fetchMenuItems);
@@ -61,7 +77,29 @@ onMounted(fetchMenuItems);
     <p>Fat: {{ item.fat }}</p>
     <p>Allergens: {{ item.allergies }}</p>
     <p>Category: {{ item.category }}</p>
+    <button @click="openEditModal(item)">Edit</button>
   </div>
+  
+  <div v-if="showModal" class="modal">
+    <div class="modal-content">
+      <h3>Edit Menu Item</h3>
+      <label for="id">Item ID</label><input v-model="selectedItem.id" type="number" id="id"/>
+      <label for="name">Name</label><input v-model="selectedItem.name" id="name"/>
+      <label for="description">Description</label><input v-model="selectedItem.description" id="description"/>
+      <label for="price">Price</label><input v-model="selectedItem.price" type="number" id="price"/>
+      <label for="vegan">Vegan</label><input v-model="selectedItem.isVegan" type="radio" id="vegan"/>
+      <label for="glutenfree">Gluten-Free</label><input v-model="selectedItem.isGlutenFree" type="radio" id="glutenfree"/>
+      <label for="image">Image</label><input v-model="selectedItem.imageUrl" id="image"/>
+      <label for="calories">Calories</label><input v-model="selectedItem.calories" type="number" id="calories"/>
+      <label for="protein">Protein</label><input v-model="selectedItem.protein" type="number" id="protein"/>
+      <label for="carbs">Carbs</label><input v-model="selectedItem.carbs" type="number" id="carbs"/>
+      <label for="fat">Fat</label><input v-model="selectedItem.fat" type="number" id="fat"/>
+      <label for="allergens">Allergens</label><input v-model="selectedItem.allergies" id="allergens"/>
+      <label for="category">Category</label><input v-model="selectedItem.category" id="category"/>
+      <button @click="updateMenuItem">Save</button>
+      <button @click="closeModal" class="cancel">Cancel</button>
+      </div>
+    </div>
 </template>
 
 <style scoped>
