@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PostMapping;
 import uk.ac.rhul.teamproject.model.BaseItem;
 import uk.ac.rhul.teamproject.repository.BaseItemRepository;
 
@@ -15,7 +16,7 @@ import uk.ac.rhul.teamproject.repository.BaseItemRepository;
  */
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/menu")
 public class BaseItemController {
 
   private final BaseItemRepository baseItemRepository;
@@ -30,15 +31,26 @@ public class BaseItemController {
   }
 
   /**
+   * Handles the /addItem path to add new items to the menu.
+   * 
+   * @param item the item to be added to the menu
+   * 
+   * @return menu item just saved to database
+   */
+  @PostMapping
+  public BaseItem addItem(@RequestBody BaseItem item) {
+      return this.baseItemRepository.save(item);
+  }
+
+  /**
    * Handles the /getMenu path to return menu items.
    *
    * @return a {@link ResponseEntity} with the all {@link BaseItem} objects saved in the database,
    *         status 200 if the operation is successful
    */
-  @GetMapping(value = "/getMenu")
+  @GetMapping
   public ResponseEntity<List<BaseItem>> getMenu() {
-    return ResponseEntity.ok(this.baseItemRepository.getMenuItems());
+    return ResponseEntity.ok(this.baseItemRepository.findAll());
   }
+
 }
-
-

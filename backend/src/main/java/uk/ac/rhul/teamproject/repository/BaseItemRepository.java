@@ -13,8 +13,4 @@ import uk.ac.rhul.teamproject.model.BaseItem;
 @Repository
 public interface BaseItemRepository extends JpaRepository<BaseItem, Integer> {
 
-  default List<BaseItem> getMenuItems() {
-    return findAll();
-  }
 }
-
