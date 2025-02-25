@@ -27,6 +27,15 @@ const addItem = async () => {
   }
 };
 
+const deleteItem = async (id) => {
+  try {
+    await axios.delete(`${apiUrl}/${id}`);
+    fetchMenuItems();
+  } catch (error) {
+    console.error('Error deleting item:', error);
+  }
+};
+
 const openEditModal = (item) => {
   selectedItem.value = { ...item };
   showModal.value = true;
@@ -87,6 +96,7 @@ onMounted(fetchMenuItems);
     <p>Allergens: {{ item.allergies }}</p>
     <p>Category: {{ item.category }}</p>
     <button @click="openEditModal(item)">Edit</button>
+    <button @click="deleteItem(item.id)">Delete</button>
   </div>
 
   <div v-if="showModal" class="modal">

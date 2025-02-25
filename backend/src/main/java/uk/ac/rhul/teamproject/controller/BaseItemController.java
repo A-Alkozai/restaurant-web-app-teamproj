@@ -2,13 +2,14 @@ package uk.ac.rhul.teamproject.controller;
 
 import java.util.List;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
 import uk.ac.rhul.teamproject.model.BaseItem;
 import uk.ac.rhul.teamproject.repository.BaseItemRepository;
 
@@ -35,26 +36,28 @@ public class BaseItemController {
 
   /**
    * Handles the /addItem path to add new items to the menu.
-   * 
+   *
    * @param item the item to be added to the menu
    * 
    * @return menu item just saved to database
    */
   @PostMapping
   public BaseItem addItem(@RequestBody BaseItem item) {
-      return this.baseItemRepository.save(item);
+    return this.baseItemRepository.save(item);
   }
 
   /**
-   * Updates an existing menu item
-   * 
+   * Updates an existing menu item.
+   *
    * @param id the id of the item to be updated
+   *
    * @param updatedItem the data being updated for the specified item
    * 
    * @return updated menu item
    */
   @PutMapping("/{id}")
-  public ResponseEntity<BaseItem> updateItem(@PathVariable Long id, @RequestBody BaseItem updatedItem) {
+  public ResponseEntity<BaseItem> updateItem(
+      @PathVariable Long id, @RequestBody BaseItem updatedItem) {
     return baseItemRepository.findById(id)
       .map(existingItem -> {
         existingItem.setName(updatedItem.getName());
@@ -83,6 +86,22 @@ public class BaseItemController {
   @GetMapping
   public ResponseEntity<List<BaseItem>> getMenu() {
     return ResponseEntity.ok(this.baseItemRepository.findAll());
+  }
+
+  /**
+   * Deletes specific menu item from database.
+   *
+   * @param id id of item to be deleted
+   * 
+   * @return status code
+   */
+  @DeleteMapping("/{id}")
+  public ResponseEntity<Void> deleteItem(@PathVariable Long id) {
+    if (baseItemRepository.existsById(id)) {
+      baseItemRepository.deleteById(id);
+      return ResponseEntity.noContent().build();
+    }
+    return ResponseEntity.notFound().build();
   }
 
 }
