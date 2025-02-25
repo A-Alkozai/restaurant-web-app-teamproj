@@ -6,6 +6,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
 import uk.ac.rhul.teamproject.model.BaseItem;
 import uk.ac.rhul.teamproject.repository.BaseItemRepository;
 
@@ -40,6 +43,35 @@ public class BaseItemController {
   @PostMapping
   public BaseItem addItem(@RequestBody BaseItem item) {
       return this.baseItemRepository.save(item);
+  }
+
+  /**
+   * Updates an existing menu item
+   * 
+   * @param id the id of the item to be updated
+   * @param updatedItem the data being updated for the specified item
+   * 
+   * @return updated menu item
+   */
+  @PutMapping("/{id}")
+  public ResponseEntity<BaseItem> updateItem(@PathVariable Long id, @RequestBody BaseItem updatedItem) {
+    return baseItemRepository.findById(id)
+      .map(existingItem -> {
+        existingItem.setName(updatedItem.getName());
+        existingItem.setDescription(updatedItem.getDescription());
+        existingItem.setPrice(updatedItem.getPrice());
+        existingItem.setIsVegan(updatedItem.getIsVegan());
+        existingItem.setIsGlutenFree(updatedItem.getIsGlutenFree());
+        existingItem.setImageUrl(updatedItem.getImageUrl());
+        existingItem.setCalories(updatedItem.getCalories());
+        existingItem.setProtein(updatedItem.getProtein());
+        existingItem.setCarbs(updatedItem.getCarbs());
+        existingItem.setFat(updatedItem.getFat());
+        existingItem.setAllergies(updatedItem.getAllergies());
+        existingItem.setCategory(updatedItem.getCategory());
+        return ResponseEntity.ok(baseItemRepository.save(existingItem));
+      })
+      .orElse(ResponseEntity.notFound().build());
   }
 
   /**
