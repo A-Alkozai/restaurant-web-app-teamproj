@@ -4,7 +4,7 @@ import axios from 'axios';
 
 const menuItems = ref([]);
 const newItem = ref({ id: '', name: '', desription: '', price: '', isVegan: '', isGlutenFree: '', imageUrl: '', calories: '', protein: '', carbs: '', fat: '', allergies: [], category: ''});
-const apiUrl = 'http://localhost:2800/api/getMenu';
+const apiUrl = 'http://localhost:2800/api/menu';
 
 const fetchMenuItems = async () => {
   try {
@@ -16,7 +16,13 @@ const fetchMenuItems = async () => {
 };
 
 const addItem = async () => {
-  console.log("item added");
+  try {
+    await axios.post(apiUrl, newItem.value);
+    fetchMenuItems();
+    newItem.value = { id: '', name: '', desription: '', price: '', isVegan: '', isGlutenFree: '', imageUrl: '', calories: '', protein: '', carbs: '', fat: '', allergies: [], category: '' };
+  } catch (error) {
+    console.error('Error adding item:', error);
+  }
 };
 
 onMounted(fetchMenuItems);
