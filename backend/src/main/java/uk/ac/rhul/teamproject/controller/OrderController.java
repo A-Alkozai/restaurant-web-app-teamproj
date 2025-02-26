@@ -1,5 +1,6 @@
 package uk.ac.rhul.teamproject.controller;
 
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -134,7 +135,7 @@ public class OrderController {
     if (!orderRepository.existsById(id)) {
       return ResponseEntity.notFound().build();
     }
-    
+
     orderRepository.deleteById(id);
     return ResponseEntity.ok().build();
   }
@@ -160,5 +161,46 @@ public class OrderController {
     } catch (IllegalArgumentException e) {
       return ResponseEntity.badRequest().body("Invalid order status: " + status);
     }
+  }
+
+  /**
+   * Retrieves all orders for a specific customer.
+   *
+   * @param customerId The ID of the customer
+   * @return List of orders for the customer or empty list if none found
+   */
+  @GetMapping("/getOrdersByCustomer/{customerId}")
+  public ResponseEntity<?> getOrdersByCustomer(@PathVariable Long customerId) {
+    List<Order> customerOrders = orderRepository.findByCustomerId(customerId);
+    return ResponseEntity.ok(customerOrders);
+  }
+
+  /**
+   * Retrieves all orders with a specific status.
+   *
+   * @param status The order status to filter by
+   * @return List of orders with the specified status
+   */
+  @GetMapping("/getOrdersByStatus/{status}")
+  public ResponseEntity<?> getOrdersByStatus(@PathVariable String status) {
+    try {
+      OrderStatus orderStatus = OrderStatus.valueOf(status.toUpperCase());
+      List<Order> orders = orderRepository.findByOrderStatus(orderStatus);
+      return ResponseEntity.ok(orders);
+    } catch (IllegalArgumentException e) {
+      return ResponseEntity.badRequest().body("Invalid order status: " + status);
+    }
+  }
+
+  /**
+   * Retrieves all orders for a specific table.
+   *
+   * @param tableId The ID of the table
+   * @return List of orders for the specified table
+   */
+  @GetMapping("/getOrdersByTable/{tableId}")
+  public ResponseEntity<?> getOrdersByTable(@PathVariable Long tableId) {
+    List<Order> tableOrders = orderRepository.findByTableId(tableId);
+    return ResponseEntity.ok(tableOrders);
   }
 }
