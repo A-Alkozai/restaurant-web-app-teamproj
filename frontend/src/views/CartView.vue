@@ -1,10 +1,13 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 
 const cartItems = ref([]);
-const orderPlaced = ref(false); 
-const orderTime = ref(null); 
+const orderPlaced = ref(false); // Tracks if an order has been placed
+const orderTime = ref(null); // Stores the time when the order was placed
+const elapsedTime = ref('00:00:00'); // Tracks the elapsed time since the order was placed
+let timerInterval = null; // Stores the interval ID for the timer
 
+// Load cart items and order status from localStorage on component mount
 onMounted(() => {
   const savedCart = JSON.parse(localStorage.getItem('cart')) || [];
   cartItems.value = savedCart;
@@ -13,6 +16,26 @@ onMounted(() => {
   if (savedOrderTime) {
     orderPlaced.value = true;
     orderTime.value = new Date(savedOrderTime);
+    startTimer(); // Start the timer if an order was previously placed
+  }
+});
+
+// Start the timer when the order is placed
+function startTimer() {
+  timerInterval = setInterval(() => {
+    const now = new Date();
+    const diff = now - orderTime.value; // Calculate the time difference in milliseconds
+    const hours = Math.floor(diff / 3600000).toString().padStart(2, '0'); // Convert to hours
+    const minutes = Math.floor((diff % 3600000) / 60000).toString().padStart(2, '0'); // Convert to minutes
+    const seconds = Math.floor((diff % 60000) / 1000).toString().padStart(2, '0'); // Convert to seconds
+    elapsedTime.value = `${hours}:${minutes}:${seconds}`; // Update the elapsed time
+  }, 1000); // Update every second
+}
+
+// Stop the timer when the component is unmounted
+onUnmounted(() => {
+  if (timerInterval) {
+    clearInterval(timerInterval);
   }
 });
 
@@ -21,6 +44,7 @@ function placeOrder() {
   orderPlaced.value = true;
   orderTime.value = new Date(); // Set the order time to the current time
   localStorage.setItem('orderTime', orderTime.value.toISOString()); // Save the order time in localStorage
+  startTimer(); // Start the timer
 }
 
 // Remove an item from the cart
@@ -52,6 +76,13 @@ const totalPrice = computed(() => {
       </ul>
       <p><strong>Total Price: £{{ totalPrice }}</strong></p>
       <button @click="placeOrder" class="btn btn-primary">Place Order</button>
+
+      <!-- Timer Section -->
+      <div v-if="orderPlaced" class="order-status">
+        <h2>Order Status</h2>
+        <p>Order placed at: {{ orderTime.toLocaleString() }}</p>
+        <p>Time elapsed: {{ elapsedTime }}</p>
+      </div>
     </div>
   </div>
 </template>
@@ -79,5 +110,12 @@ const totalPrice = computed(() => {
 
 .btn-primary:hover {
   background-color: #0056b3;
+}
+
+.order-status {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: var(--light);
+  border-radius: var(--border-radius);
 }
 </style>
