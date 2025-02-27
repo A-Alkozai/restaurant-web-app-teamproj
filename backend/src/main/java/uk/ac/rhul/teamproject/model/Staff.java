@@ -14,4 +14,22 @@ public class Staff {
   private int name;
   private HashMap<Integer, Integer> orderTracker;
 
+  /**
+   * Constructs an empty Staff object.
+   */
+  public Staff() {}
+
+  /**
+   * Constructs a staff member with the specified id, name and orderTracker.
+   *
+   * @param id staff id
+   * @param name staff name
+   * @param orderTracker tracking the order and time
+   */
+  public Staff(int id, int name, HashMap<Integer, Integer> orderTracker) {
+    this.id = id;
+    this.name = name;
+    this.orderTracker = orderTracker;
+  }
+
 }
