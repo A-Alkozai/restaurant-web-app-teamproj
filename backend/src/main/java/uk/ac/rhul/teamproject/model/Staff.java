@@ -48,8 +48,14 @@ public class Staff {
     this.name = name;
   }
 
-  public HashMap<Integer, Integer> getOrderTracker() {
-    return orderTracker;
+  /**
+   * Retrieves the time corresponding to an order.
+   *
+   * @param orderId order id that corresponding time to be found is needed
+   * @return return corresponding time to orderId
+   */
+  public int getTime(int orderId) {
+    return orderTracker.get(orderId);
   }
 
   public void setOrderTracker(HashMap<Integer, Integer> orderTracker) {
