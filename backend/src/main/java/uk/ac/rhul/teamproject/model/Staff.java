@@ -32,4 +32,28 @@ public class Staff {
     this.orderTracker = orderTracker;
   }
 
+  public int getId() {
+    return id;
+  }
+
+  public void setId(int id) {
+    this.id = id;
+  }
+
+  public int getName() {
+    return name;
+  }
+
+  public void setName(int name) {
+    this.name = name;
+  }
+
+  public HashMap<Integer, Integer> getOrderTracker() {
+    return orderTracker;
+  }
+
+  public void setOrderTracker(HashMap<Integer, Integer> orderTracker) {
+    this.orderTracker = orderTracker;
+  }
+
 }
