@@ -1,12 +1,22 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 
+// Reactive state for cart items
 const cartItems = ref([]);
+
+// Reactive state to track if an order has been placed
 const orderPlaced = ref(false);
+
+// Reactive state to store the time when the order was placed
 const orderTime = ref(null);
+
+// Reactive state to track elapsed time since the order was placed
 const elapsedTime = ref('00:00:00');
+
+// Variable to store the timer interval ID
 let timerInterval = null;
 
+// Load cart items and order status from localStorage when the component mounts
 onMounted(() => {
   const savedCart = JSON.parse(localStorage.getItem('cart')) || [];
   cartItems.value = savedCart;
@@ -15,37 +25,42 @@ onMounted(() => {
   if (savedOrderTime) {
     orderPlaced.value = true;
     orderTime.value = new Date(savedOrderTime);
-    startTimer();
+    startTimer(); // Start the timer if an order was previously placed
   }
 });
 
+// Function to start the timer
 function startTimer() {
   timerInterval = setInterval(() => {
     const now = new Date();
-    const diff = now - orderTime.value;
-    const hours = Math.floor(diff / 3600000).toString().padStart(2, '0');
-    const minutes = Math.floor((diff % 3600000) / 60000).toString().padStart(2, '0');
-    const seconds = Math.floor((diff % 60000) / 1000).toString().padStart(2, '0');
-    elapsedTime.value = `${hours}:${minutes}:${seconds}`;
-  }, 1000);
+    const diff = now - orderTime.value; // Calculate the time difference in milliseconds
+    const hours = Math.floor(diff / 3600000).toString().padStart(2, '0'); // Convert to hours
+    const minutes = Math.floor((diff % 3600000) / 60000).toString().padStart(2, '0'); // Convert to minutes
+    const seconds = Math.floor((diff % 60000) / 1000).toString().padStart(2, '0'); // Convert to seconds
+    elapsedTime.value = `${hours}:${minutes}:${seconds}`; // Update the elapsed time
+  }, 1000); // Update every second
 }
 
+// Cleanup the timer when the component is unmounted
 onUnmounted(() => {
   if (timerInterval) clearInterval(timerInterval);
 });
 
+// Function to place an order
 function placeOrder() {
   orderPlaced.value = true;
-  orderTime.value = new Date();
-  localStorage.setItem('orderTime', orderTime.value.toISOString());
-  startTimer();
+  orderTime.value = new Date(); // Set the order time to the current time
+  localStorage.setItem('orderTime', orderTime.value.toISOString()); // Save the order time in localStorage
+  startTimer(); // Start the timer
 }
 
+// Function to remove an item from the cart
 function removeItem(index) {
   cartItems.value.splice(index, 1);
-  localStorage.setItem('cart', JSON.stringify(cartItems.value));
+  localStorage.setItem('cart', JSON.stringify(cartItems.value)); // Update localStorage
 }
 
+// Computed property to calculate the total price of items in the cart
 const totalPrice = computed(() => {
   return cartItems.value.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2);
 });
@@ -54,11 +69,13 @@ const totalPrice = computed(() => {
 <template>
   <div class="cart-view">
     <h1>Your Cart</h1>
-    
+
+    <!-- Empty cart message -->
     <div v-if="cartItems.length === 0" class="empty-cart">
       <p>Your cart is empty</p>
     </div>
 
+    <!-- Cart items and order details -->
     <div v-else>
       <ul class="cart-list">
         <li v-for="(item, index) in cartItems" :key="item.id" class="cart-item">
@@ -71,10 +88,11 @@ const totalPrice = computed(() => {
         </li>
       </ul>
 
+      <!-- Total price and place order button -->
       <p class="total-price"><strong>Total Price: £{{ totalPrice }}</strong></p>
       <button @click="placeOrder" class="btn btn-primary">Place Order</button>
 
-      <!-- Order Status Section -->
+      <!-- Order status section -->
       <div v-if="orderPlaced" class="order-status">
         <h2>Order Status</h2>
         <p>Order placed at: {{ orderTime.toLocaleString() }}</p>
