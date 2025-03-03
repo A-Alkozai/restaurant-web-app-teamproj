@@ -1,6 +1,10 @@
 DROP TABLE IF EXISTS base_item CASCADE;
 DROP TABLE IF EXISTS allergen CASCADE;
 DROP TABLE IF EXISTS dietary CASCADE;
+DROP TABLE IF EXISTS customer CASCADE;
+DROP TABLE IF EXISTS customer_allergies CASCADE;
+DROP TABLE IF EXISTS customer_dietary CASCADE;
+DROP TABLE IF EXISTS customer_orders CASCADE;
 
 CREATE TABLE base_item(
   id INT PRIMARY KEY,
@@ -34,6 +38,37 @@ CREATE TABLE dietary(
   CHECK (dietary IN ('HALAL', 'VEGAN', 'VEGETARIAN', 'GLUTENFREE'))
 );
 
+CREATE TABLE customer (
+    id INT PRIMARY KEY,
+    table_id INT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100),
+    phone VARCHAR(20)
+);
+
+CREATE TABLE customer_allergies (
+    customer_id INT,
+    allergies VARCHAR(30),
+    PRIMARY KEY (customer_id, allergies),
+    FOREIGN KEY (customer_id) REFERENCES customer(id),
+    CHECK (allergies IN ('MILK', 'EGGS', 'FISH', 'SHELLFISH', 'TREE_NUTS', 'PEANUTS', 'WHEAT', 'SOYBEANS'))
+);
+
+CREATE TABLE customer_dietary (
+    customer_id INT,
+    dietary VARCHAR(30),
+    PRIMARY KEY (customer_id, dietary),
+    FOREIGN KEY (customer_id) REFERENCES customer(id),
+    CHECK (dietary IN ('HALAL', 'VEGAN', 'VEGETARIAN', 'GLUTENFREE'))
+);
+
+CREATE TABLE customer_orders (
+    customer_id INT,
+    orders INT,
+    PRIMARY KEY (customer_id, orders),
+    FOREIGN KEY (customer_id) REFERENCES customer(id)
+);
+
 -- Insert menu items
 INSERT INTO base_item (id, name, description, price, image_url, is_vegan, is_gluten_free, calories, protein, carbs, fat, category) VALUES
 (1, 'Tacos al Pastor', 'Three corn tortillas filled with marinated pork, pineapple, onions, and cilantro. Served with salsa.', 
@@ -62,3 +97,4 @@ INSERT INTO allergen (baseitem_id, allergy) VALUES
 (3, 'WHEAT'),
 (4, 'SOYBEANS'),
 (5, 'SOYBEANS');
+
