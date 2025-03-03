@@ -19,6 +19,7 @@ const menuItem = ref({
   category: ''
 });
 const allergens = ref(["MILK","EGGS","FISH","SHELLFISH","TREE_NUTS","PEANUTS","WHEAT","SOYBEANS"]);
+const selectedAllergens = ref([]);
 
 const fetchMenuItems = async () => {
   try {
@@ -76,7 +77,7 @@ function resetForm() {
     protein: '',
     carbs: '',
     fat: '',
-    allergens: [],
+    allergies: [],
     category: ''
   };
 }
@@ -88,6 +89,7 @@ onMounted(fetchMenuItems);
   <h1 class="header">Admin Menu</h1>
 
   <div class="form">
+    <h2 class="form-header">Add or Update Items</h2>
     <div class="form-group">
       <label for="id">ID</label>
       <input type="text" id="id" v-model="menuItem.id" required>
@@ -132,12 +134,10 @@ onMounted(fetchMenuItems);
     </div>
     <div class="form-group">
       <label for="allergens">Allergens</label>
-      <select id="allergens" v-model="menuItem.allergies" multiple>
-        <option v-for="allergen in allergens" :key="allergen" :value="allergen">
-          {{ allergen }}
-        </option>
-      </select>
-      <span>{{ menuItem.allergies }}</span>
+      <label v-for="allergen in allergens" :key="allergen">
+        <input type="checkbox" :value="allergen" v-model="menuItem.allergies" />
+        {{ allergen }}
+      </label>
     </div>
     <div class="form-group">
       <label for="category">Category</label>
@@ -155,23 +155,25 @@ onMounted(fetchMenuItems);
     <button type="button" @click="resetForm">Clear Form</button>
   </div>
   
-  <h2>Menu</h2>
+  
   <div class="menu-list">
-    <div v-for="item in menuItems" class="menu-item">
-      <p>{{ item.id }}</p>
-      <h3>{{ item.name }}</h3>
-      <p>{{ item.description }}</p>
-      <p>£{{ item.price }}</p>
-      <p>Vegan: {{ item.isVegan }}</p>
-      <p>Gluten Free: {{ item.isGlutenFree }}</p>
-      <p>Calories: {{ item.calories }}</p>
-      <p>Protein: {{ item.protein }}</p>
-      <p>Carbs: {{ item.carbs }}</p>
-      <p>Fat: {{ item.fat }}</p>
-      <p>Allergens: {{ item.allergies }}</p>
-      <p>Category: {{ item.category }}</p>
+    <h2 class="menu-header">Menu</h2>
+    <div v-for="(item, index) in menuItems" class="menu-item">
+      <p><strong>Item ID: </strong>{{ item.id }}</p>
+      <h3><strong>Name: </strong>{{ item.name }}</h3>
+      <p><strong>Description: </strong>{{ item.description }}</p>
+      <p><strong>Price: </strong>£{{ item.price }}</p>
+      <p><strong>Vegan: </strong>{{ item.isVegan }}</p>
+      <p><strong>Gluten-Free: </strong>{{ item.isGlutenFree }}</p>
+      <p><strong>Calories: </strong>{{ item.calories }}</p>
+      <p><strong>Protein: </strong>{{ item.protein }}</p>
+      <p><strong>Carbs: </strong>{{ item.carbs }}</p>
+      <p><strong>Fat: </strong>{{ item.fat }}</p>
+      <p><strong>Allergens: </strong>{{ item.allergies }}</p>
+      <p><strong>Category: </strong>{{ item.category }}</p>
       <button @click="editItem(item)">Edit</button>
       <button @click="deleteItem(item.id)">Delete</button>
+      <hr v-if="index !== menuItems.length - 1">
     </div>
   </div>
 </template>
@@ -180,13 +182,17 @@ onMounted(fetchMenuItems);
 .header {
   text-align: center;
 }
-.form {
+.form, .menu-list{
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
   border-radius: var(--border-radius);
   box-shadow: var(--shadow);
   padding: 5px;
+  margin: 10px;
+}
+.form-header {
+  text-align: center;
 }
 .form-group {
   display: flex;
@@ -197,18 +203,29 @@ onMounted(fetchMenuItems);
   margin-right: 10px;
   font-weight: bold;
 }
-.form-group input {
+.form-group input, .form-group textarea{
   flex: 1;
   padding: 8px;
   font-size: 14px;
   border: 1px solid #ccc;
   border-radius: 4px;
 }
-.form-group textarea {
-  flex: 1;
-  padding: 8px;
-  font-size: 14px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+.menu-header {
+  text-align: center;
 }
+.menu-item {
+  row-gap: 5px;
+}
+button {
+  background-color: var(--secondary);
+  border-radius: var(--border-radius);
+  border: none;
+  color: white;
+  padding: 5px 5px;
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+  margin: 2px;
+}
+
 </style>
