@@ -1,24 +1,54 @@
 package uk.ac.rhul.teamproject.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
 /**
  * This class stores Customer data.
  */
+@Entity
+@Table(name = "customer")
 public class Customer {
 
+  @Id
   private int id;
+
+  @Column(name = "table_id")
   private int tableId;
+
+  @Column(nullable = false)
   private String name;
-  private List<Integer> orders;
+
+  @Column(name = "email")
+  private String email;
+
+  @Column(name = "phone")
+  private String phone;
+
+  @ElementCollection
+  @Enumerated(EnumType.STRING)
   private Set<Allergen> allergies;
+
+  @ElementCollection
+  @Enumerated(EnumType.STRING)
   private Set<Dietary> dietary;
-  
+
+  @ElementCollection
+  private List<Integer> orders;
+
   /**
    * Empty constructor for Customer class.
    */
   public Customer() {
+
   }
 
   /**
@@ -28,10 +58,13 @@ public class Customer {
    * @param tableId The id of the table customer is dining on
    * @param name The name of the customer
    */
-  public Customer(int id, int tableId, String name) {
+  public Customer(int id, int tableId, String name, String email, String phone) {
     this.id = id;
     this.tableId = tableId;
     this.name = name;
+    this.email = email;
+    this.phone = phone;
+    this.orders = new ArrayList<>();
   }
 
   public int getId() {
