@@ -27,6 +27,11 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 public class SecurityConfig {
   private final UserDetailsService userDetailsService;
 
+  /**
+   * Intialiser.
+   *
+   * @param userDetailsService loads user-specific data.
+   */
   public SecurityConfig(UserDetailsService userDetailsService) {
     this.userDetailsService = userDetailsService;
   }
@@ -49,11 +54,23 @@ public class SecurityConfig {
     return http.build();
   }
 
+  /**
+   * password encoder.
+   *
+   * @return encrypted password.
+   */
   @Bean
   public PasswordEncoder passwordEncoder() {
     return new BCryptPasswordEncoder();
   }
 
+  /**
+   * Authenticates user credentials.
+   *
+   * @param authenticationConfiguration used to retrieve AuthenticationManager.
+   * @return Configured AuthenticationManager.
+   * @throws Exception If an exception occurs trying to retreive AuthenticationManager.
+   */
   @Bean
   public AuthenticationManager authenticationManager(
       AuthenticationConfiguration authenticationConfiguration) throws Exception {
