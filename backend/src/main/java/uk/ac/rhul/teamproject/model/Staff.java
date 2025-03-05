@@ -32,6 +32,19 @@ public class Staff {
     this.orderTracker = orderTracker;
   }
 
+  /**
+   * Confirms the order by changing it's enum status.
+   *
+   * @param order order to be confirmed
+   */
+  public void confirmOrder(Order order) {
+    if (order != null) {
+      order.setOrderStatus(OrderStatus.CONFIRMED);
+    } else {
+      System.out.println("Order not found.");
+    }
+  }
+
   public int getId() {
     return id;
   }
