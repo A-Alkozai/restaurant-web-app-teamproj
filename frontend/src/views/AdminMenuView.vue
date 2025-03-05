@@ -18,8 +18,17 @@ const menuItem = ref({
   allergies: [],
   category: ''
 });
-const allergens = ref(["MILK","EGGS","FISH","SHELLFISH","TREE_NUTS","PEANUTS","WHEAT","SOYBEANS"]);
+const allergens = ref([]);
 const selectedAllergens = ref([]);
+
+const fetchAllergens = async () => {
+  try {
+    const response = await axios.get(apiUrl + "/allergens");
+    allergens.value = response.data;
+  } catch (error) {
+    console.log("Error fetching allergens:", error);
+  }  
+};
 
 const fetchMenuItems = async () => {
   try {
@@ -82,7 +91,10 @@ function resetForm() {
   };
 }
 
-onMounted(fetchMenuItems);
+onMounted(() => {
+  fetchMenuItems();
+  fetchAllergens();
+});
 </script>
 
 <template>
