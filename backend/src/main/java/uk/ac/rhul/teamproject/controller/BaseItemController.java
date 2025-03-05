@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import uk.ac.rhul.teamproject.model.Allergen;
 import uk.ac.rhul.teamproject.model.BaseItem;
+import uk.ac.rhul.teamproject.model.Category;
 import uk.ac.rhul.teamproject.repository.BaseItemRepository;
 
 /**
@@ -43,6 +44,16 @@ public class BaseItemController {
   @GetMapping("/allergens")
   public Allergen[] getAllergens() {
     return Allergen.values();
+  }
+
+  /**
+   * Handles getCategories path to fetch array of categories.
+   *
+   * @return array of categories
+   */
+  @GetMapping("/categories")
+  public Category[] getCategories() {
+    return Category.values();
   }
 
   /**

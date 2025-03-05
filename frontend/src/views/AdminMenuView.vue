@@ -19,6 +19,7 @@ const menuItem = ref({
   category: ''
 });
 const allergens = ref([]);
+const categories = ref([]);
 const selectedAllergens = ref([]);
 
 const fetchAllergens = async () => {
@@ -27,6 +28,15 @@ const fetchAllergens = async () => {
     allergens.value = response.data;
   } catch (error) {
     console.log("Error fetching allergens:", error);
+  }  
+};
+
+const fetchCategories = async () => {
+  try {
+    const response = await axios.get(apiUrl + "/categories");
+    categories.value = response.data;
+  } catch (error) {
+    console.log("Error fetching categories:", error);
   }  
 };
 
@@ -94,6 +104,7 @@ function resetForm() {
 onMounted(() => {
   fetchMenuItems();
   fetchAllergens();
+  fetchCategories();
 });
 </script>
 
@@ -153,14 +164,10 @@ onMounted(() => {
     </div>
     <div class="form-group">
       <label for="category">Category</label>
-      <select id="category" v-model="menuItem.category" required>
-        <option value="">Select a Category</option>
-        <option value="STARTER">Starter</option>
-        <option value="MAIN">Main</option>
-        <option value="SECONDARY">Secondary</option>
-        <option value="SIDE">Side</option>
-        <option value="DESSERT">Dessert</option>
-      </select>
+      <label v-for="category in categories" :key="category">
+        <input type="radio" :value="category" v-model="menuItem.category" />
+        {{ category }}
+      </label>
     </div>
     <button type="button" @click="addItem">Add Menu Item</button>
     <button type="button" @click="updateItem">Update Menu Item</button>
