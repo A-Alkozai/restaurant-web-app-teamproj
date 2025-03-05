@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import uk.ac.rhul.teamproject.model.Allergen;
 import uk.ac.rhul.teamproject.model.BaseItem;
+import uk.ac.rhul.teamproject.model.Category;
 import uk.ac.rhul.teamproject.repository.BaseItemRepository;
 
 /**
@@ -32,6 +34,26 @@ public class BaseItemController {
    */
   public BaseItemController(BaseItemRepository baseItemRepository) {
     this.baseItemRepository = baseItemRepository;
+  }
+
+  /**
+   * Handles getAllergens path to fetch array of allergens.
+   *
+   * @return array of allergens
+   */
+  @GetMapping("/allergens")
+  public Allergen[] getAllergens() {
+    return Allergen.values();
+  }
+
+  /**
+   * Handles getCategories path to fetch array of categories.
+   *
+   * @return array of categories
+   */
+  @GetMapping("/categories")
+  public Category[] getCategories() {
+    return Category.values();
   }
 
   /**
@@ -57,7 +79,7 @@ public class BaseItemController {
    */
   @PutMapping("/{id}")
   public ResponseEntity<BaseItem> updateItem(
-      @PathVariable Long id, @RequestBody BaseItem updatedItem) {
+      @PathVariable Integer id, @RequestBody BaseItem updatedItem) {
     return baseItemRepository.findById(id)
       .map(existingItem -> {
         existingItem.setName(updatedItem.getName());
@@ -96,7 +118,7 @@ public class BaseItemController {
    * @return status code
    */
   @DeleteMapping("/{id}")
-  public ResponseEntity<Void> deleteItem(@PathVariable Long id) {
+  public ResponseEntity<Void> deleteItem(@PathVariable Integer id) {
     if (baseItemRepository.existsById(id)) {
       baseItemRepository.deleteById(id);
       return ResponseEntity.noContent().build();
