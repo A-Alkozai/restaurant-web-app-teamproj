@@ -41,6 +41,7 @@ CREATE TABLE orders (
   id INTEGER DEFAULT nextval('order_id_seq') PRIMARY KEY,
   customer_id INT NOT NULL,
   table_id INT NOT NULL,
+  order_timestamp BIGINT NOT NULL,
   order_status VARCHAR(20) CHECK (order_status IN ('DRAFT', 'CONFIRMED', 'PREPARING', 'READY', 'SERVED', 'COMPLETED', 'CANCELLED'))
 );
 
