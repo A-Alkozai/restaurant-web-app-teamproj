@@ -54,9 +54,9 @@ CREATE TABLE order_items (
 );
 
 -- Insert menu items
-INSERT INTO base_item (id, name, description, price, image_url, is_vegan, is_gluten_free, calories, protein, carbs, fat, category) VALUES
+INSERT INTO base_item (id, name, description, price, image_url, calories, protein, carbs, fat, category) VALUES
 (1, 'Tacos al Pastor', 'Three corn tortillas filled with marinated pork, pineapple, onions, and cilantro. Served with salsa.', 
-12.99, 'https://placehold.co/300x300', FALSE, FALSE, 550, 35, 60, 20, 'MAIN'),
+12.99, 'https://placehold.co/300x300', 550, 35, 60, 20, 'MAIN'),
 
 (2, 'Enchiladas Verdes', 'Three corn tortillas rolled with shredded chicken, covered in green tomatillo sauce, melted cheese, and sour cream. Served with rice and beans.',
 14.99, 'https://placehold.co/300x300', 700, 40, 75, 30, 'MAIN'),

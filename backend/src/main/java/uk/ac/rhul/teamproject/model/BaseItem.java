@@ -25,10 +25,6 @@ public class BaseItem {
   private float price;
   @Column(name = "image_url")
   private String imageUrl;
-  @Column(name = "is_vegan")
-  private boolean isVegan;
-  @Column(name = "is_gluten_free")
-  private boolean isGlutenFree;
   private int calories;
   private int protein;
   private int carbs;
@@ -59,8 +55,6 @@ public class BaseItem {
    * @param description A brief description of the item
    * @param price The cost to purchase the item
    * @param imageUrl The url of the items image
-   * @param isVegan Whether the item is suitable for vegans
-   * @param isGlutenFree Whether the item is gluten free
    * @param calories The number of calories in the item
    * @param protein The amount of protein in grams
    * @param carbs The amount of carbohydrates in grams
@@ -77,8 +71,6 @@ public class BaseItem {
     this.description = description;
     this.price = price;
     this.imageUrl = imageUrl;
-    this.isVegan = isVegan;
-    this.isGlutenFree = isGlutenFree;
     this.calories = calories;
     this.protein = protein;
     this.carbs = carbs;
@@ -109,14 +101,6 @@ public class BaseItem {
 
   public String getImageUrl() {
     return this.imageUrl;
-  }
-
-  public boolean getIsVegan() {
-    return this.isVegan;
-  }
-
-  public boolean getIsGlutenFree() {
-    return this.isGlutenFree;
   }
 
   public int getCalories() {
@@ -168,14 +152,6 @@ public class BaseItem {
 
   public void setImageUrl(String imageUrl) {
     this.imageUrl = imageUrl;
-  }
-
-  public void setIsVegan(boolean isVegan) {
-    this.isVegan = isVegan;
-  }
-
-  public void setIsGlutenFree(boolean isGlutenFree) {
-    this.isGlutenFree = isGlutenFree;
   }
 
   public void setCalories(int calories) {
