@@ -3,6 +3,10 @@ DROP TABLE IF EXISTS allergen CASCADE;
 DROP TABLE IF EXISTS dietary CASCADE;
 DROP TABLE IF EXISTS orders CASCADE;
 DROP TABLE IF EXISTS order_items CASCADE;
+DROP TABLE IF EXISTS customer CASCADE;
+DROP TABLE IF EXISTS customer_allergies CASCADE;
+DROP TABLE IF EXISTS customer_dietary CASCADE;
+DROP TABLE IF EXISTS customer_orders CASCADE;
 DROP SEQUENCE IF EXISTS order_id_seq;
 
 CREATE SEQUENCE order_id_seq;
@@ -37,20 +41,35 @@ CREATE TABLE dietary(
   CHECK (dietary IN ('HALAL', 'VEGAN', 'VEGETARIAN', 'GLUTENFREE'))
 );
 
-CREATE TABLE orders (
-  id INTEGER DEFAULT nextval('order_id_seq') PRIMARY KEY,
-  customer_id INT NOT NULL,
-  table_id INT NOT NULL,
-  order_status VARCHAR(20) CHECK (order_status IN ('DRAFT', 'CONFIRMED', 'PREPARING', 'READY', 'SERVED', 'COMPLETED', 'CANCELLED'))
+CREATE TABLE customer (
+    id INT PRIMARY KEY,
+    table_id INT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100),
+    phone VARCHAR(20)
 );
 
-CREATE TABLE order_items (
-  order_id INT,
-  item_id INT,
-  quantity INT CHECK (quantity > 0),
-  PRIMARY KEY (order_id, item_id),
-  FOREIGN KEY (order_id) REFERENCES orders(id),
-  FOREIGN KEY (item_id) REFERENCES base_item(id)
+CREATE TABLE customer_allergies (
+    customer_id INT,
+    allergies VARCHAR(30),
+    PRIMARY KEY (customer_id, allergies),
+    FOREIGN KEY (customer_id) REFERENCES customer(id),
+    CHECK (allergies IN ('MILK', 'EGGS', 'FISH', 'SHELLFISH', 'TREE_NUTS', 'PEANUTS', 'WHEAT', 'SOYBEANS'))
+);
+
+CREATE TABLE customer_dietary (
+    customer_id INT,
+    dietary VARCHAR(30),
+    PRIMARY KEY (customer_id, dietary),
+    FOREIGN KEY (customer_id) REFERENCES customer(id),
+    CHECK (dietary IN ('HALAL', 'VEGAN', 'VEGETARIAN', 'GLUTENFREE'))
+);
+
+CREATE TABLE customer_orders (
+    customer_id INT,
+    orders INT,
+    PRIMARY KEY (customer_id, orders),
+    FOREIGN KEY (customer_id) REFERENCES customer(id)
 );
 
 -- Insert menu items
@@ -82,6 +101,7 @@ INSERT INTO allergen (baseitem_id, allergy) VALUES
 (4, 'SOYBEANS'),
 (5, 'SOYBEANS');
 
+-- Insert dietary relationships
 INSERT INTO dietary (baseitem_id, dietary) VALUES
 (3, 'VEGAN'),
 (4, 'GLUTENFREE'),
