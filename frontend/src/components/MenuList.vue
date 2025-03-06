@@ -3,12 +3,9 @@ import { ref, computed, onMounted } from 'vue';
 import MenuItem from './MenuItem.vue';
 import axios from 'axios';
 
-const filters = ref({
-  vegan: false,
-  glutenFree: false
-});
-
 const menuItems = ref([]);
+const dietary = ref([]);
+const filters = ref([]);
 const apiUrl = 'http://localhost:2800/api/menu';
 
 const fetchMenuItems = async () => {
@@ -20,33 +17,42 @@ const fetchMenuItems = async () => {
     }
 };
 
-onMounted(fetchMenuItems)
+const fetchDietaryPreferences = async () => {
+  try {
+        const response = await axios.get(apiUrl + '/dietary');
+        dietary.value = response.data;
+    } catch (error) {
+        console.error('Error fetching dietary preferences:', error);
+    }
+}
 
 const filteredMenu = computed(() => {
-  return menuItems.value.filter(item => {
-    if (filters.value.vegan && !item.isVegan) return false;
-    if (filters.value.glutenFree && !item.isGlutenFree) return false;
-    return true;
-  });
+  if(filters.value.length === 0) {
+    return menuItems.value;
+  }
+  return menuItems.value.filter(item =>
+    filters.value.every(filter => item.dietary.includes(filter))
+  )
+});
+
+onMounted(() => {
+  fetchMenuItems();
+  fetchDietaryPreferences();
 });
 </script>
 
 <template>
   <div class="menu-container">
     <h1 class="menu-title">Our Menu</h1>
-    
-    <div class="filter-container">
-      <label class="filter-toggle">
-        <input type="checkbox" v-model="filters.vegan">
-        <span class="toggle-slider"></span>
-        <span class="toggle-label">Vegan</span>
-      </label>
-      
-      <label class="filter-toggle">
-        <input type="checkbox" v-model="filters.glutenFree">
-        <span class="toggle-slider"></span>
-        <span class="toggle-label">Gluten Free</span>
-      </label>
+    <div  class="filter-container">
+      <div v-for="preference in dietary" :key="preference">
+        <input
+          type="checkbox"
+          :value="preference"
+          v-model="filters"
+        />
+        <label>{{ preference }}</label>
+      </div>
     </div>
 
     <div class="card-container">
@@ -65,6 +71,7 @@ const filteredMenu = computed(() => {
         :carbs="item.carbs"
         :fat="item.fat"
         :allergens="item.allergies"
+        :dietary="item.dietary"
         :category="item.category"
       />
     </div>
