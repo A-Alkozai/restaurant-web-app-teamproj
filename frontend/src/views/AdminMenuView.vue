@@ -9,17 +9,17 @@ const menuItem = ref({
   name: '',
   description: '',
   price: '',
-  isVegan: false,
-  isGlutenFree: false,
   calories: '',
   protein: '',
   carbs: '',
   fat: '',
   allergies: [],
+  dietary: [],
   category: ''
 });
 const allergens = ref([]);
 const categories = ref([]);
+const dietary = ref([]);
 const selectedAllergens = ref([]);
 
 const fetchAllergens = async () => {
@@ -37,6 +37,15 @@ const fetchCategories = async () => {
     categories.value = response.data;
   } catch (error) {
     console.log("Error fetching categories:", error);
+  }  
+};
+
+const fetchDietary = async () => {
+  try {
+    const response = await axios.get(apiUrl + "/dietary");
+    dietary.value = response.data;
+  } catch (error) {
+    console.log("Error fetching dietary preferences:", error);
   }  
 };
 
@@ -90,13 +99,12 @@ function resetForm() {
     name: '',
     description: '',
     price: '',
-    vegan: false,
-    glutenFree: false,
     calories: '',
     protein: '',
     carbs: '',
     fat: '',
     allergies: [],
+    dietary: [],
     category: ''
   };
 }
@@ -105,6 +113,7 @@ onMounted(() => {
   fetchMenuItems();
   fetchAllergens();
   fetchCategories();
+  fetchDietary();
 });
 </script>
 
@@ -130,16 +139,6 @@ onMounted(() => {
       <input type="number" id="price" v-model="menuItem.price" required step="0.01">
     </div>
     <div class="form-group">
-      <label>
-        Vegan <input type="checkbox" v-model="menuItem.isVegan">
-      </label>
-    </div>
-    <div class="form-group">
-      <label>
-        Gluten Free <input type="checkbox" v-model="menuItem.isGlutenFree">
-      </label>
-    </div>
-    <div class="form-group">
       <label for="calories">Calories</label>
       <input type="number" id="calories" v-model="menuItem.calories" required>
     </div>
@@ -163,6 +162,13 @@ onMounted(() => {
       </label>
     </div>
     <div class="form-group">
+      <label for="dietray">Dietary Preferences</label>
+      <label v-for="dietary in dietary" :key="dietary">
+        <input type="checkbox" :value="dietary" v-model="menuItem.dietary" />
+        {{ dietary }}
+      </label>
+    </div>
+    <div class="form-group">
       <label for="category">Category</label>
       <label v-for="category in categories" :key="category">
         <input type="radio" :value="category" v-model="menuItem.category" />
@@ -182,13 +188,12 @@ onMounted(() => {
       <h3><strong>Name: </strong>{{ item.name }}</h3>
       <p><strong>Description: </strong>{{ item.description }}</p>
       <p><strong>Price: </strong>£{{ item.price }}</p>
-      <p><strong>Vegan: </strong>{{ item.isVegan }}</p>
-      <p><strong>Gluten-Free: </strong>{{ item.isGlutenFree }}</p>
       <p><strong>Calories: </strong>{{ item.calories }}</p>
       <p><strong>Protein: </strong>{{ item.protein }}</p>
       <p><strong>Carbs: </strong>{{ item.carbs }}</p>
       <p><strong>Fat: </strong>{{ item.fat }}</p>
       <p><strong>Allergens: </strong>{{ item.allergies }}</p>
+      <p><strong>Dietary Preferences: </strong>{{ item.dietary }}</p>
       <p><strong>Category: </strong>{{ item.category }}</p>
       <button @click="editItem(item)">Edit</button>
       <button @click="deleteItem(item.id)">Delete</button>
