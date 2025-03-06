@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import uk.ac.rhul.teamproject.model.Allergen;
 import uk.ac.rhul.teamproject.model.BaseItem;
 import uk.ac.rhul.teamproject.model.Category;
+import uk.ac.rhul.teamproject.model.Dietary;
 import uk.ac.rhul.teamproject.repository.BaseItemRepository;
 
 /**
@@ -57,6 +58,16 @@ public class BaseItemController {
   }
 
   /**
+   * Handles getDietaryPreferences path to fetch array of dietary prefrences.
+   *
+   * @return array of dietary prefrences
+   */
+  @GetMapping("/dietary")
+  public Dietary[] getDietaryPrefrences() {
+    return Dietary.values();
+  }
+
+  /**
    * Handles the /addItem path to add new items to the menu.
    *
    * @param item the item to be added to the menu
@@ -93,6 +104,7 @@ public class BaseItemController {
         existingItem.setCarbs(updatedItem.getCarbs());
         existingItem.setFat(updatedItem.getFat());
         existingItem.setAllergies(updatedItem.getAllergies());
+        existingItem.setDietary(updatedItem.getDietary());
         existingItem.setCategory(updatedItem.getCategory());
         return ResponseEntity.ok(baseItemRepository.save(existingItem));
       })
