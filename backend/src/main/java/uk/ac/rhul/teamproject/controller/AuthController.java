@@ -1,8 +1,8 @@
 package uk.ac.rhul.teamproject.controller;
 
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -41,7 +41,7 @@ public class AuthController {
    *         already exists.
    */
   @PostMapping("/register")
-  public ResponseEntity<?> registerCustomer(@RequestBody RegistrationRequest request) {
+  public ResponseEntity<?> registerCustomer(@Valid @RequestBody RegistrationRequest request) {
     return registerUser(request, Role.CUSTOMER, "Customer");
   }
 
@@ -53,8 +53,7 @@ public class AuthController {
    *         already exists.
    */
   @PostMapping("/admin/register-staff")
-  @PreAuthorize("hasRole('ADMIN')")
-  public ResponseEntity<?> registerStaff(@RequestBody RegistrationRequest request) {
+  public ResponseEntity<?> registerStaff(@Valid @RequestBody RegistrationRequest request) {
     return registerUser(request, Role.STAFF, "Staff");
   }
 
@@ -66,8 +65,7 @@ public class AuthController {
    *         already exists.
    */
   @PostMapping("/admin/register-admin")
-  @PreAuthorize("hasRole('ADMIN')")
-  public ResponseEntity<?> registerAdmin(@RequestBody RegistrationRequest request) {
+  public ResponseEntity<?> registerAdmin(@Valid @RequestBody RegistrationRequest request) {
     return registerUser(request, Role.ADMIN, "Admin");
   }
 

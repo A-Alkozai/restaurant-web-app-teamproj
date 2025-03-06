@@ -5,6 +5,8 @@ import static org.springframework.security.config.Customizer.withDefaults;
 import java.util.Arrays;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
+import org.springframework.security.access.hierarchicalroles.RoleHierarchyImpl;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -37,16 +39,28 @@ public class SecurityConfig {
   }
 
   /**
+   * Role Hierarchy.
+   *
+   * @return A Hierarchy
+   */
+  @Bean
+  public RoleHierarchy roleHierarchy() {
+    return RoleHierarchyImpl.fromHierarchy("""
+        ROLE_ADMIN > ROLE_STAFF
+        ROLE_STAFF > ROLE_CUSTOMER
+        """);
+  }
+
+  /**
    * Configures the security filter chain for the application.
    */
   @Bean
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     http.csrf((csrf) -> csrf.disable()).cors(withDefaults())
-        .authorizeHttpRequests(
-            auth -> auth.requestMatchers("/api/auth/**", "/public/**").permitAll()
-                .requestMatchers("/api/admin/**").hasRole("ADMIN").requestMatchers("/api/staff/**")
-                .hasAnyRole("STAFF", "ADMIN").requestMatchers("/api/customer/**")
-                .hasAnyRole("CUSTOMER", "STAFF", "ADMIN").anyRequest().authenticated())
+        .authorizeHttpRequests(auth -> auth.requestMatchers("/api/auth/register").permitAll()
+            .requestMatchers("/api/auth/admin/**").hasRole("ADMIN").requestMatchers("/api/admin/**")
+            .hasRole("ADMIN").requestMatchers("/api/staff/**").hasRole("STAFF")
+            .requestMatchers("/api/customer/**").hasRole("CUSTOMER").anyRequest().authenticated())
         .sessionManagement(
             session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .userDetailsService(userDetailsService).httpBasic(withDefaults());
