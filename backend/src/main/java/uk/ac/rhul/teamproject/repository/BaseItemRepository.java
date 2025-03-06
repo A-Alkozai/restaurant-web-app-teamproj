@@ -11,10 +11,6 @@ import uk.ac.rhul.teamproject.model.BaseItem;
  * @author Jim Marris
  */
 @Repository
-public interface BaseItemRepository extends JpaRepository<BaseItem, Long> {
+public interface BaseItemRepository extends JpaRepository<BaseItem, Integer> {
 
-  default List<BaseItem> getMenuItems() {
-    return findAll();
-  }
 }
-

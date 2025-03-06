@@ -1,6 +1,7 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import MenuItem from './MenuItem.vue';
+import axios from 'axios';
 
 const filters = ref({
   vegan: false,
@@ -8,18 +9,18 @@ const filters = ref({
 });
 
 const menuItems = ref([]);
+const apiUrl = 'http://localhost:2800/api/menu';
 
-const fetchData = async () => {
-  try {
-    const response = await fetch("http://localhost:2800/api/getMenu");
-    const data = await response.json();
-    menuItems.value = data;
-  } catch (error) {
-    console.error("Error fetching menu:", error);
-  }
-}
+const fetchMenuItems = async () => {
+    try {
+        const response = await axios.get(apiUrl);
+        menuItems.value = response.data;
+    } catch (error) {
+        console.error('Error fetching menu items:', error);
+    }
+};
 
-fetchData();
+onMounted(fetchMenuItems)
 
 const filteredMenu = computed(() => {
   return menuItems.value.filter(item => {
