@@ -6,7 +6,7 @@ import '@/assets/base.css'
 <template>
   <div class="container">
     <header class="header">
-      <h1 class="logo">Restuarant</h1>
+      <h1 class="logo">OAXACA</h1>
       <nav class="nav">
         <RouterLink to="/" class="nav-link">Home</RouterLink>
         <RouterLink to="/menu" class="nav-link">Menu</RouterLink>
