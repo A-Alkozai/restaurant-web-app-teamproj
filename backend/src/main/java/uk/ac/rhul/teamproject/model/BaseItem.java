@@ -40,6 +40,12 @@ public class BaseItem {
   @Enumerated(EnumType.STRING)
   private Set<Allergen> allergies;
 
+  @ElementCollection
+  @JoinTable(name="dietary", joinColumns = @JoinColumn(name = "baseitem_id"))
+  @Column(name="dietary", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private Set<Dietary> dietary;
+  
   @Enumerated(EnumType.STRING)
   private Category category;
 
@@ -60,11 +66,12 @@ public class BaseItem {
    * @param carbs The amount of carbohydrates in grams
    * @param fat The amount of fat in grams
    * @param allergies Set of allergens present in the item
+   * @param dietary Set of dietary preferences for the item
    * @param category Which type of course the item is, e.g. Starter, Main, etc
    */
   public BaseItem(int id, String name, String description, float price, String imageUrl,
       boolean isVegan, boolean isGlutenFree, int calories, int protein, int carbs, int fat,
-      Set<Allergen> allergies, Category category) {
+      Set<Allergen> allergies, Set<Dietary> dietary, Category category) {
     this.id = id;
     this.name = name;
     this.description = description;
@@ -77,6 +84,7 @@ public class BaseItem {
     this.carbs = carbs;
     this.fat = fat;
     this.allergies = allergies;
+    this.dietary = dietary;
     this.category = category;
   }
 
@@ -129,6 +137,10 @@ public class BaseItem {
 
   public Set<Allergen> getAllergies() {
     return this.allergies;
+  }
+
+  public Set<Dietary> getDietary() {
+    return this.dietary;
   }
 
   public Category getCategory() {
@@ -184,6 +196,10 @@ public class BaseItem {
 
   public void setAllergies(Set<Allergen> allergies) {
     this.allergies = allergies;
+  }
+
+  public void setDietary(Set<Dietary> dietary) {
+    this.dietary = dietary;
   }
 
   public void setCategory(Category category) {
