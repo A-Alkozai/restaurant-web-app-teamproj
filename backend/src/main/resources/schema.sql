@@ -13,8 +13,6 @@ CREATE TABLE base_item(
   description VARCHAR(255),
   price DECIMAL(10, 2),
   image_url VARCHAR(255),
-  is_vegan BOOLEAN,
-  is_gluten_free BOOLEAN,
   calories INT,
   protein INT,
   carbs INT,
@@ -61,16 +59,16 @@ INSERT INTO base_item (id, name, description, price, image_url, is_vegan, is_glu
 12.99, 'https://placehold.co/300x300', FALSE, FALSE, 550, 35, 60, 20, 'MAIN'),
 
 (2, 'Enchiladas Verdes', 'Three corn tortillas rolled with shredded chicken, covered in green tomatillo sauce, melted cheese, and sour cream. Served with rice and beans.',
-14.99, 'https://placehold.co/300x300', FALSE, FALSE, 700, 40, 75, 30, 'MAIN'),
+14.99, 'https://placehold.co/300x300', 700, 40, 75, 30, 'MAIN'),
 
 (3, 'Chilles Rellenos', 'Poblano peppers stuffed with cheese, battered, and fried. Served with tomato sauce, rice, and beans.',
-15.99, 'https://placehold.co/300x300', TRUE, FALSE, 650, 25, 50, 35, 'MAIN'),
+15.99, 'https://placehold.co/300x300', 650, 25, 50, 35, 'MAIN'),
 
 (4, 'Carne Asada', 'Grilled marinated steak, served with guacamole, rice, beans, and warm tortillas.',
-18.99, 'https://placehold.co/300x300', FALSE, TRUE, 800, 50, 70, 40, 'MAIN'),
+18.99, 'https://placehold.co/300x300', 800, 50, 70, 40, 'MAIN'),
 
 (5, 'Tamales', 'Two steamed corn masa tamales filled with chicken or pork, wrapped in corn husks. Served with salsa.',
-10.99, 'https://placehold.co/300x300', FALSE, TRUE, 500, 20, 60, 15, 'MAIN');
+10.99, 'https://placehold.co/300x300', 500, 20, 60, 15, 'MAIN');
 
 -- Insert allergy relationships
 INSERT INTO allergen (baseitem_id, allergy) VALUES
@@ -83,3 +81,8 @@ INSERT INTO allergen (baseitem_id, allergy) VALUES
 (3, 'WHEAT'),
 (4, 'SOYBEANS'),
 (5, 'SOYBEANS');
+
+INSERT INTO dietary (baseitem_id, dietary) VALUES
+(3, 'VEGAN'),
+(4, 'GLUTENFREE'),
+(5, 'GLUTENFREE');
