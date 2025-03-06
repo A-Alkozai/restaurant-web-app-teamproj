@@ -41,8 +41,8 @@ public class BaseItem {
   private Set<Allergen> allergies;
 
   @ElementCollection
-  @JoinTable(name="dietary", joinColumns = @JoinColumn(name = "baseitem_id"))
-  @Column(name="dietary", nullable = false)
+  @JoinTable(name = "dietary", joinColumns = @JoinColumn(name = "baseitem_id"))
+  @Column(name = "dietary", nullable = false)
   @Enumerated(EnumType.STRING)
   private Set<Dietary> dietary;
   
