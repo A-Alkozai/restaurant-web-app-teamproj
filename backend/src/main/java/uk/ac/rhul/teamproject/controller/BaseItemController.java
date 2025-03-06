@@ -96,8 +96,6 @@ public class BaseItemController {
         existingItem.setName(updatedItem.getName());
         existingItem.setDescription(updatedItem.getDescription());
         existingItem.setPrice(updatedItem.getPrice());
-        existingItem.setIsVegan(updatedItem.getIsVegan());
-        existingItem.setIsGlutenFree(updatedItem.getIsGlutenFree());
         existingItem.setImageUrl(updatedItem.getImageUrl());
         existingItem.setCalories(updatedItem.getCalories());
         existingItem.setProtein(updatedItem.getProtein());
