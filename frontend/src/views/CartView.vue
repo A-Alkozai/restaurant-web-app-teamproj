@@ -16,17 +16,10 @@ const elapsedTime = ref('00:00:00');
 // Variable to store the timer interval ID
 let timerInterval = null;
 
-// Load cart items and order status from localStorage when the component mounts
+// Load cart items from localStorage when the component mounts
 onMounted(() => {
   const savedCart = JSON.parse(localStorage.getItem('cart')) || [];
   cartItems.value = savedCart;
-
-  const savedOrderTime = localStorage.getItem('orderTime');
-  if (savedOrderTime) {
-    orderPlaced.value = true;
-    orderTime.value = new Date(savedOrderTime);
-    startTimer(); // Start the timer if an order was previously placed
-  }
 });
 
 // Function to start the timer
@@ -47,11 +40,46 @@ onUnmounted(() => {
 });
 
 // Function to place an order
-function placeOrder() {
-  orderPlaced.value = true;
-  orderTime.value = new Date(); // Set the order time to the current time
-  localStorage.setItem('orderTime', orderTime.value.toISOString()); // Save the order time in localStorage
-  startTimer(); // Start the timer
+async function placeOrder() {
+  try {
+    // Send the order to the backend (replace with your actual API call)
+    const response = await fetch('http://localhost:2800/api/addOrder', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        customerId: 1, // Replace with actual customer ID
+        tableId: 1, // Replace with actual table ID
+        orderItems: cartItems.value.reduce((acc, item) => {
+          acc[item.id] = item.quantity;
+          return acc;
+        }, {}),
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to place order');
+    }
+
+    const order = await response.json();
+
+    // Fetch the order timestamp from the backend
+    const timestampResponse = await fetch(`http://localhost:2800/api/getOrderTimestamp/${order.id}`);
+    if (!timestampResponse.ok) {
+      throw new Error('Failed to fetch order timestamp');
+    }
+
+    const timestamp = await timestampResponse.json();
+
+    // Update the order time and start the timer
+    orderPlaced.value = true;
+    orderTime.value = new Date(timestamp); // Convert epoch timestamp to Date object
+    startTimer(); // Start the timer
+  } catch (error) {
+    console.error('Error placing order:', error);
+    alert('Failed to place order. Please try again.');
+  }
 }
 
 // Function to remove an item from the cart
