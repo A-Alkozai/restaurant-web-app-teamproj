@@ -52,8 +52,7 @@ function addToCart() {
       <p class="food-description">{{ props.description }}</p>
       <span>  {{ props.dietary.join(', ') }} </span>
       <div class="nutrition-toggle" @click="showNutritionalInfo = !showNutritionalInfo">
-        {{ showNutritionalInfo ? 'Hide Nutrition' : 'Show Nutrition' }}
-        <span class="toggle-icon">▼</span>
+        {{ showNutritionalInfo ? 'Hide Nutrition ▲' : 'Show Nutrition ▼' }}
       </div>
       <transition name="slide">
         <div v-if="showNutritionalInfo" class="nutrition-info">
