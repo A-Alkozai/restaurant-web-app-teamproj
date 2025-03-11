@@ -59,37 +59,45 @@ const fetchMenuItems = async () => {
 };
 
 const addItem = async () => {
-  try {
-    await axios.post(apiUrl, menuItem.value);
-    fetchMenuItems();
-    resetForm();
-  } catch (error) {
-    console.error('Error adding item:', error);
+  if (confirm("Are you sure that you want to add this item?") == true) {
+    try {
+      await axios.post(apiUrl, menuItem.value);
+      fetchMenuItems();
+      resetForm();
+    } catch (error) {
+      console.error('Error adding item:', error);
+    }
   }
 };
 
 const editItem = (item) => {
   menuItem.value = { ...item };
+  const target = document.getElementById("form");
+  target.scrollIntoView({ behavior: 'smooth'});
 };
 
 const updateItem = async () => {
-  try {
-    await axios.put(`${apiUrl}/${menuItem.value.id}`, menuItem.value);
-    const index = menuItems.value.findIndex(item => item.id === menuItem.value.id);
-    menuItems.value[index] = { ...menuItem.value };
-    alert("Menu item updated successfully!");
-  } catch (error) {
-    console.error("Error updating menu item:", error);
-    alert("Failed to update menu item.");
+  if (confirm("Are you sure that you want to update this item?") == true) {
+    try {
+      await axios.put(`${apiUrl}/${menuItem.value.id}`, menuItem.value);
+      const index = menuItems.value.findIndex(item => item.id === menuItem.value.id);
+      menuItems.value[index] = { ...menuItem.value };
+      alert("Menu item updated successfully!");
+    } catch (error) {
+      console.error("Error updating menu item:", error);
+      alert("Failed to update menu item.");
+    }
   }
 };
 
 const deleteItem = async (id) => {
-  try {
-    await axios.delete(`${apiUrl}/${id}`);
-    fetchMenuItems();
-  } catch (error) {
-    console.error('Error deleting item:', error);
+  if (confirm("Are you sure that you want to delete this item?") == true) {
+    try {
+      await axios.delete(`${apiUrl}/${id}`);
+      fetchMenuItems();
+    } catch (error) {
+      console.error('Error deleting item:', error);
+    }  
   }
 };
 
@@ -120,12 +128,8 @@ onMounted(() => {
 <template>
   <h1 class="header">Admin Menu</h1>
 
-  <div class="form">
+  <div id="form">
     <h2 class="form-header">Add or Update Items</h2>
-    <div class="form-group">
-      <label for="id">ID</label>
-      <input type="text" id="id" v-model="menuItem.id" required>
-    </div>
     <div class="form-group">
       <label for="name">Name</label>
       <input type="text" id="name" v-model="menuItem.name" required>
@@ -175,16 +179,17 @@ onMounted(() => {
         {{ category }}
       </label>
     </div>
-    <button type="button" @click="addItem">Add Menu Item</button>
-    <button type="button" @click="updateItem">Update Menu Item</button>
-    <button type="button" @click="resetForm">Clear Form</button>
+    <div class="button-group">
+      <button type="button" @click="addItem">Add Menu Item</button>
+      <button type="button" @click="updateItem">Update Menu Item</button>
+      <button type="button" @click="resetForm">Clear Form</button>
+    </div>
   </div>
   
   
   <div class="menu-list">
     <h2 class="menu-header">Menu</h2>
     <div v-for="(item, index) in menuItems" class="menu-item">
-      <p><strong>Item ID: </strong>{{ item.id }}</p>
       <h3><strong>Name: </strong>{{ item.name }}</h3>
       <p><strong>Description: </strong>{{ item.description }}</p>
       <p><strong>Price: </strong>£{{ item.price }}</p>
@@ -195,8 +200,10 @@ onMounted(() => {
       <p><strong>Allergens: </strong>{{ item.allergies }}</p>
       <p><strong>Dietary Preferences: </strong>{{ item.dietary }}</p>
       <p><strong>Category: </strong>{{ item.category }}</p>
-      <button @click="editItem(item)">Edit</button>
-      <button @click="deleteItem(item.id)">Delete</button>
+      <div class="button-group">
+        <button @click="editItem(item)">Edit</button>
+        <button @click="deleteItem(item.id)">Delete</button>
+      </div>
       <hr v-if="index !== menuItems.length - 1">
     </div>
   </div>
@@ -206,7 +213,7 @@ onMounted(() => {
 .header {
   text-align: center;
 }
-.form, .menu-list{
+#form, .menu-list{
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -232,7 +239,7 @@ onMounted(() => {
   padding: 8px;
   font-size: 14px;
   border: 1px solid #ccc;
-  border-radius: 4px;
+  border-radius: var(--border-radius);
 }
 .menu-header {
   text-align: center;
@@ -241,15 +248,23 @@ onMounted(() => {
   row-gap: 5px;
 }
 button {
+  flex: 1;
+  padding: 10px;
   background-color: var(--secondary);
   border-radius: var(--border-radius);
   border: none;
   color: white;
-  padding: 5px 5px;
   text-align: center;
   text-decoration: none;
-  width: 100%;
   margin: 2px;
+  font-weight: bold;
+}
+button:hover {
+  background-color: #3aa076;
+}
+.button-group {
+  display: flex;
+  width: 100%;
 }
 
 </style>
