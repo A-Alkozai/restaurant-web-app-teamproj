@@ -30,6 +30,9 @@ public class Order {
 
   private int customerId;
   private int tableId;
+  
+  @Column(name = "order_timestamp")
+  private long orderTimestamp;
 
   @ElementCollection
   @CollectionTable(name = "order_items", joinColumns = @JoinColumn(name = "order_id"))
@@ -46,6 +49,7 @@ public class Order {
   public Order() {
     this.customerId = -1;
     this.tableId = -1;
+    this.orderTimestamp = System.currentTimeMillis();
   }
 
   /**
@@ -62,6 +66,7 @@ public class Order {
     this.tableId = tableId;
     this.orderItems = orderItems;
     this.orderStatus = OrderStatus.CONFIRMED;
+    this.orderTimestamp = System.currentTimeMillis();
   }
 
   public Long getId() {
@@ -102,5 +107,13 @@ public class Order {
 
   public void setOrderItems(Map<Integer, Integer> orderItems) {
     this.orderItems = orderItems;
+  }
+
+  public long getOrderTimestamp() {
+    return orderTimestamp;
+  }
+
+  public void setOrderTimestamp(long orderTimestamp) {
+    this.orderTimestamp = orderTimestamp;
   }
 }

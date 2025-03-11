@@ -101,6 +101,22 @@ public class OrderController {
   }
 
   /**
+   * Retrieves the timestamp when an order was placed.
+   *
+   * @param id The ID of the order
+   * @return The order timestamp or 404 if order not found
+   */
+  @GetMapping("/getOrderTimestamp/{id}")
+  public ResponseEntity<?> getOrderTimestamp(@PathVariable Long id) {
+    return orderRepository.findById(id)
+        .map(order -> {
+          long timestamp = order.getOrderTimestamp();
+          return ResponseEntity.ok(timestamp);
+        })
+        .orElse(ResponseEntity.notFound().build());
+  }
+
+  /**
    * Updates an order in the database.
    *
    * @param id The ID of the order to update
@@ -119,6 +135,7 @@ public class OrderController {
       existingOrder.setTableId(orderDetails.getTableId());
       existingOrder.setOrderItems(orderDetails.getOrderItems());
       existingOrder.setOrderStatus(orderDetails.getOrderStatus());
+      existingOrder.setOrderTimestamp(orderDetails.getOrderTimestamp());
       Order updatedOrder = orderRepository.save(existingOrder);
       return ResponseEntity.ok(updatedOrder);
     }).orElse(ResponseEntity.notFound().build());

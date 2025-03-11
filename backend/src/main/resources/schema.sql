@@ -72,6 +72,23 @@ CREATE TABLE customer_orders (
     FOREIGN KEY (customer_id) REFERENCES customer(id)
 );
 
+CREATE TABLE orders (
+  id INTEGER DEFAULT nextval('order_id_seq') PRIMARY KEY,
+  customer_id INT NOT NULL,
+  table_id INT NOT NULL,
+  order_timestamp BIGINT NOT NULL,
+  order_status VARCHAR(20) CHECK (order_status IN ('DRAFT', 'CONFIRMED', 'PREPARING', 'READY', 'SERVED', 'COMPLETED', 'CANCELLED'))
+);
+
+CREATE TABLE order_items (
+  order_id INT,
+  item_id INT,
+  quantity INT CHECK (quantity > 0),
+  PRIMARY KEY (order_id, item_id),
+  FOREIGN KEY (order_id) REFERENCES orders(id),
+  FOREIGN KEY (item_id) REFERENCES base_item(id)
+);
+
 -- Insert menu items
 INSERT INTO base_item (name, description, price, image_url, calories, protein, carbs, fat, category) VALUES
 ('Tacos al Pastor', 'Three corn tortillas filled with marinated pork, pineapple, onions, and cilantro. Served with salsa.', 
