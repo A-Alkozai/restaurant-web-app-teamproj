@@ -131,10 +131,6 @@ onMounted(() => {
   <div id="form">
     <h2 class="form-header">Add or Update Items</h2>
     <div class="form-group">
-      <label for="id">ID</label>
-      <input type="text" id="id" v-model="menuItem.id" required>
-    </div>
-    <div class="form-group">
       <label for="name">Name</label>
       <input type="text" id="name" v-model="menuItem.name" required>
     </div>
@@ -194,7 +190,6 @@ onMounted(() => {
   <div class="menu-list">
     <h2 class="menu-header">Menu</h2>
     <div v-for="(item, index) in menuItems" class="menu-item">
-      <p><strong>Item ID: </strong>{{ item.id }}</p>
       <h3><strong>Name: </strong>{{ item.name }}</h3>
       <p><strong>Description: </strong>{{ item.description }}</p>
       <p><strong>Price: </strong>£{{ item.price }}</p>
