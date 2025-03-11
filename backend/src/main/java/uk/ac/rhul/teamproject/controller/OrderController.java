@@ -203,4 +203,15 @@ public class OrderController {
     List<Order> tableOrders = orderRepository.findByTableId(tableId);
     return ResponseEntity.ok(tableOrders);
   }
+
+  /**
+   * Retrieves all orders.
+   *
+   * @return List of all orders
+   */
+  @GetMapping("/getAllOrders")
+  public ResponseEntity<?> getAllOrders() {
+    List<Order> allOrders = orderRepository.findAll();
+    return ResponseEntity.ok(allOrders);
+  }
 }
