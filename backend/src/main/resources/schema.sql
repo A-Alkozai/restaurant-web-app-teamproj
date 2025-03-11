@@ -12,7 +12,7 @@ DROP SEQUENCE IF EXISTS order_id_seq;
 CREATE SEQUENCE order_id_seq;
 
 CREATE TABLE base_item(
-  id INT PRIMARY KEY,
+  id SERIAL PRIMARY KEY,
   name VARCHAR(100),
   description VARCHAR(255),
   price DECIMAL(10, 2),
@@ -90,20 +90,20 @@ CREATE TABLE order_items (
 );
 
 -- Insert menu items
-INSERT INTO base_item (id, name, description, price, image_url, calories, protein, carbs, fat, category) VALUES
-(1, 'Tacos al Pastor', 'Three corn tortillas filled with marinated pork, pineapple, onions, and cilantro. Served with salsa.', 
+INSERT INTO base_item (name, description, price, image_url, calories, protein, carbs, fat, category) VALUES
+('Tacos al Pastor', 'Three corn tortillas filled with marinated pork, pineapple, onions, and cilantro. Served with salsa.', 
 12.99, 'https://placehold.co/300x300', 550, 35, 60, 20, 'MAIN'),
 
-(2, 'Enchiladas Verdes', 'Three corn tortillas rolled with shredded chicken, covered in green tomatillo sauce, melted cheese, and sour cream. Served with rice and beans.',
+('Enchiladas Verdes', 'Three corn tortillas rolled with shredded chicken, covered in green tomatillo sauce, melted cheese, and sour cream. Served with rice and beans.',
 14.99, 'https://placehold.co/300x300', 700, 40, 75, 30, 'MAIN'),
 
-(3, 'Chilles Rellenos', 'Poblano peppers stuffed with cheese, battered, and fried. Served with tomato sauce, rice, and beans.',
+('Chilles Rellenos', 'Poblano peppers stuffed with cheese, battered, and fried. Served with tomato sauce, rice, and beans.',
 15.99, 'https://placehold.co/300x300', 650, 25, 50, 35, 'MAIN'),
 
-(4, 'Carne Asada', 'Grilled marinated steak, served with guacamole, rice, beans, and warm tortillas.',
+('Carne Asada', 'Grilled marinated steak, served with guacamole, rice, beans, and warm tortillas.',
 18.99, 'https://placehold.co/300x300', 800, 50, 70, 40, 'MAIN'),
 
-(5, 'Tamales', 'Two steamed corn masa tamales filled with chicken or pork, wrapped in corn husks. Served with salsa.',
+('Tamales', 'Two steamed corn masa tamales filled with chicken or pork, wrapped in corn husks. Served with salsa.',
 10.99, 'https://placehold.co/300x300', 500, 20, 60, 15, 'MAIN');
 
 -- Insert allergy relationships
