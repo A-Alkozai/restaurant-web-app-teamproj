@@ -1,8 +1,10 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 
+// Controls the fade-in page transition
 const isLoaded = ref(false);
 
+// Simulate initial page load animation
 onMounted(() => {
   setTimeout(() => {
     isLoaded.value = true;
@@ -12,12 +14,13 @@ onMounted(() => {
 
 <template>
   <div class="home-page" :class="{ 'loaded': isLoaded }">
-    <!-- Hero Section -->
+    <!-- Main hero section with background image -->
     <section class="hero-section" aria-label="Welcome to Oaxaca restaurant">
       <div class="hero-content">
         <h1 class="hero-title">Welcome to OAXACA</h1>
         <p class="hero-subtitle">The Best Mexican Restaurant in Egham</p>
         
+        <!-- Primary call-to-action -->
         <div class="cta-container">
           <router-link to="/menu" class="btn btn-primary">
             Explore Our Menu
@@ -27,7 +30,7 @@ onMounted(() => {
       </div>
     </section>
 
-    <!-- Info Cards -->
+    <!-- Information cards grid -->
     <section class="quick-info">
       <div class="info-card">
         <h3>Opening Hours</h3>
@@ -48,6 +51,7 @@ onMounted(() => {
 </template>
 
 <style scoped>
+/* Base page styles */
 .home-page {
   padding: 0;
   max-width: 100%;
@@ -60,9 +64,9 @@ onMounted(() => {
   opacity: 1;
 }
 
-/* Hero Section */
+/* Hero section styling */
 .hero-section {
-  background-image: url('https://via.placeholder.com/1600x900'); /* Replace with actual restaurant image */
+  background-image: url('https://via.placeholder.com/1600x900'); /* TODO: Replace with actual restaurant image */
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -76,6 +80,7 @@ onMounted(() => {
   margin-bottom: 2rem;
 }
 
+/* Dark overlay for text contrast */
 .hero-section::before {
   content: '';
   position: absolute;
@@ -96,6 +101,7 @@ onMounted(() => {
   text-align: center;
 }
 
+/* Responsive typography using modern clamp() */
 .hero-title {
   font-size: clamp(2.5rem, 8vw, 4rem);
   margin-bottom: 1rem;
@@ -113,7 +119,7 @@ onMounted(() => {
   animation: slideDown 1.2s ease-out;
 }
 
-/* CTA Button */
+/* Call-to-action button styling */
 .cta-container {
   display: flex;
   justify-content: center;
@@ -133,6 +139,7 @@ onMounted(() => {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Button hover effect layer */
 .hover-effect {
   position: absolute;
   top: 0;
@@ -144,6 +151,7 @@ onMounted(() => {
   transition: opacity 0.3s ease;
 }
 
+/* Interactive states */
 .btn-primary:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 15px rgba(66, 185, 131, 0.4);
@@ -153,7 +161,7 @@ onMounted(() => {
   opacity: 1;
 }
 
-/* Info Cards */
+/* Information cards grid layout */
 .quick-info {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -163,6 +171,7 @@ onMounted(() => {
   padding: 0 2rem;
 }
 
+/* Individual card styling */
 .info-card {
   background-color: white;
   padding: 2rem;
@@ -172,17 +181,13 @@ onMounted(() => {
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
 }
 
+/* Card hover animation */
 .info-card:hover {
   transform: translateY(-8px) scale(1.02);
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
 }
 
-.card-icon {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-  opacity: 0.9;
-}
-
+/* Typography for card content */
 .info-card h3 {
   font-size: 1.4rem;
   margin-bottom: 0.75rem;
@@ -195,7 +200,7 @@ onMounted(() => {
   font-size: 0.95rem;
 }
 
-/* Animations */
+/* Keyframe animations */
 @keyframes slideDown {
   from {
     opacity: 0;
@@ -216,25 +221,4 @@ onMounted(() => {
   }
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .hero-section {
-    min-height: 70vh;
-  }
 
-  .hero-content {
-    padding: 1rem;
-  }
-
-  .btn-primary {
-    width: 100%;
-    max-width: 250px;
-  }
-
-  .quick-info {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    padding: 0 1rem;
-  }
-}
-</style>
