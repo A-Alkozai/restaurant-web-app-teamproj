@@ -1,10 +1,8 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 
-// Add some reactive state for animations and interactions
 const isLoaded = ref(false);
 
-// Simulate loading complete
 onMounted(() => {
   setTimeout(() => {
     isLoaded.value = true;
@@ -14,33 +12,35 @@ onMounted(() => {
 
 <template>
   <div class="home-page" :class="{ 'loaded': isLoaded }">
-    <!-- Hero Section with parallax effect -->
-    <section class="hero-section">
+    <!-- Hero Section -->
+    <section class="hero-section" aria-label="Welcome to Oaxaca restaurant">
       <div class="hero-content">
         <h1 class="hero-title">Welcome to OAXACA</h1>
-        <p class="hero-subtitle">The best Mexican restaurant in Egham</p>
+        <p class="hero-subtitle">The Best Mexican Restaurant in Egham</p>
         
-        <!-- Enhanced call-to-action area -->
         <div class="cta-container">
-          <router-link to="/menu" class="btn btn-primary">Explore Our Menu</router-link>
+          <router-link to="/menu" class="btn btn-primary">
+            Explore Our Menu
+            <span class="hover-effect" aria-hidden="true"></span>
+          </router-link>
         </div>
       </div>
     </section>
-    
-    <!-- Quick info section -->
+
+    <!-- Info Cards -->
     <section class="quick-info">
       <div class="info-card">
-        <h3>Hours</h3>
+        <h3>Opening Hours</h3>
         <p>Mon-Thu: 4pm-10pm<br>Fri-Sun: 4pm-10pm</p>
       </div>
       
       <div class="info-card">
-        <h3>Location</h3>
+        <h3>Our Location</h3>
         <p>199 High Street<br>Egham, TW20 9EX</p>
       </div>
       
       <div class="info-card">
-        <h3>Contact</h3>
+        <h3>Contact Us</h3>
         <p>01784 123456<br>oaxaca@restaurant.com</p>
       </div>
     </section>
@@ -60,13 +60,13 @@ onMounted(() => {
   opacity: 1;
 }
 
-/* Hero Section with improved styling */
+/* Hero Section */
 .hero-section {
-  background-image: url('https://via.placeholder.com/1600x900'); /* Higher resolution placeholder */
+  background-image: url('https://via.placeholder.com/1600x900'); /* Replace with actual restaurant image */
   background-size: cover;
   background-position: center;
-  background-attachment: fixed; /* Parallax effect */
-  min-height: 80vh;
+  background-attachment: fixed;
+  min-height: 85vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,7 +76,6 @@ onMounted(() => {
   margin-bottom: 2rem;
 }
 
-/* Improved overlay with gradient for better text contrast */
 .hero-section::before {
   content: '';
   position: absolute;
@@ -84,7 +83,7 @@ onMounted(() => {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7)); /* Gradient overlay */
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8));
   z-index: 1;
 }
 
@@ -98,7 +97,7 @@ onMounted(() => {
 }
 
 .hero-title {
-  font-size: 4rem;
+  font-size: clamp(2.5rem, 8vw, 4rem);
   margin-bottom: 1rem;
   font-weight: 800;
   letter-spacing: -1px;
@@ -107,14 +106,14 @@ onMounted(() => {
 }
 
 .hero-subtitle {
-  font-size: 1.75rem;
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
   margin-bottom: 2.5rem;
   font-weight: 300;
   text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
   animation: slideDown 1.2s ease-out;
 }
 
-/* CTA container for the button */
+/* CTA Button */
 .cta-container {
   display: flex;
   justify-content: center;
@@ -122,32 +121,39 @@ onMounted(() => {
   animation: fadeIn 1.5s ease-out;
 }
 
-/* Primary button styling with improved hover effects */
-.btn {
-  padding: 0.85rem 1.75rem;
+.btn-primary {
+  position: relative;
+  padding: 0.85rem 2.5rem;
   border-radius: 50px;
-  text-decoration: none;
   font-size: 1.1rem;
   font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
-}
-
-.btn-primary {
-  background-color: var(--secondary, #42b983);
+  background-color: var(--secondary);
   color: white;
-  box-shadow: 0 4px 12px rgba(66, 185, 131, 0.3);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Enhanced hover effects */
+.hover-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
 .btn-primary:hover {
-  background-color: #3aa076;
   transform: translateY(-3px);
   box-shadow: 0 6px 15px rgba(66, 185, 131, 0.4);
 }
 
-/* Quick info section */
+.btn-primary:hover .hover-effect {
+  opacity: 1;
+}
+
+/* Info Cards */
 .quick-info {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -160,29 +166,36 @@ onMounted(() => {
 .info-card {
   background-color: white;
   padding: 2rem;
-  border-radius: 8px;
+  border-radius: 12px;
   text-align: center;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
 }
 
 .info-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-8px) scale(1.02);
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  opacity: 0.9;
 }
 
 .info-card h3 {
   font-size: 1.4rem;
   margin-bottom: 0.75rem;
-  color: #333;
+  color: var(--primary);
 }
 
 .info-card p {
   color: #666;
   line-height: 1.6;
+  font-size: 0.95rem;
 }
 
-/* Better animations */
+/* Animations */
 @keyframes slideDown {
   from {
     opacity: 0;
@@ -203,29 +216,25 @@ onMounted(() => {
   }
 }
 
-/* Responsive adjustments */
+/* Responsive */
 @media (max-width: 768px) {
-  .hero-title {
-    font-size: 2.5rem;
+  .hero-section {
+    min-height: 70vh;
   }
-  
-  .hero-subtitle {
-    font-size: 1.25rem;
+
+  .hero-content {
+    padding: 1rem;
   }
-  
-  .cta-container {
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-  }
-  
-  .btn {
+
+  .btn-primary {
     width: 100%;
     max-width: 250px;
   }
-  
+
   .quick-info {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0 1rem;
   }
 }
 </style>
