@@ -6,6 +6,7 @@ import axios from 'axios';
 const menuItems = ref([]);
 const dietary = ref([]);
 const filters = ref([]);
+const categories = ref([]);
 const apiUrl = 'http://localhost:2800/api/menu';
 
 const fetchMenuItems = async () => {
@@ -26,6 +27,15 @@ const fetchDietaryPreferences = async () => {
     }
 }
 
+const fetchCategories = async () => {
+  try {
+    const response = await axios.get(apiUrl + "/categories");
+    categories.value = response.data;
+  } catch (error) {
+    console.log("Error fetching categories:", error);
+  }  
+};
+
 const filteredMenu = computed(() => {
   if(filters.value.length === 0) {
     return menuItems.value;
@@ -35,9 +45,20 @@ const filteredMenu = computed(() => {
   )
 });
 
+const groupedMenu = computed(() => {
+  return filteredMenu.value.reduce((groups, item) => {
+    if (!groups[item.category]) {
+      groups[item.category] = [];
+    }
+    groups[item.category].push(item)
+    return groups;
+  }, {});
+});
+
 onMounted(() => {
   fetchMenuItems();
   fetchDietaryPreferences();
+  fetchCategories();
 });
 </script>
 
@@ -55,23 +76,26 @@ onMounted(() => {
       </div>
     </div>
 
-    <div class="card-container">
-      <MenuItem 
-        v-for="item in filteredMenu" 
-        :key="item.id"
-        :id="item.id"
-        :name="item.name"
-        :description="item.description"
-        :price="item.price"
-        :image-url="item.imageUrl"
-        :calories="item.calories"
-        :protein="item.protein"
-        :carbs="item.carbs"
-        :fat="item.fat"
-        :allergens="item.allergies"
-        :dietary="item.dietary"
-        :category="item.category"
-      />
+    <div v-for="(items, category) in groupedMenu" :key="category">
+      <h1 class="menu-title">{{ category }}</h1>
+      <div class="card-container" >
+        <MenuItem 
+          v-for="item in items" 
+          :key="item.name"
+          :id="item.id"
+          :name="item.name"
+          :description="item.description"
+          :price="item.price"
+          :image-url="item.imageUrl"
+          :calories="item.calories"
+          :protein="item.protein"
+          :carbs="item.carbs"
+          :fat="item.fat"
+          :allergens="item.allergies"
+          :dietary="item.dietary"
+          :category="item.category"
+        />
+      </div>
     </div>
   </div>
 </template>
