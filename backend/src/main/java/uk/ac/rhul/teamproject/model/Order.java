@@ -1,6 +1,5 @@
 package uk.ac.rhul.teamproject.model;
 
-import java.util.Map;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
@@ -14,6 +13,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.MapKeyColumn;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import java.util.Map;
+
 
 /**
  * Represents an order. An order contains information about the customer, table, ordered items and
@@ -69,12 +70,19 @@ public class Order {
     this.orderTimestamp = System.currentTimeMillis();
   }
 
+  /**
+   * Method for the addition of an item to Order.
+   *
+   * @param item BaseItem to be added
+   * @param quantity amount of an item added
+   */
   public void addItem(BaseItem item, int quantity) {
     if (item != null) {
       int itemId = item.getId();
       orderItems.put(itemId, orderItems.getOrDefault(itemId, 0) + quantity);
     }
   }
+
   public Long getId() {
     return id;
   }
