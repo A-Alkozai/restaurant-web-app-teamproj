@@ -86,7 +86,9 @@ onMounted(() => {
     </div>
 
     <div v-for="(items, category) in groupedMenu" :key="category">
-      <h1 class="menu-title" @click="toggleSection(category)">{{ category }}</h1>
+      <h1 class="menu-title" @click="toggleSection(category)">
+        {{ openSections.includes(category) ? category+ ' ▴' : category + ' ▾' }}
+      </h1>
       <div class="card-container" v-show="openSections.includes(category)">
         <MenuItem 
           v-for="item in items" 
