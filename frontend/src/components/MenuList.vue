@@ -7,6 +7,7 @@ const menuItems = ref([]);
 const dietary = ref([]);
 const filters = ref([]);
 const categories = ref([]);
+const openSections = ref([]);
 const apiUrl = 'http://localhost:2800/api/menu';
 
 const fetchMenuItems = async () => {
@@ -35,6 +36,14 @@ const fetchCategories = async () => {
     console.log("Error fetching categories:", error);
   }  
 };
+
+const toggleSection = (category) => {
+  if (openSections.value.includes(category)) {
+    openSections.value = openSections.value.filter(c => c !== category);
+  } else {
+    openSections.value.push(category);
+  }
+}
 
 const filteredMenu = computed(() => {
   if(filters.value.length === 0) {
@@ -77,8 +86,8 @@ onMounted(() => {
     </div>
 
     <div v-for="(items, category) in groupedMenu" :key="category">
-      <h1 class="menu-title">{{ category }}</h1>
-      <div class="card-container" >
+      <h1 class="menu-title" @click="toggleSection(category)">{{ category }}</h1>
+      <div class="card-container" v-show="openSections.includes(category)">
         <MenuItem 
           v-for="item in items" 
           :key="item.name"
