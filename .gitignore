@@ -142,3 +142,5 @@ yarn-error.log
 .vscode/
 
 # End of https://www.toptal.com/developers/gitignore/api/vue,vuejs,maven,java
+
+application-dev.properties
