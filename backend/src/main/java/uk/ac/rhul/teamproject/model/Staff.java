@@ -45,6 +45,17 @@ public class Staff {
     }
   }
 
+  /**
+   * Allows staff members to add/suggest an item to an order.
+   *
+   * @param order order to have item added to
+   * @param item item to suggest to be added
+   * @param quantity amount to add
+   */
+  public void suggestItem(Order order, BaseItem item, int quantity) {
+    order.addItem(item, quantity);
+  }
+
   public int getId() {
     return id;
   }
