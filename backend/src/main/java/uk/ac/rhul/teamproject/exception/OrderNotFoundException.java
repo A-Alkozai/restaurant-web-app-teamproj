@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 
 @ResponseStatus(HttpStatus.NOT_FOUND)
 public class OrderNotFoundException extends RuntimeException {
-    public OrderNotFoundException(Long id) {
-        super("Could not find order with specified id: " + id);
-    }
-} 
+  public OrderNotFoundException(Long id) {
+    super("Could not find order with specified id: " + id);
+  }
+}
