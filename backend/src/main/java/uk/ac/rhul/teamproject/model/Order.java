@@ -80,6 +80,8 @@ public class Order {
     if (item != null) {
       int itemId = item.getId();
       orderItems.put(itemId, orderItems.getOrDefault(itemId, 0) + quantity);
+    } else {
+      System.out.println("Invalid order or item.");
     }
   }
 
