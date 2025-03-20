@@ -40,7 +40,15 @@
     data() {
       return {
         orders: [
-          { id: 101, table_id: 5, items: ['Tacos al Pastor', 'Chips & Salsa'], status: 'CONFIRMED' }
+        { id: 101, table_id: 5, items: ['Tacos al Pastor', 'Chips & Salsa'], status: 'CONFIRMED' },
+        { id: 102, table_id: 8, items: ['Enchiladas Verdes', 'Elote'], status: 'PREPARING' },
+        { id: 103, table_id: 3, items: ['Tamales', 'Churros'], status: 'READY' },
+        { id: 104, table_id: 7, items: ['Carne Asada', 'Mexican Rice'], status: 'CONFIRMED' },
+        { id: 105, table_id: 4, items: ['Vegetarian Burrito', 'Street Corn Salad'], status: 'PREPARING' },
+        { id: 106, table_id: 9, items: ['Chips & Salsa', 'Fresh Guacamole'], status: 'READY' },
+        { id: 107, table_id: 2, items: ['Flan', 'Tres Leches Cake'], status: 'SERVED' },
+        { id: 108, table_id: 6, items: ['Sopapillas', 'Churros'], status: 'COMPLETED' },
+        { id: 109, table_id: 1, items: ['Enchiladas Verdes', 'Refried Beans'], status: 'CANCELLED' }
         ],
       };
     },
@@ -82,14 +90,16 @@
     margin-top: 15px;
     padding: 20px;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     gap: 10px;
+    justify-content: center;
   }
 
   .order-item {
     border: 2px solid black;
     padding-bottom: 10px;
-    width: 400px;
+    width: 350px;
   }
   
 </style>
