@@ -1,8 +1,5 @@
 package uk.ac.rhul.teamproject.data;
 
-import lombok.Data;
-
-@Data
 public class ChargeRequest {
 
   public enum Currency {
@@ -11,7 +8,49 @@ public class ChargeRequest {
 
   private String description;
   private int amount;
-  private String currency;
+  private Currency currency;
   private String stripeToken;
   private Long orderId;
+
+  // Getters
+  public String getDescription() {
+    return description;
+  }
+
+  public int getAmount() {
+    return amount;
+  }
+
+  public Currency getCurrency() {
+    return currency;
+  }
+
+  public String getStripeToken() {
+    return stripeToken;
+  }
+
+  public Long getOrderId() {
+    return orderId;
+  }
+
+  // Setters
+  public void setDescription(String description) {
+    this.description = description;
+  }
+
+  public void setAmount(int amount) {
+    this.amount = amount;
+  }
+
+  public void setCurrency(Currency currency) {
+    this.currency = currency;
+  }
+
+  public void setStripeToken(String stripeToken) {
+    this.stripeToken = stripeToken;
+  }
+
+  public void setOrderId(Long orderId) {
+    this.orderId = orderId;
+  }
 }
