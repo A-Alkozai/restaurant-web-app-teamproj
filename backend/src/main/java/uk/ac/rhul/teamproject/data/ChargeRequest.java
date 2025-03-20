@@ -1,7 +1,15 @@
 package uk.ac.rhul.teamproject.data;
 
+/**
+ * Represents a payment charge request containing details needed for processing a payment through
+ * Stripe.
+ */
 public class ChargeRequest {
 
+  /**
+   * Currency enum representing different stripe accepted currencies.
+   *
+   */
   public enum Currency {
     EUR, GBP, USD;
   }
