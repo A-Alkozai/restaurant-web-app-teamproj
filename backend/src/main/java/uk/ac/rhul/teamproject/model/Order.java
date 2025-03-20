@@ -30,7 +30,7 @@ public class Order {
 
   private int customerId;
   private int tableId;
-  
+
   @Column(name = "order_timestamp")
   private long orderTimestamp;
 

@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import StripePaymentWidget from '@/components/StripePaymentWidget.vue';
 
 // Reactive state for cart items
 const cartItems = ref([]);
@@ -15,6 +16,12 @@ const elapsedTime = ref('00:00:00');
 
 // Variable to store the timer interval ID
 let timerInterval = null;
+
+// Reactive state to track whether to show the payment widget
+const showPayment = ref(false);
+
+// Reactive state to store the order ID
+const orderId = ref(null);
 
 // Load cart items from localStorage when the component mounts
 onMounted(() => {
@@ -42,7 +49,7 @@ onUnmounted(() => {
 // Function to place an order
 async function placeOrder() {
   try {
-    // Send the order to the backend (replace with your actual API call)
+    // Create the order first
     const response = await fetch('http://localhost:2800/api/addOrder', {
       method: 'POST',
       headers: {
@@ -59,13 +66,25 @@ async function placeOrder() {
     });
 
     if (!response.ok) {
-      throw new Error('Failed to place order');
+      throw new Error('Failed to place order.');
     }
 
     const order = await response.json();
+    orderId.value = order.id;
+    
+    // Show payment widget
+    showPayment.value = true;
+  } catch (error) {
+    console.error('Error placing order:', error);
+    alert('Failed to place order. Please try again.');
+  }
+}
 
-    // Fetch the order timestamp from the backend
-    const timestampResponse = await fetch(`http://localhost:2800/api/getOrderTimestamp/${order.id}`);
+// Handle successful payment
+const handlePaymentSuccess = async (paymentIntent) => {
+  try {
+    // Fetch the order timestamp and complete the order process
+    const timestampResponse = await fetch(`http://localhost:2800/api/getOrderTimestamp/${orderId.value}`);
     if (!timestampResponse.ok) {
       throw new Error('Failed to fetch order timestamp');
     }
@@ -74,13 +93,20 @@ async function placeOrder() {
 
     // Update the order time and start the timer
     orderPlaced.value = true;
-    orderTime.value = new Date(timestamp); // Convert epoch timestamp to Date object
-    startTimer(); // Start the timer
+    orderTime.value = new Date(timestamp);
+    startTimer();
+    
+    // Clear the cart
+    cartItems.value = [];
+    localStorage.setItem('cart', JSON.stringify([]));
+    
+    // Hide payment widget
+    showPayment.value = false;
   } catch (error) {
-    console.error('Error placing order:', error);
-    alert('Failed to place order. Please try again.');
+    console.error('Error completing order:', error);
+    alert('DEBUG: Payment successful but failed to complete order process.');
   }
-}
+};
 
 // Function to remove an item from the cart
 function removeItem(index) {
@@ -105,20 +131,36 @@ const totalPrice = computed(() => {
 
     <!-- Cart items and order details -->
     <div v-else>
-      <ul class="cart-list">
-        <li v-for="(item, index) in cartItems" :key="item.id" class="cart-item">
-          <div class="item-details">
-            <p class="item-name"><strong>{{ item.name }}</strong></p>
-            <p>Price: £{{ item.price }}</p>
-            <p>Quantity: {{ item.quantity }}</p>
-          </div>
-          <button @click="removeItem(index)" class="btn btn-danger">Remove</button>
-        </li>
-      </ul>
+      <!-- Show payment widget when ready for payment -->
+      <div v-if="showPayment" class="payment-container">
+        <h2>Complete Payment</h2>
+        <StripePaymentWidget 
+          :amount="Number(totalPrice)"
+          :order-id="orderId"
+          @payment-success="handlePaymentSuccess"
+        />
+        <button @click="showPayment = false" class="btn btn-secondary">
+          Cancel Payment
+        </button>
+      </div>
 
-      <!-- Total price and place order button -->
-      <p class="total-price"><strong>Total Price: £{{ totalPrice }}</strong></p>
-      <button @click="placeOrder" class="btn btn-primary">Place Order</button>
+      <!-- Show cart contents when not in payment mode -->
+      <div v-else>
+        <ul class="cart-list">
+          <li v-for="(item, index) in cartItems" :key="item.id" class="cart-item">
+            <div class="item-details">
+              <p class="item-name"><strong>{{ item.name }}</strong></p>
+              <p>Price: £{{ item.price }}</p>
+              <p>Quantity: {{ item.quantity }}</p>
+            </div>
+            <button @click="removeItem(index)" class="btn btn-danger">Remove</button>
+          </li>
+        </ul>
+
+        <!-- Total price and place order button -->
+        <p class="total-price"><strong>Total Price: £{{ totalPrice }}</strong></p>
+        <button @click="placeOrder" class="btn btn-primary">Place Order</button>
+      </div>
 
       <!-- Order status section -->
       <div v-if="orderPlaced" class="order-status">
@@ -203,5 +245,24 @@ h1 {
   border-radius: var(--border-radius);
   box-shadow: var(--shadow);
   text-align: center;
+}
+
+.payment-container {
+  background: white;
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  margin: 2rem 0;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  margin-top: 1rem;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
 }
 </style>
