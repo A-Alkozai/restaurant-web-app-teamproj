@@ -53,7 +53,11 @@ public class Staff {
    * @param quantity amount to add
    */
   public void suggestItem(Order order, BaseItem item, int quantity) {
-    order.addItem(item, quantity);
+    if (order != null && item != null) {
+      order.addItem(item, quantity);
+    } else {
+      System.out.println("Invalid order or item.");
+    }
   }
 
   public int getId() {
