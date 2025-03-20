@@ -3,8 +3,8 @@ package uk.ac.rhul.teamproject.controller;
 import com.stripe.exception.StripeException;
 import com.stripe.model.PaymentIntent;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -33,7 +33,7 @@ public class CheckoutController {
    * @return ResponseEntity containing either a ChargeResponse with the client secret and status, or
    *         an error message if the creation fails
    */
-  @PostMapping(value="/createPaymentIntent", produces = MediaType.APPLICATION_JSON_VALUE)
+  @PostMapping(value = "/createPaymentIntent", produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<?> createPaymentIntent(@RequestBody ChargeRequest chargeRequest) {
     try {
       PaymentIntent intent = stripeService.createPaymentIntent(chargeRequest);
