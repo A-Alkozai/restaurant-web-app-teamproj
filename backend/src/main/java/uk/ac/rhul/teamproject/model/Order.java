@@ -14,8 +14,6 @@ import jakarta.persistence.MapKeyColumn;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import java.util.Map;
-import org.springframework.beans.factory.annotation.Autowired;
-import uk.ac.rhul.teamproject.repository.BaseItemRepository;
 
 /**
  * Represents an order. An order contains information about the customer, table, ordered items and
@@ -32,7 +30,7 @@ public class Order {
 
   private int customerId;
   private int tableId;
-  
+
   @Column(name = "order_timestamp")
   private long orderTimestamp;
 
@@ -44,9 +42,6 @@ public class Order {
 
   @Enumerated(EnumType.STRING)
   private OrderStatus orderStatus;
-
-  @Autowired
-  private BaseItemRepository baseItemRepository;
 
   /**
    * Constructs an empty Order object.
@@ -72,23 +67,6 @@ public class Order {
     this.orderItems = orderItems;
     this.orderStatus = OrderStatus.CONFIRMED;
     this.orderTimestamp = System.currentTimeMillis();
-  }
-
-  /**
-   * Calculates the total price of the order by adding up all items and quantities.
-   *
-   * @return The total price of the order
-   */
-  public int CalculateTotal() {
-    int total = 0;
-    for (Map.Entry<Integer, Integer> entry : orderItems.entrySet()) {
-      int itemId = entry.getKey();
-      int quantity = entry.getValue();
-      BaseItem item = baseItemRepository.findById(itemId)
-          .orElseThrow(() -> new RuntimeException("Item not found: " + itemId));
-      total += item.getPrice() * quantity;
-    }
-    return total;
   }
 
   public Long getId() {
