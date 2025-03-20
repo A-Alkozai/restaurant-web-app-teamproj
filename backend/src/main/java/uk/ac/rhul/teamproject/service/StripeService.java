@@ -23,7 +23,7 @@ import uk.ac.rhul.teamproject.repository.OrderRepository;
 @Service
 public class StripeService {
 
-  @Value("${stripe.secret.key}")
+  @Value("${STRIPE_SECRET_KEY}")
   private String secretKey;
 
   @Autowired
