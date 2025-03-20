@@ -13,6 +13,7 @@ import '@/assets/base.css'
         <RouterLink to="/cart" class="nav-link">Cart</RouterLink>
         <RouterLink to="/login" class="nav-link">Login</RouterLink>
         <RouterLink to="/admin-menu" class="nav-link">Admin Menu</RouterLink>
+        <RouterLink to="/staff-page" class="nav-link">Staff Page</RouterLink>
       </nav>
     </header>
     
