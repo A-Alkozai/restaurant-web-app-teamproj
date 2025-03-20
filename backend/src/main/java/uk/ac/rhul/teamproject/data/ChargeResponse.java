@@ -1,11 +1,8 @@
 package uk.ac.rhul.teamproject.data;
 
-import lombok.Data;
-
 /**
  * Represents a response object for payment charge operations.
  */
-@Data
 public class ChargeResponse {
   private String clientSecret;
   private String status;
@@ -18,6 +15,22 @@ public class ChargeResponse {
    */
   public ChargeResponse(String clientSecret, String status) {
     this.clientSecret = clientSecret;
+    this.status = status;
+  }
+
+  public String getClientSecret() {
+    return clientSecret;
+  }
+
+  public void setClientSecret(String clientSecret) {
+    this.clientSecret = clientSecret;
+  }
+
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(String status) {
     this.status = status;
   }
 }
