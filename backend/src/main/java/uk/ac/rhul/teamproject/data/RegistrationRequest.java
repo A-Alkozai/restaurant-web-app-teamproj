@@ -1,4 +1,4 @@
-package uk.ac.rhul.teamproject.dto;
+package uk.ac.rhul.teamproject.data;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
