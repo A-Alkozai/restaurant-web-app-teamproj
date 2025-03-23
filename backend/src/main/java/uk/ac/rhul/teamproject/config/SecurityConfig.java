@@ -56,14 +56,24 @@ public class SecurityConfig {
    */
   @Bean
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-    http.csrf((csrf) -> csrf.disable()).cors(withDefaults())
-        .authorizeHttpRequests(auth -> auth.requestMatchers("/api/auth/register").permitAll()
-            .requestMatchers("/api/auth/admin/**").hasRole("ADMIN").requestMatchers("/api/admin/**")
-            .hasRole("ADMIN").requestMatchers("/api/staff/**").hasRole("STAFF")
-            .requestMatchers("/api/customer/**").hasRole("CUSTOMER").anyRequest().authenticated())
+    http.csrf((csrf) -> csrf.disable())
+        .cors(withDefaults())
+        .authorizeHttpRequests(auth -> auth
+            // Swagger UI endpoints
+            .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
+            // Public endpoints
+            .requestMatchers("/api/auth/register", "/api/menu").permitAll()
+            // Admin endpoints
+            .requestMatchers("/api/auth/admin/**", "/api/admin/**").hasRole("ADMIN")
+            // Staff endpoints
+            .requestMatchers("/api/staff/**").hasRole("STAFF")
+            // Customer endpoints
+            .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
+            .anyRequest().authenticated())
         .sessionManagement(
             session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .userDetailsService(userDetailsService).httpBasic(withDefaults());
+        .userDetailsService(userDetailsService)
+        .httpBasic(withDefaults());
 
     return http.build();
   }
