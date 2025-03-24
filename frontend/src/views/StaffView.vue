@@ -14,8 +14,8 @@
 
     <!-- Notify Waiters Section -->
     <div class="notify-section">
+      <input v-model="orderNumber" type="text" placeholder="Order ID" />
       <button @click="notifyWaiters">Notify Waiters</button>
-      <input v-model="orderNumber" type="text" placeholder="Order Number" />
     </div>
 
     <!-- Orders List -->
@@ -77,6 +77,30 @@
 
   .notify-section {
     margin-bottom: 20px;
+
+    button {
+      font-size: 1rem;
+      color: white;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid rgb(0, 0, 0);
+      background-color: var(--secondary);
+      cursor: pointer;
+   }
+
+    button:hover {
+      background-color: #3aa076;
+    }
+
+    input {
+      font-size: 1rem;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid rgb(0, 0, 0);
+      border-right: none;
+      background-color: rgba(0, 0, 0, 0.15);
+      max-width: 90px;
+      text-align: center;
+    }
+
   }
 
   .orders-container {
