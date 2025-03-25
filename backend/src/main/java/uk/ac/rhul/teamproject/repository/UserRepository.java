@@ -9,7 +9,7 @@ import uk.ac.rhul.teamproject.model.User;
  * User repository.
  */
 @Repository
-public interface UserRepository extends JpaRepository<User, Long> {
+public interface UserRepository extends JpaRepository<User, Integer> {
   /**
    * finds a user by their username.
    *
