@@ -18,6 +18,41 @@
       <button @click="notifyWaiters">Notify Waiters</button>
     </div>
 
+    <!-- Key Table -->
+    <div class="key">
+      <h3 class="key__title">Key:</h3>
+      <ul class="key__list">
+        <div>
+          <div class="key__element">
+            <div class="key__icon --grey"></div>
+            <li class="key__name">N/A</li>
+          </div>
+          <div class="key__element">
+            <div class="key__icon --purple"></div>
+            <li class="key__name">Confirmed</li>
+          </div>
+          <div class="key__element">
+            <div class="key__icon --blue"></div>
+            <li class="key__name">Preparing</li>
+          </div>
+        </div>
+        <div>
+          <div class="key__element">
+            <div class="key__icon --orange"></div>
+            <li class="key__name">Ready</li>
+          </div>
+          <div class="key__element">
+            <div class="key__icon --green"></div>
+            <li class="key__name">Served</li>
+          </div>
+          <div class="key__element">
+            <div class="key__icon --red"></div>
+            <li class="key__name">Cancelled</li>
+          </div>
+        </div>
+      </ul>
+    </div>
+
     <!-- Orders List -->
     <div class="orders-container">
       <h2>Orders</h2>
@@ -110,6 +145,63 @@
       text-align: center;
     }
 
+  }
+
+  .key {
+    border: 2px solid black;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    max-width: fit-content;
+    padding: 1rem;
+    text-align: start;
+  }
+
+  .key__list {
+    display: flex;
+    column-gap: 1.5rem;
+    list-style-type: none;
+  }
+
+  .key__title {
+    text-decoration: underline;
+    margin-bottom: 0.5rem;
+  }
+
+  .key__element {
+    display: flex;
+    align-items: center;
+    column-gap: 0.5rem;
+  }
+
+  .key__icon {
+    height: 15px;
+    width: 15px;
+    border-radius: 100%;
+    border: 2px solid black;
+  }
+
+  .--grey {
+    background-color: rgb(171, 173, 171);
+  }
+
+  .--blue {
+    background-color: rgb(0, 191, 255);
+  }
+  
+  .--orange {
+    background-color: rgb(255, 136, 0);
+  }
+  
+  .--green {
+    background-color: rgb(41, 206, 41);
+  }
+
+  .--purple {
+    background-color: rgb(167, 139, 250);
+  }
+
+  .--red {
+    background-color: rgb(238, 14, 14);
   }
 
   .orders-container {
