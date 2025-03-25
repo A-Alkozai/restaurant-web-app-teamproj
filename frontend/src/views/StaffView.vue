@@ -4,17 +4,17 @@
 
     <!-- Role Selector -->
     <div class="role-selector">
-      <label for="role">Role: </label>
-      <select id="role" v-model="selectedRole">
-        <option value="Admin">Admin</option>
-        <option value="Kitchen">Kitchen</option>
-        <option value="Waiter">Waiter</option>
+      <p>Role: </p>
+      <select id="role">
+        <option value="admin">Admin</option>
+        <option value="kitchen">Kitchen</option>
+        <option value="waiter">Waiter</option>
       </select>
     </div>
 
     <!-- Notify Waiters Section -->
     <div class="notify-section">
-      <input v-model="orderNumber" type="text" placeholder="Order ID" />
+      <input v-model="orderNumber" type="text" placeholder="Order ID"/>
       <button @click="notifyWaiters">Notify Waiters</button>
     </div>
 
@@ -72,7 +72,16 @@
   }
 
   .role-selector {
-    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    margin-block: 1rem;
+    font-size: 1.2rem;
+    column-gap: 0.4rem;
+
+    select {
+      font-size: 1rem;
+      border: 1px solid rgb(0, 0, 0, 0.4);
+    }
   }
 
   .notify-section {
