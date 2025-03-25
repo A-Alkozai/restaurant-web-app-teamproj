@@ -1,86 +1,86 @@
 package uk.ac.rhul.teamproject.controller;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
+import java.io.IOException;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import uk.ac.rhul.teamproject.data.RegistrationRequest;
-import uk.ac.rhul.teamproject.model.Role;
-import uk.ac.rhul.teamproject.model.User;
-import uk.ac.rhul.teamproject.repository.UserRepository;
+import uk.ac.rhul.teamproject.data.AuthRequest;
+import uk.ac.rhul.teamproject.data.AuthResponse;
+import uk.ac.rhul.teamproject.data.RegisterRequest;
+import uk.ac.rhul.teamproject.service.AuthService;
+
+
 
 /**
- * Authentication controller class.
+ * Authentication Controller that manages registration, login and refresh.
  */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
-  private final UserRepository userRepository;
-  private final PasswordEncoder passwordEncoder;
+  private final AuthService service;
 
   /**
-   * Authententication controller intialiser.
+   * Constructor.
    *
-   * @param userRepository Repository storing all users.
-   * @param passwordEncoder Password encoder using the inbuilt one provided by springframework.
+   * @param service To be able to use the register, authenticate and refreshToken methods.
    */
-  public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder) {
-    this.userRepository = userRepository;
-    this.passwordEncoder = passwordEncoder;
+  public AuthController(AuthService service) {
+    super();
+    this.service = service;
   }
 
   /**
-   * To register customers.
+   * Registration for customers.
    *
-   * @param request Stores the username and password.
-   * @return returns an OK status code if registered succesfully or a bad request if the username
-   *         already exists.
+   * @param request To be proccessed.
+   * @return Whether or not registration was successful.
    */
   @PostMapping("/register")
-  public ResponseEntity<?> registerCustomer(@Valid @RequestBody RegistrationRequest request) {
-    return registerUser(request, Role.CUSTOMER, "Customer");
+  public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
+    return ResponseEntity.ok(service.register(request));
   }
 
   /**
-   * To register staff.
+   * To allows users to login.
    *
-   * @param request Stores the username and password.
-   * @return returns an OK status code if registered succesfully or a bad request if the username
-   *         already exists.
+   * @param request To be proccessed.
+   * @return Whether or not authenitcation was successful.
    */
-  @PostMapping("/admin/register-staff")
-  public ResponseEntity<?> registerStaff(@Valid @RequestBody RegistrationRequest request) {
-    return registerUser(request, Role.STAFF, "Staff");
+  @PostMapping("/authenticate")
+  public ResponseEntity<AuthResponse> authenticate(@RequestBody AuthRequest request) {
+    return ResponseEntity.ok(service.authenticate(request));
   }
 
   /**
-   * To register admins.
+   * Handles JWT token refresh requests.
    *
-   * @param request Stores the username and password.
-   * @return returns an OK status code if registered succesfully or a bad request if the username
-   *         already exists.
+   * @param request To be proccessed.
+   * @param response Will contain new access token or error status.
+   * @throws IOException If output stream fails.
    */
-  @PostMapping("/admin/register-admin")
-  public ResponseEntity<?> registerAdmin(@Valid @RequestBody RegistrationRequest request) {
-    return registerUser(request, Role.ADMIN, "Admin");
+  @PostMapping("/refresh-token")
+  public void refreshToken(HttpServletRequest request, HttpServletResponse response)
+      throws IOException {
+    service.refreshToken(request, response);
   }
 
-  private ResponseEntity<?> registerUser(RegistrationRequest request, Role role, String roleName) {
-    if (userRepository.existsByUsername(request.username())) {
-      return ResponseEntity.badRequest().body("Username already exists");
-    }
-
-    User user = new User();
-    user.setUsername(request.username());
-    user.setPassword(passwordEncoder.encode(request.password()));
-    user.setRole(role);
-    userRepository.save(user);
-
-    return ResponseEntity.ok(roleName + " registered successfully");
+  /**
+   * To register admin and staff.
+   *
+   * @param request To be proccessed.
+   * @return Whether or not registration was successful.
+   */
+  @PostMapping("/admin/register")
+  @PreAuthorize("hasRole('ADMIN')")
+  public ResponseEntity<AuthResponse> adminRegister(@Valid @RequestBody RegisterRequest request) {
+    return ResponseEntity.ok(service.registerAdminOrStaff(request));
   }
 
 }
