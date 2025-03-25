@@ -7,15 +7,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
 import org.springframework.security.access.hierarchicalroles.RoleHierarchyImpl;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -27,14 +25,22 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-  private final UserDetailsService userDetailsService;
+  private final JwtAuthenticationFilter jwtAuthFilter;
+  private final AuthenticationProvider authenticationProvider;
+  private UserDetailsService userDetailsService;
 
   /**
-   * Intialiser.
+   * Constructor.
    *
-   * @param userDetailsService loads user-specific data.
+   * @param jwtAuthFilter To use the filter.
+   * @param authenticationProvider To use the authenicationProvider,
+   * @param userDetailsService To use the userDetailsService.
    */
-  public SecurityConfig(UserDetailsService userDetailsService) {
+  public SecurityConfig(JwtAuthenticationFilter jwtAuthFilter,
+      AuthenticationProvider authenticationProvider, UserDetailsService userDetailsService) {
+    super();
+    this.jwtAuthFilter = jwtAuthFilter;
+    this.authenticationProvider = authenticationProvider;
     this.userDetailsService = userDetailsService;
   }
 
@@ -56,49 +62,23 @@ public class SecurityConfig {
    */
   @Bean
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-    http.csrf((csrf) -> csrf.disable())
-        .cors(withDefaults())
-        .authorizeHttpRequests(auth -> auth
-            // Swagger UI endpoints
-            .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
-            // Public endpoints
-            .requestMatchers("/api/auth/register", "/api/menu").permitAll()
-            // Admin endpoints
-            .requestMatchers("/api/auth/admin/**", "/api/admin/**").hasRole("ADMIN")
-            // Staff endpoints
-            .requestMatchers("/api/staff/**").hasRole("STAFF")
-            // Customer endpoints
-            .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
-            .anyRequest().authenticated())
+    http.csrf((csrf) -> csrf.disable()).cors(withDefaults()).authorizeHttpRequests(auth -> auth
+        // Swagger UI endpoints
+        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
+        // Public endpoints
+        .requestMatchers("/api/auth/**", "/api/menu").permitAll()
+        // Admin endpoints
+        .requestMatchers("/api/auth/admin/**", "/api/admin/**").hasRole("ADMIN")
+        // Staff endpoints
+        .requestMatchers("/api/staff/**").hasAnyRole("STAFF", "ADMIN")
+        // Customer endpoints
+        .requestMatchers("/api/customer/**").hasAnyRole("CUSTOMER", "STAFF", "ADMIN").anyRequest()
+        .authenticated())
         .sessionManagement(
             session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .userDetailsService(userDetailsService)
-        .httpBasic(withDefaults());
-
+        .userDetailsService(userDetailsService).authenticationProvider(authenticationProvider)
+        .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
     return http.build();
-  }
-
-  /**
-   * password encoder.
-   *
-   * @return encrypted password.
-   */
-  @Bean
-  public PasswordEncoder passwordEncoder() {
-    return new BCryptPasswordEncoder();
-  }
-
-  /**
-   * Authenticates user credentials.
-   *
-   * @param authenticationConfiguration used to retrieve AuthenticationManager.
-   * @return Configured AuthenticationManager.
-   * @throws Exception If an exception occurs trying to retreive AuthenticationManager.
-   */
-  @Bean
-  public AuthenticationManager authenticationManager(
-      AuthenticationConfiguration authenticationConfiguration) throws Exception {
-    return authenticationConfiguration.getAuthenticationManager();
   }
 
   /**
