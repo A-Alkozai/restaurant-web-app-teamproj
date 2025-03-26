@@ -14,6 +14,7 @@ import jakarta.persistence.MapKeyColumn;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import java.util.Map;
+import jakarta.persistence.FetchType;
 
 /**
  * Represents an order. An order contains information about the customer, table, ordered items and
@@ -34,7 +35,7 @@ public class Order {
   @Column(name = "order_timestamp")
   private long orderTimestamp;
 
-  @ElementCollection
+  @ElementCollection(fetch = FetchType.EAGER)
   @CollectionTable(name = "order_items", joinColumns = @JoinColumn(name = "order_id"))
   @MapKeyColumn(name = "item_id")
   @Column(name = "quantity")
