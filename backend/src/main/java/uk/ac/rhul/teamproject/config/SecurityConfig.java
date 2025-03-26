@@ -73,9 +73,9 @@ public class SecurityConfig {
         .requestMatchers("/api/auth/admin/**", "/api/admin/**").hasRole("ADMIN")
         // Staff endpoints
         .requestMatchers("/api/staff/**").hasAnyRole("STAFF", "ADMIN")
-        // Customer endpoints
-        .requestMatchers("/api/customer/**").hasAnyRole("CUSTOMER", "STAFF", "ADMIN").anyRequest()
-        .authenticated())
+        // Customer endpoints - including profile
+        .requestMatchers("/api/customer/**").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
+        .anyRequest().authenticated())
         .sessionManagement(
             session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .userDetailsService(userDetailsService).authenticationProvider(authenticationProvider)
