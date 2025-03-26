@@ -100,7 +100,7 @@ public class AuthService {
   }
 
   private void revokeAllUserTokens(User user) {
-    var validUserTokens = tokenRepository.findAllValidTokenByUser(user.getId());
+    var validUserTokens = tokenRepository.findByUser_IdAndExpiredFalseAndRevokedFalse(user.getId());
     if (validUserTokens.isEmpty()) {
       return;
     }
