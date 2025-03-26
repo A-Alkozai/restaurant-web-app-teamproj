@@ -3,6 +3,7 @@ import HomeView from '@/views/HomeView.vue'
 import MenuView from '@/views/MenuView.vue'
 import CartView from '@/views/CartView.vue'
 import LoginView from '@/views/LoginView.vue'
+import SignUpView from '@/views/SignUpView.vue' // Import SignUp Page
 import AdminMenuView from '@/views/AdminMenuView.vue'
 
 const router = createRouter({
@@ -29,12 +30,16 @@ const router = createRouter({
       component: LoginView
     },
     {
+      path: '/signup',
+      name: 'signup',
+      component: SignUpView // New Route for SignUp Page
+    },
+    {
       path: '/admin-menu',
       name: 'admin-menu',
       component: AdminMenuView
     }
   ],
-
 })
 
 export default router
