@@ -59,8 +59,12 @@ async function placeOrder() {
   }
 
   try {
+    // Get the logged in user profile id
+    const userResponse = await axios.get('/customer/profile');
+    const userId = userResponse.data.id;
+
     const response = await axios.post('/addOrder', {
-      customerId: 1, // Replace with actual customer ID
+      userId: userId,
       tableId: 1, // Replace with actual table ID
       orderItems: cartItems.value.reduce((acc, item) => {
         acc[item.id] = item.quantity;
