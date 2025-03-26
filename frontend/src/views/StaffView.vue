@@ -13,8 +13,8 @@
     </div>
 
     <!-- Notify Waiters Section -->
-    <div class="notify-section">
-      <input v-model="orderNumber" type="text" placeholder="Order ID"/>
+    <div class="notify-waiter">
+      <input v-model="orderId" type="text" placeholder="Order ID"/>
       <button @click="notifyWaiters">Notify Waiters</button>
     </div>
 
@@ -24,29 +24,29 @@
       <ul class="key__list">
         <div>
           <div class="key__element">
-            <div class="key__icon --grey"></div>
+            <div class="key__icon status__none"></div>
             <li class="key__name">N/A</li>
           </div>
           <div class="key__element">
-            <div class="key__icon --purple"></div>
+            <div class="key__icon status__confirmed"></div>
             <li class="key__name">Confirmed</li>
           </div>
           <div class="key__element">
-            <div class="key__icon --blue"></div>
+            <div class="key__icon status__preparing"></div>
             <li class="key__name">Preparing</li>
           </div>
         </div>
         <div>
           <div class="key__element">
-            <div class="key__icon --orange"></div>
+            <div class="key__icon status__ready"></div>
             <li class="key__name">Ready</li>
           </div>
           <div class="key__element">
-            <div class="key__icon --green"></div>
+            <div class="key__icon status__served"></div>
             <li class="key__name">Served</li>
           </div>
           <div class="key__element">
-            <div class="key__icon --red"></div>
+            <div class="key__icon status__cancelled"></div>
             <li class="key__name">Cancelled</li>
           </div>
         </div>
@@ -54,12 +54,12 @@
     </div>
 
     <!-- Orders List -->
-    <div class="orders-container">
+    <div class="orders">
       <h2>Orders</h2>
-      <div class="orders-list">
-        <div v-for="order in orders" :key="order.id" class="order-item">
+      <div class="orders__list">
+        <div class="orders__element" v-for="order in orders" :key="order.id" :class="setStatusClass(order.status)">
           <p><strong>Order ID:</strong> {{ order.id }}</p>
-          <p><strong>Table:</strong> {{ order.table_id }}</p>
+          <p><strong>Table:</strong> {{ order.tableId }}</p>
           <p><strong>Items:</strong> {{ order.items.join(', ') }}</p>
           <p><strong>Status:</strong> {{ order.status }}</p>
         </div>
@@ -75,27 +75,39 @@
     data() {
       return {
         orders: [
-        { id: 101, table_id: 5, items: ['Tacos al Pastor', 'Chips & Salsa'], status: 'CONFIRMED' },
-        { id: 102, table_id: 8, items: ['Enchiladas Verdes', 'Elote'], status: 'PREPARING' },
-        { id: 103, table_id: 3, items: ['Tamales', 'Churros'], status: 'READY' },
-        { id: 104, table_id: 7, items: ['Carne Asada', 'Mexican Rice'], status: 'CONFIRMED' },
-        { id: 105, table_id: 4, items: ['Vegetarian Burrito', 'Street Corn Salad'], status: 'PREPARING' },
-        { id: 106, table_id: 9, items: ['Chips & Salsa', 'Fresh Guacamole'], status: 'READY' },
-        { id: 107, table_id: 2, items: ['Flan', 'Tres Leches Cake'], status: 'SERVED' },
-        { id: 108, table_id: 6, items: ['Sopapillas', 'Churros'], status: 'COMPLETED' },
-        { id: 109, table_id: 1, items: ['Enchiladas Verdes', 'Refried Beans'], status: 'CANCELLED' }
+        { id: 101, tableId: 5, items: ['Tacos al Pastor', 'Chips & Salsa'], status: 'CONFIRMED' },
+        { id: 102, tableId: 8, items: ['Enchiladas Verdes', 'Elote'], status: 'PREPARING' },
+        { id: 103, tableId: 3, items: ['Tamales', 'Churros'], status: 'READY' },
+        { id: 104, tableId: 7, items: ['Carne Asada', 'Mexican Rice'], status: 'CONFIRMED' },
+        { id: 105, tableId: 4, items: ['Vegetarian Burrito', 'Street Corn Salad'], status: 'PREPARING' },
+        { id: 106, tableId: 9, items: ['Chips & Salsa', 'Fresh Guacamole'], status: '' },
+        { id: 107, tableId: 2, items: ['Flan', 'Tres Leches Cake'], status: 'SERVED' },
+        { id: 108, tableId: 6, items: ['Sopapillas', 'Churros'], status: 'SERVED' },
+        { id: 109, tableId: 1, items: ['Enchiladas Verdes', 'Refried Beans'], status: 'CANCELLED' }
         ],
       };
     },
     methods: {
       notifyWaiters() {
-        if (this.orderNumber.trim()) {
-          alert(`Waiters notified for order number: ${this.orderNumber}`);
-          this.orderNumber = '';
+        if (this.orderId.trim()) {
+          alert(`Waiters notified for order number: ${this.orderId}`);
+          this.orderId = '';
         } else {
           alert('Please enter a valid order number.');
         }
       },
+      
+      setStatusClass(status) {
+        return {
+          'status__none' : status === '',
+          'status__confirmed': status === 'CONFIRMED',
+          'status__preparing': status === 'PREPARING',
+          'status__ready': status === 'READY',
+          'status__served': status === 'SERVED',
+          'status__completed': status === 'COMPLETED',
+          'status__cancelled': status === 'CANCELLED',
+        };
+      }
     },
   };
 </script>
@@ -119,7 +131,7 @@
     }
   }
 
-  .notify-section {
+  .notify-waiter {
     margin-bottom: 20px;
 
     button {
@@ -180,38 +192,38 @@
     border: 2px solid black;
   }
 
-  .--grey {
+  .status__none {
     background-color: rgb(171, 173, 171);
   }
 
-  .--blue {
-    background-color: rgb(0, 191, 255);
+  .status__confirmed {
+    background-color: rgb(16, 167, 217);
+  }
+
+  .status__preparing {
+    background-color: rgb(140, 109, 234);
+  }
+
+  .status__ready {
+    background-color: rgb(238, 134, 14);
   }
   
-  .--orange {
-    background-color: rgb(255, 136, 0);
-  }
-  
-  .--green {
+  .status__served {
     background-color: rgb(41, 206, 41);
   }
 
-  .--purple {
-    background-color: rgb(167, 139, 250);
-  }
-
-  .--red {
+  .status__cancelled {
     background-color: rgb(238, 14, 14);
   }
 
-  .orders-container {
+  .orders {
     margin-top: 20px;
     background-color: rgb(238, 238, 238);
     border-radius: 20px;
     border: 2px solid black;
   }
 
-  .orders-list {
+  .orders__list {
     margin-top: 15px;
     padding: 20px;
     display: flex;
@@ -221,10 +233,11 @@
     justify-content: center;
   }
 
-  .order-item {
+  .orders__element {
     border: 2px solid black;
     padding-bottom: 10px;
     width: 350px;
+    color: black;
   }
   
 </style>
