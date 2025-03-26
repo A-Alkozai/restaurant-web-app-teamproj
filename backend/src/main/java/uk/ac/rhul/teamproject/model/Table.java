@@ -4,31 +4,30 @@ package uk.ac.rhul.teamproject.model;
  * This class will store data about the restaurants table.
  */
 public class Table {
-  
+
   private int id;
   private int seats;
-  private int customerId;
+  private int userId;
   private boolean isOccupied;
 
 
   /**
    * Empty contructor.
    */
-  public Table() {
-  }
+  public Table() {}
 
   /**
    * Constructor that will fully initialise the Table class.
    *
    * @param id The table number
    * @param seats The number of seats the table has
-   * @param customerId The ID of the customer occupying the table
+   * @param userId The ID of the customer occupying the table
    * @param isOccupied Whether the table is occupied or not
    */
-  public Table(int id, int seats, int customerId, boolean isOccupied) {
+  public Table(int id, int seats, int userId, boolean isOccupied) {
     this.id = id;
     this.seats = seats;
-    this.customerId = customerId;
+    this.userId = userId;
     this.isOccupied = isOccupied;
   }
 
@@ -40,8 +39,8 @@ public class Table {
     return this.seats;
   }
 
-  public int getCustomerId() {
-    return this.customerId;
+  public int getUserId() {
+    return this.userId;
   }
 
   public boolean isOccupied() {
@@ -56,8 +55,8 @@ public class Table {
     this.seats = seats;
   }
 
-  public void setCustomerId(int customerId) {
-    this.customerId = customerId;
+  public void setUserId(int userId) {
+    this.userId = userId;
   }
 
   public void setIsOccupied(boolean isOccupied) {
