@@ -6,11 +6,17 @@ The following things need to be installed on your machine to run this project:
 - Java
 - Maven
 
+## How to run this project
+To run this project please follow the instructions below to run both the frontend and the backend. Both the frontend and the backend have to be running for the project to work. Once both the frontend and the backend are running, open your web browser and go to http://localhost:5173 or follow the URL that is gets given to you in the terminal running the frontend by holding ctrl and clicking on the URL.
+
 ## Instructions to run Frontend
-`cd frontend`
-`npm install`
-`npm run dev`
+1. `cd frontend`
+
+2. `npm install`
+
+3. `npm run dev`
 
 ## Instructions to run Backend
-`cd backend`
-`mvn spring-boot:run`
+1. `cd backend`
+
+2. `mvn spring-boot:run`
