@@ -4,10 +4,6 @@ import TableItem from "@/components/TableItem.vue";
 defineProps({
     tables: Array,
 });
-
-defineProps({
-    tables: Array,
-})
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 <script setup>
 import { defineProps, defineEmits } from "vue";
-import OrderList from "@/components/OrderList.vue";
+import OrderList from "@/components/OrdersList.vue";
 // This display will require access to Orders endpoints
 
 const props = defineProps({

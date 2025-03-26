@@ -1,5 +1,5 @@
 <script setup>
-import OrderItem from "@components/OrderItem.vue";
+import OrderItem from "@/components/OrderItem.vue";
 
 defineProps({
     orders: Array,
