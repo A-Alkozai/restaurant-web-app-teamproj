@@ -23,6 +23,7 @@
 <script>
 import { loadStripe } from '@stripe/stripe-js';
 import { ref, onMounted } from 'vue';
+import axios from '@/utils/axios';
 
 export default {
   name: 'StripePaymentWidget',
@@ -65,18 +66,12 @@ export default {
       processing.value = true;
 
       try {
-        const response = await fetch('http://localhost:2800/api/payment/createPaymentIntent', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            currency: 'GBP',
-            orderId: props.orderId
-          })
+        const response = await axios.post('/payment/createPaymentIntent', {
+          currency: 'GBP',
+          orderId: props.orderId
         });
 
-        const { clientSecret } = await response.json();
+        const { clientSecret } = response.data;
 
         const { paymentIntent, error } = await stripe.value.confirmCardPayment(clientSecret, {
           payment_method: {
