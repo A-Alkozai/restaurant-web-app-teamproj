@@ -5,6 +5,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Set;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
@@ -12,6 +14,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import uk.ac.rhul.teamproject.data.AuthRequest;
@@ -32,10 +35,10 @@ public class AuthService {
   /**
    * Constructor.
    *
-   * @param repository repository
-   * @param tokenRepository tokenRepository
-   * @param passwordEncoder passwordEncoder
-   * @param jwtService jwtService
+   * @param repository            repository
+   * @param tokenRepository       tokenRepository
+   * @param passwordEncoder       passwordEncoder
+   * @param jwtService            jwtService
    * @param authenticationManager authenticationManager
    */
   public AuthService(UserRepository repository, TokenRepository tokenRepository,
@@ -49,6 +52,7 @@ public class AuthService {
     this.authenticationManager = authenticationManager;
   }
 
+  @Autowired
   private final UserRepository repository;
   private final TokenRepository tokenRepository;
   private final PasswordEncoder passwordEncoder;
@@ -100,7 +104,7 @@ public class AuthService {
   }
 
   private void revokeAllUserTokens(User user) {
-    var validUserTokens = tokenRepository.findAllValidTokenByUser(user.getId());
+    var validUserTokens = tokenRepository.findByUser_IdAndExpiredFalseAndRevokedFalse(user.getId());
     if (validUserTokens.isEmpty()) {
       return;
     }
@@ -114,7 +118,7 @@ public class AuthService {
   /**
    * Refresh JWT token.
    *
-   * @param request The request to be proccessed.
+   * @param request  The request to be proccessed.
    * @param response Will contain new access token or error status.
    * @throws IOException If output stream fails.
    */
@@ -134,8 +138,7 @@ public class AuthService {
         var accessToken = jwtService.generateToken(user);
         revokeAllUserTokens(user);
         saveUserToken(user, accessToken);
-        var authResponse =
-            AuthResponse.builder().accessToken(accessToken).refreshToken(refreshToken).build();
+        var authResponse = AuthResponse.builder().accessToken(accessToken).refreshToken(refreshToken).build();
         new ObjectMapper().writeValue(response.getOutputStream(), authResponse);
       }
     }
@@ -176,5 +179,10 @@ public class AuthService {
     saveUserToken(savedUser, jwtToken);
 
     return AuthResponse.builder().accessToken(jwtToken).refreshToken(refreshToken).build();
+  }
+
+  public User getUserByEmail(String email) {
+    return repository.findByUsername(email)
+        .orElseThrow(() -> new UsernameNotFoundException("User not found"));
   }
 }

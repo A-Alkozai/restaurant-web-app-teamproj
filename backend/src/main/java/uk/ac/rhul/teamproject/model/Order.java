@@ -6,6 +6,7 @@ import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -28,13 +29,13 @@ public class Order {
   @SequenceGenerator(name = "order_id_seq", sequenceName = "order_id_seq", allocationSize = 1)
   private Long id;
 
-  private int customerId;
+  private int userId;
   private int tableId;
 
   @Column(name = "order_timestamp")
   private long orderTimestamp;
 
-  @ElementCollection
+  @ElementCollection(fetch = FetchType.EAGER)
   @CollectionTable(name = "order_items", joinColumns = @JoinColumn(name = "order_id"))
   @MapKeyColumn(name = "item_id")
   @Column(name = "quantity")
@@ -47,7 +48,7 @@ public class Order {
    * Constructs an empty Order object.
    */
   public Order() {
-    this.customerId = -1;
+    this.userId = -1;
     this.tableId = -1;
     this.orderTimestamp = System.currentTimeMillis();
   }
@@ -56,13 +57,13 @@ public class Order {
    * Constructs a new Order with the specified details.
    *
    * @param id The unique identifier for this order
-   * @param customerId The unique identifier of the customer placing the order
+   * @param userId The unique identifier of the user placing the order
    * @param tableId The unique identifier of the table where the order is served
    * @param orderItems A map containing menu item IDs as keys and their ordered quantities as values
    */
-  public Order(Long id, int customerId, int tableId, Map<Integer, Integer> orderItems) {
+  public Order(Long id, int userId, int tableId, Map<Integer, Integer> orderItems) {
     this.id = id;
-    this.customerId = customerId;
+    this.userId = userId;
     this.tableId = tableId;
     this.orderItems = orderItems;
     this.orderStatus = OrderStatus.CONFIRMED;
@@ -77,12 +78,12 @@ public class Order {
     this.id = id;
   }
 
-  public int getCustomerId() {
-    return customerId;
+  public int getUserId() {
+    return userId;
   }
 
-  public void setCustomerId(int customerId) {
-    this.customerId = customerId;
+  public void setUserId(int userId) {
+    this.userId = userId;
   }
 
   public int getTableId() {

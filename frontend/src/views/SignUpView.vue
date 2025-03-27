@@ -4,10 +4,13 @@
         <h2>Sign Up</h2>
         <form @submit.prevent="signUp">
           <div class="input-group">
-            <input type="text" v-model="fullName" placeholder="Full Name" required />
+            <input type="text" v-model="firstname" placeholder="First Name" required />
           </div>
           <div class="input-group">
-            <input type="email" v-model="email" placeholder="Email" required />
+            <input type="text" v-model="lastname" placeholder="Last Name" required />
+          </div>
+          <div class="input-group">
+            <input type="email" v-model="username" placeholder="Email" required />
           </div>
           <div class="input-group">
             <input :type="showPassword ? 'text' : 'password'" v-model="password" placeholder="Password" required />
@@ -29,23 +32,42 @@
   </template>
   
   <script>
+  import axios from '@/utils/axios';
+  
   export default {
     data() {
       return {
-        fullName: "",
-        email: "",
+        firstname: "",
+        lastname: "",
+        username: "",
         password: "",
         confirmPassword: "",
         showPassword: false,
       };
     },
     methods: {
-      signUp() {
+      async signUp() {
         if (this.password !== this.confirmPassword) {
           alert("Passwords do not match!");
           return;
         }
-        alert("Sign-up successful!");
+
+        try {
+          const response = await axios.post('/auth/register', {
+            firstname: this.firstname,
+            lastname: this.lastname,
+            username: this.username, // email
+            password: this.password,
+            role: "CUSTOMER" // Default role for signup
+          });
+
+          if (response.status === 200) {
+            this.$router.push('/login');
+          }
+        } catch (error) {
+          const errorMessage = error.response?.data?.message || "An error occurred during registration";
+          alert(errorMessage);
+        }
       },
     },
   };

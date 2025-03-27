@@ -4,7 +4,7 @@
       <h2>Login</h2>
       <form @submit.prevent="login">
         <div class="input-group">
-          <input type="email" v-model="email" placeholder="Email" required />
+          <input type="email" v-model="username" placeholder="Email" required />
         </div>
         <div class="input-group">
           <input :type="showPassword ? 'text' : 'password'" v-model="password" placeholder="Password" required />
@@ -26,17 +26,37 @@
 </template>
 
 <script>
+import axios from '@/utils/axios';
+
 export default {
   data() {
     return {
-      email: "",
+      username: "",
       password: "",
       showPassword: false,
     };
   },
   methods: {
-    login() {
-      alert("Login submitted!");
+    async login() {
+      try {
+        const response = await axios.post('/auth/authenticate', {
+          username: this.username,
+          password: this.password
+        });
+
+
+        if (response.status === 200) {
+          localStorage.setItem('accessToken', response.data.access_token);
+          localStorage.setItem('refreshToken', response.data.refresh_token);
+          localStorage.setItem('userRole', response.data.userRole);
+
+          // Redirect to cart page
+          this.$router.push('/cart');
+        }
+      } catch (error) {
+        const errorMessage = error.response?.data?.message || "Invalid credentials";
+        alert(errorMessage);
+      }
     },
   },
 };

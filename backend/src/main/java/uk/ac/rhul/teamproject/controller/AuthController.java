@@ -13,9 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 import uk.ac.rhul.teamproject.data.AuthRequest;
 import uk.ac.rhul.teamproject.data.AuthResponse;
 import uk.ac.rhul.teamproject.data.RegisterRequest;
+import uk.ac.rhul.teamproject.model.User;
 import uk.ac.rhul.teamproject.service.AuthService;
-
-
 
 /**
  * Authentication Controller that manages registration, login and refresh.
@@ -29,7 +28,8 @@ public class AuthController {
   /**
    * Constructor.
    *
-   * @param service To be able to use the register, authenticate and refreshToken methods.
+   * @param service To be able to use the register, authenticate and refreshToken
+   *                methods.
    */
   public AuthController(AuthService service) {
     super();
@@ -55,13 +55,17 @@ public class AuthController {
    */
   @PostMapping("/authenticate")
   public ResponseEntity<AuthResponse> authenticate(@RequestBody AuthRequest request) {
-    return ResponseEntity.ok(service.authenticate(request));
+    AuthResponse response = service.authenticate(request);
+    User user = service.getUserByEmail(request.getUsername());
+    response.setUserRole(user.getRole().toString());
+
+    return ResponseEntity.ok(response);
   }
 
   /**
    * Handles JWT token refresh requests.
    *
-   * @param request To be proccessed.
+   * @param request  To be proccessed.
    * @param response Will contain new access token or error status.
    * @throws IOException If output stream fails.
    */
