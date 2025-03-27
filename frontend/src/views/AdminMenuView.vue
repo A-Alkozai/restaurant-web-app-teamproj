@@ -64,6 +64,11 @@ const fetchMenuItems = async () => {
 };
 
 const addItem = async () => {
+  if (!validatePriceChange(menuItem.value.price, menuItem.value.productionCost)) {
+    alert("Price must be 40% more than ProductionCost")
+    return;
+  }
+
   if (confirm("Are you sure that you want to add this item?") == true) {
     try {
       await axios.post(apiUrl, menuItem.value);
@@ -78,10 +83,15 @@ const addItem = async () => {
 const editItem = (item) => {
   menuItem.value = { ...item };
   const target = document.getElementById("form");
-  target.scrollIntoView({ behavior: 'smooth'});
+  target.scrollIntoView({ behavior: 'smooth' });
 };
 
 const updateItem = async () => {
+  if (!validatePriceChange(menuItem.value.price, menuItem.value.productionCost)) {
+    alert("Price must be 40% more than ProductionCost")
+    return;
+  }
+
   if (confirm("Are you sure that you want to update this item?") == true) {
     try {
       await axios.put(`${apiUrl}/${menuItem.value.id}`, menuItem.value);
