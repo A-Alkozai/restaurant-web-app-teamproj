@@ -68,8 +68,10 @@ const addItem = async () => {
       await axios.post(apiUrl, menuItem.value);
       fetchMenuItems();
       resetForm();
+      alert("Menu item added to menu successfully.");
     } catch (error) {
       console.error('Error adding item:', error);
+      alert("Failed to add item to menu.");
     }
   }
 };
@@ -102,8 +104,10 @@ const deleteItem = async (id) => {
     try {
       await axios.delete(`${apiUrl}/${id}`);
       fetchMenuItems();
+      alert("Menu item removed from menu successfully.");
     } catch (error) {
       console.error('Error deleting item:', error);
+      alert("Failed to delete item from menu.");
     }  
   }
 };
