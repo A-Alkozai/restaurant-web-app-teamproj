@@ -1,3 +1,13 @@
+<script setup>
+import { ref } from 'vue';
+const email = "";
+const password = ""
+const showPassword = ref(false);
+function login() {
+  alert("Login Submitted!");
+}
+</script>
+
 <template>
   <div class="login-container">
     <div class="login-card">
@@ -15,32 +25,12 @@
         </div>
         <button type="submit" class="login-btn">SIGN IN</button>
       </form>
-      <!-- <p class="forgot-links">
-        Forgot <a href="#">Username / Password?</a>
-      </p> -->
       <p class="signup-link">
         Don't have an account? <router-link to="/signup">Sign up</router-link>
       </p>
     </div>
   </div>
 </template>
-
-<script>
-export default {
-  data() {
-    return {
-      email: "",
-      password: "",
-      showPassword: false,
-    };
-  },
-  methods: {
-    login() {
-      alert("Login submitted!");
-    },
-  },
-};
-</script>
 
 <style scoped>
 /* Background */
