@@ -1,11 +1,54 @@
+<script>
+  export default {
+    data() {
+      return {
+        orderId: '',
+        orders: [
+          { id: 101, tableId: 5, items: ['Tacos al Pastor', 'Chips & Salsa'], status: 'CONFIRMED' },
+          { id: 102, tableId: 8, items: ['Enchiladas Verdes', 'Elote'], status: 'PREPARING' },
+          { id: 103, tableId: 3, items: ['Tamales', 'Churros'], status: 'READY' },
+          { id: 104, tableId: 7, items: ['Carne Asada', 'Mexican Rice'], status: 'CONFIRMED' },
+          { id: 105, tableId: 4, items: ['Vegetarian Burrito', 'Street Corn Salad'], status: 'PREPARING' },
+          { id: 106, tableId: 9, items: ['Chips & Salsa', 'Fresh Guacamole'], status: '' },
+          { id: 107, tableId: 2, items: ['Flan', 'Tres Leches Cake'], status: 'SERVED' },
+          { id: 108, tableId: 6, items: ['Sopapillas', 'Churros'], status: 'SERVED' },
+          { id: 109, tableId: 1, items: ['Enchiladas Verdes', 'Refried Beans'], status: 'CANCELLED' }
+        ],
+      };
+    },
+    methods: {
+      notifyWaiters() {
+        if (!isNaN(this.orderId)) {
+          alert(`Waiters notified for order number: ${this.orderId}`);
+          this.orderId = '';
+        } else {
+          alert('Please enter a valid order number.');
+        }
+      },
+      
+      setStatusClass(status) {
+        return {
+          'status__none' : status === '',
+          'status__confirmed': status === 'CONFIRMED',
+          'status__preparing': status === 'PREPARING',
+          'status__ready': status === 'READY',
+          'status__served': status === 'SERVED',
+          'status__completed': status === 'COMPLETED',
+          'status__cancelled': status === 'CANCELLED',
+        };
+      }
+    },
+  };
+</script>
+
 <template>
-  <div class="staff-page">
+  <div class="staff">
     <h1>Staff Page</h1>
 
     <!-- Role Selector -->
-    <div class="role-selector">
+    <div class="roles">
       <p>Role: </p>
-      <select id="role">
+      <select>
         <option value="admin">Admin</option>
         <option value="kitchen">Kitchen</option>
         <option value="waiter">Waiter</option>
@@ -13,7 +56,7 @@
     </div>
 
     <!-- Notify Waiters Section -->
-    <div class="notify-waiter">
+    <div class="notify__waiter">
       <input v-model="orderId" type="text" placeholder="Order ID"/>
       <button @click="notifyWaiters">Notify Waiters</button>
     </div>
@@ -70,55 +113,13 @@
     
 </template>
 
-<script>
-  export default {
-    data() {
-      return {
-        orders: [
-        { id: 101, tableId: 5, items: ['Tacos al Pastor', 'Chips & Salsa'], status: 'CONFIRMED' },
-        { id: 102, tableId: 8, items: ['Enchiladas Verdes', 'Elote'], status: 'PREPARING' },
-        { id: 103, tableId: 3, items: ['Tamales', 'Churros'], status: 'READY' },
-        { id: 104, tableId: 7, items: ['Carne Asada', 'Mexican Rice'], status: 'CONFIRMED' },
-        { id: 105, tableId: 4, items: ['Vegetarian Burrito', 'Street Corn Salad'], status: 'PREPARING' },
-        { id: 106, tableId: 9, items: ['Chips & Salsa', 'Fresh Guacamole'], status: '' },
-        { id: 107, tableId: 2, items: ['Flan', 'Tres Leches Cake'], status: 'SERVED' },
-        { id: 108, tableId: 6, items: ['Sopapillas', 'Churros'], status: 'SERVED' },
-        { id: 109, tableId: 1, items: ['Enchiladas Verdes', 'Refried Beans'], status: 'CANCELLED' }
-        ],
-      };
-    },
-    methods: {
-      notifyWaiters() {
-        if (this.orderId.trim()) {
-          alert(`Waiters notified for order number: ${this.orderId}`);
-          this.orderId = '';
-        } else {
-          alert('Please enter a valid order number.');
-        }
-      },
-      
-      setStatusClass(status) {
-        return {
-          'status__none' : status === '',
-          'status__confirmed': status === 'CONFIRMED',
-          'status__preparing': status === 'PREPARING',
-          'status__ready': status === 'READY',
-          'status__served': status === 'SERVED',
-          'status__completed': status === 'COMPLETED',
-          'status__cancelled': status === 'CANCELLED',
-        };
-      }
-    },
-  };
-</script>
-
 <style scoped>
 
-  .staff-page {
+  .staff {
     text-align: center;
   }
 
-  .role-selector {
+  .roles {
     display: flex;
     justify-content: center;
     margin-block: 1rem;
@@ -131,7 +132,7 @@
     }
   }
 
-  .notify-waiter {
+  .notify__waiter {
     margin-bottom: 20px;
 
     button {
@@ -201,7 +202,7 @@
   }
 
   .status__preparing {
-    background-color: rgb(140, 109, 234);
+    background-color: rgb(167, 142, 241);
   }
 
   .status__ready {
