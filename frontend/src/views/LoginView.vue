@@ -39,15 +39,15 @@ function login() {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: linear-gradient(to right, #3aa076, #00f2fe);
+  background: linear-gradient(to right, var(--secondary), var(--secondary-hover));
 }
 
 /* Login Card */
 .login-card {
   background: white;
   padding: 2rem;
-  border-radius: 10px;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
   text-align: center;
   width: 350px;
 }
@@ -58,7 +58,7 @@ function login() {
   padding: 12px;
   margin: 10px 0;
   border: 1px solid #ccc;
-  border-radius: 5px;
+  border-radius: var(--border-radius);
   font-size: 1rem;
   outline: none;
 }
@@ -74,35 +74,32 @@ function login() {
 
 /* Sign In Button */
 .login-btn {
-  background: #00796b;
+  background: var(--secondary);
   color: white;
   border: none;
   padding: 12px;
   width: 100%;
   font-size: 1rem;
-  border-radius: 5px;
+  border-radius: var(--border-radius);
   cursor: pointer;
   transition: 0.3s;
 }
 
 .login-btn:hover {
-  background: #004d40;
+  background: var(--secondary-hover);
 }
 
 /* Links */
-.forgot-links,
 .signup-link {
   margin-top: 10px;
   font-size: 0.9rem;
 }
 
-.forgot-links a,
 .signup-link a {
-  color: #00796b;
+  color: var(--secondary);
   text-decoration: none;
 }
 
-.forgot-links a:hover,
 .signup-link a:hover {
   text-decoration: underline;
 }
