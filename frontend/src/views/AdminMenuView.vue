@@ -20,8 +20,8 @@ const menuItem = ref({
 const allergens = ref([]);
 const categories = ref([]);
 const dietary = ref([]);
-const selectedAllergens = ref([]);
 
+// Fetch list of allergens for input form
 const fetchAllergens = async () => {
   try {
     const response = await axios.get(apiUrl + "/allergens");
@@ -31,6 +31,7 @@ const fetchAllergens = async () => {
   }  
 };
 
+// Fetch list of categories for input form
 const fetchCategories = async () => {
   try {
     const response = await axios.get(apiUrl + "/categories");
@@ -40,6 +41,7 @@ const fetchCategories = async () => {
   }  
 };
 
+// Fetch list of dietary preferences for input form
 const fetchDietary = async () => {
   try {
     const response = await axios.get(apiUrl + "/dietary");
@@ -49,6 +51,7 @@ const fetchDietary = async () => {
   }  
 };
 
+// Fetch menu items to be displayed
 const fetchMenuItems = async () => {
   try {
     const response = await axios.get(apiUrl);
@@ -58,6 +61,7 @@ const fetchMenuItems = async () => {
   }
 };
 
+// Adds new item to menu, clears text fields and refreshes menu to show new item
 const addItem = async () => {
   if (confirm("Are you sure that you want to add this item?") == true) {
     try {
@@ -70,12 +74,14 @@ const addItem = async () => {
   }
 };
 
+// Copies item data into text fields to be edited
 const editItem = (item) => {
   menuItem.value = { ...item };
   const target = document.getElementById("form");
-  target.scrollIntoView({ behavior: 'smooth'});
+  target.scrollIntoView({ behavior: 'smooth'}); // Automatically scroll to form when edit button is pressec
 };
 
+// Update existing item
 const updateItem = async () => {
   if (confirm("Are you sure that you want to update this item?") == true) {
     try {
@@ -90,6 +96,7 @@ const updateItem = async () => {
   }
 };
 
+// Delete item from menu and refresh menu
 const deleteItem = async (id) => {
   if (confirm("Are you sure that you want to delete this item?") == true) {
     try {
@@ -101,6 +108,7 @@ const deleteItem = async (id) => {
   }
 };
 
+// Clear text fields
 function resetForm() {
   menuItem.value = {
     id: '',
