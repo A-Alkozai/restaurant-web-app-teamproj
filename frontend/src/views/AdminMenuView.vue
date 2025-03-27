@@ -23,6 +23,10 @@ const categories = ref([]);
 const dietary = ref([]);
 const selectedAllergens = ref([]);
 
+const validatePriceChange = (newPrice, productionCost) => {
+  return newPrice > productionCost * 1.4
+}
+
 const fetchAllergens = async () => {
   try {
     const response = await axios.get(apiUrl + "/allergens");
