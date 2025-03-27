@@ -3,7 +3,7 @@ import { onMounted, ref, reactive } from 'vue';
 import axios from 'axios';
 
 const apiUrl = 'http://localhost:2800/api/menu';
-const menuItems = ref([]);
+// Initialise input fields
 const menuItem = ref({
   id: '',
   name: '',
@@ -17,6 +17,8 @@ const menuItem = ref({
   dietary: [],
   category: ''
 });
+// Lists
+const menuItems = ref([]);
 const allergens = ref([]);
 const categories = ref([]);
 const dietary = ref([]);
@@ -66,8 +68,8 @@ const addItem = async () => {
   if (confirm("Are you sure that you want to add this item?") == true) {
     try {
       await axios.post(apiUrl, menuItem.value);
-      fetchMenuItems();
-      resetForm();
+      fetchMenuItems(); // Refresh menu
+      resetForm();  // Clear input fields
       alert("Menu item added to menu successfully.");
     } catch (error) {
       console.error('Error adding item:', error);
@@ -80,7 +82,7 @@ const addItem = async () => {
 const editItem = (item) => {
   menuItem.value = { ...item };
   const target = document.getElementById("form");
-  target.scrollIntoView({ behavior: 'smooth'}); // Automatically scroll to form when edit button is pressec
+  target.scrollIntoView({ behavior: 'smooth'}); // Automatically scroll to form when edit button is pressed
 };
 
 // Update existing item
@@ -88,8 +90,8 @@ const updateItem = async () => {
   if (confirm("Are you sure that you want to update this item?") == true) {
     try {
       await axios.put(`${apiUrl}/${menuItem.value.id}`, menuItem.value);
-      const index = menuItems.value.findIndex(item => item.id === menuItem.value.id);
-      menuItems.value[index] = { ...menuItem.value };
+      fetchMenuItems(); // Refresh menu
+      resetForm(); // Clear input fields
       alert("Menu item updated successfully!");
     } catch (error) {
       console.error("Error updating menu item:", error);
@@ -103,7 +105,7 @@ const deleteItem = async (id) => {
   if (confirm("Are you sure that you want to delete this item?") == true) {
     try {
       await axios.delete(`${apiUrl}/${id}`);
-      fetchMenuItems();
+      fetchMenuItems(); // Refresh menu
       alert("Menu item removed from menu successfully.");
     } catch (error) {
       console.error('Error deleting item:', error);
