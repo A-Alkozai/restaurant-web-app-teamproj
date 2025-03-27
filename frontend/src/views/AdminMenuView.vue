@@ -9,6 +9,7 @@ const menuItem = ref({
   name: '',
   description: '',
   price: '',
+  productionCost: '',
   calories: '',
   protein: '',
   carbs: '',
@@ -28,7 +29,7 @@ const fetchAllergens = async () => {
     allergens.value = response.data;
   } catch (error) {
     console.log("Error fetching allergens:", error);
-  }  
+  }
 };
 
 const fetchCategories = async () => {
@@ -37,7 +38,7 @@ const fetchCategories = async () => {
     categories.value = response.data;
   } catch (error) {
     console.log("Error fetching categories:", error);
-  }  
+  }
 };
 
 const fetchDietary = async () => {
@@ -46,7 +47,7 @@ const fetchDietary = async () => {
     dietary.value = response.data;
   } catch (error) {
     console.log("Error fetching dietary preferences:", error);
-  }  
+  }
 };
 
 const fetchMenuItems = async () => {
@@ -97,7 +98,7 @@ const deleteItem = async (id) => {
       fetchMenuItems();
     } catch (error) {
       console.error('Error deleting item:', error);
-    }  
+    }
   }
 };
 
@@ -143,6 +144,11 @@ onMounted(() => {
       <input type="number" id="price" v-model="menuItem.price" required step="0.01">
     </div>
     <div class="form-group">
+      <label for="productionCost">ProductionCost</label>
+      <input type="number" id="productionCost" v-model="menuItem.productionCost" required step="0.01">
+    </div>
+
+    <div class="form-group">
       <label for="calories">Calories</label>
       <input type="number" id="calories" v-model="menuItem.calories" required>
     </div>
@@ -185,14 +191,15 @@ onMounted(() => {
       <button type="button" @click="resetForm">Clear Form</button>
     </div>
   </div>
-  
-  
+
+
   <div class="menu-list">
     <h2 class="menu-header">Menu</h2>
     <div v-for="(item, index) in menuItems" class="menu-item">
       <h3><strong>Name: </strong>{{ item.name }}</h3>
       <p><strong>Description: </strong>{{ item.description }}</p>
       <p><strong>Price: </strong>£{{ item.price }}</p>
+      <p><strong>Prodction Cost: </strong>£{{ item.productionCost }}</p>
       <p><strong>Calories: </strong>{{ item.calories }}</p>
       <p><strong>Protein: </strong>{{ item.protein }}</p>
       <p><strong>Carbs: </strong>{{ item.carbs }}</p>
@@ -213,7 +220,9 @@ onMounted(() => {
 .header {
   text-align: center;
 }
-#form, .menu-list{
+
+#form,
+.menu-list {
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -222,31 +231,39 @@ onMounted(() => {
   padding: 5px;
   margin: 10px;
 }
+
 .form-header {
   text-align: center;
 }
+
 .form-group {
   display: flex;
   align-items: center;
 }
+
 .form-group label {
   width: 120px;
   margin-right: 10px;
   font-weight: bold;
 }
-.form-group input, .form-group textarea{
+
+.form-group input,
+.form-group textarea {
   flex: 1;
   padding: 8px;
   font-size: 14px;
   border: 1px solid #ccc;
   border-radius: var(--border-radius);
 }
+
 .menu-header {
   text-align: center;
 }
+
 .menu-item {
   row-gap: 5px;
 }
+
 button {
   flex: 1;
   padding: 10px;
@@ -259,12 +276,13 @@ button {
   margin: 2px;
   font-weight: bold;
 }
+
 button:hover {
   background-color: #3aa076;
 }
+
 .button-group {
   display: flex;
   width: 100%;
 }
-
 </style>
