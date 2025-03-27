@@ -43,6 +43,7 @@ CREATE TABLE base_item(
   carbs INT,
   fat INT,
   category VARCHAR(30),
+  production_cost DECIMAL(10, 2),
   CHECK (category IN ('STARTER', 'MAIN', 'SECONDARY', 'SIDE', 'DESSERT'))
 );
 
@@ -111,54 +112,54 @@ CREATE TABLE order_items (
 );
 
 -- Insert menu items
-INSERT INTO base_item (name, description, price, image_url, calories, protein, carbs, fat, category) VALUES
+INSERT INTO base_item (name, description, price, image_url, calories, protein, carbs, fat, category, production_cost) VALUES
 ('Tacos al Pastor', 'Three corn tortillas filled with marinated pork, pineapple, onions, and cilantro. Served with salsa.', 
-12.99, '/images/tacos-al-pastor.png', 550, 35, 60, 20, 'MAIN'),
+12.99, '/images/tacos-al-pastor.png', 550, 35, 60, 20, 'MAIN', 9.00),
 
 ('Enchiladas Verdes', 'Three corn tortillas rolled with shredded chicken, covered in green tomatillo sauce, melted cheese, and sour cream. Served with rice and beans.',
-14.99, '/images/enchiladas-verdes.png', 700, 40, 75, 30, 'MAIN'),
+14.99, '/images/enchiladas-verdes.png', 700, 40, 75, 30, 'MAIN', 9.99),
 
 ('Chilles Rellenos', 'Poblano peppers stuffed with cheese, battered, and fried. Served with tomato sauce, rice, and beans.',
-15.99, '/images/chilles-rellenos.png', 650, 25, 50, 35, 'MAIN'),
+15.99, '/images/chilles-rellenos.png', 650, 25, 50, 35, 'MAIN', 11.00),
 
 ('Carne Asada', 'Grilled marinated steak, served with guacamole, rice, beans, and warm tortillas.',
-18.99, '/images/carne-asada.png', 800, 50, 70, 40, 'MAIN'),
+18.99, '/images/carne-asada.png', 800, 50, 70, 40, 'MAIN', 13.50),
 
 ('Tamales', 'Two steamed corn masa tamales filled with chicken or pork, wrapped in corn husks. Served with salsa.',
-10.99, '/images/tamales.png', 500, 20, 60, 15, 'MAIN'),
+10.99, '/images/tamales.png', 500, 20, 60, 15, 'MAIN', 7.80),
 
 ('Chips & Salsa', 'Crisp, golden tortilla chips served with a zesty, house-made tomato salsa.', 
-5.99, '/images/chips-and-salsa.png', 250, 4, 30, 12, 'STARTER'),
+5.99, '/images/chips-and-salsa.png', 250, 4, 30, 12, 'STARTER', 4.00),
 
 ('Fresh Guacamole', 'Creamy mashed avocados blended with lime, cilantro, tomatoes, and red onions.',
-7.99, '/images/fresh-guacamole.png', 320, 4, 18, 28, 'STARTER'),
+7.99, '/images/fresh-guacamole.png', 320, 4, 18, 28, 'STARTER', 5.65),
 
 ('Elote (Mexican Street Corn)', 'Grilled corn on the cob slathered in a creamy chili-lime sauce and sprinkled with cotija cheese.',
-6.99, '/images/elote.png', 350, 9, 45, 14, 'STARTER'),
+6.99, '/images/elote.png', 350, 9, 45, 14, 'STARTER', 4.50),
 
 ('Vegetarian Burrito', 'A hearty mix of black beans, rice, grilled veggies, and spicy salsa wrapped in a soft flour tortilla.', 
-9.99, '/images/vegetarian-burrito.png', 550, 18, 80, 15, 'MAIN'),
+9.99, '/images/vegetarian-burrito.png', 550, 18, 80, 15, 'MAIN', 7.00),
 
 ('Mexican Rice', 'Fluffy, tomato-infused rice seasoned with traditional spices and garnished with fresh cilantro.', 
-3.99, '/images/mexican-rice.png', 220, 4, 40, 5, 'SIDE'),
+3.99, '/images/mexican-rice.png', 220, 4, 40, 5, 'SIDE', 2.75),
 
 ('Refried Beans', 'Creamy pinto beans slow-cooked with aromatic spices.', 
-3.99, '/images/refried-beans.png', 210, 9, 30, 6, 'SIDE'),
+3.99, '/images/refried-beans.png', 210, 9, 30, 6, 'SIDE', 2.00),
 
 ('Street Corn Salad', 'A deconstructed take on elote with grilled corn, red bell peppers, onions, and a light lime dressing.', 
-4.99, '/images/street-corn-salad.png', 250, 6, 35, 10, 'SIDE'),
+4.99, '/images/street-corn-salad.png', 250, 6, 35, 10, 'SIDE', 3.54),
 
 ('Churros', 'Crispy fried dough dusted with cinnamon sugar, served with a side of rich chocolate dipping sauce.', 
-5.99, '/images/churros.png', 400, 6, 60, 18, 'DESSERT'),
+5.99, '/images/churros.png', 400, 6, 60, 18, 'DESSERT', 4.00),
 
 ('Flan', 'A silky caramel custard topped with a luscious caramel sauce.', 
-4.99, '/images/flan.png', 350, 8, 40, 15, 'DESSERT'),
+4.99, '/images/flan.png', 350, 8, 40, 15, 'DESSERT', 1.20),
 
 ('Tres Leches Cake', 'Moist sponge cake soaked in three types of milk and topped with whipped cream.', 
-6.99, '/images/tres-leches-cake.png', 500, 10, 70, 20, 'DESSERT'),
+6.99, '/images/tres-leches-cake.png', 500, 10, 70, 20, 'DESSERT', 4.50),
 
 ('Sopapillas', 'Light and airy fried pastry drizzled with honey and a dusting of powdered sugar.', 
-5.49, '/images/sopapillas.png', 420, 5, 50, 20, 'DESSERT');
+5.49, '/images/sopapillas.png', 420, 5, 50, 20, 'DESSERT', 3.90);
 
 -- Insert allergy relationships
 INSERT INTO allergen (baseitem_id, allergy) VALUES
