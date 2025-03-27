@@ -7,17 +7,33 @@
           <input type="email" v-model="email" placeholder="Email" required />
         </div>
         <div class="input-group">
-          <input :type="showPassword ? 'text' : 'password'" v-model="password" placeholder="Password" required />
+          <input 
+            :type="showPassword ? 'text' : 'password'" 
+            v-model="password" 
+            placeholder="Password" 
+            required 
+          />
         </div>
         <div class="checkbox-group">
-          <input type="checkbox" id="showPassword" v-model="showPassword" />
+          <input 
+            type="checkbox" 
+            id="showPassword" 
+            v-model="showPassword" 
+            class="styled-checkbox"
+          />
           <label for="showPassword">Show Password</label>
+        </div>
+        <div class="checkbox-group">
+          <input 
+            type="checkbox" 
+            id="rememberMe" 
+            v-model="rememberMe" 
+            class="styled-checkbox"
+          />
+          <label for="rememberMe">Remember Me</label>
         </div>
         <button type="submit" class="login-btn">SIGN IN</button>
       </form>
-      <!-- <p class="forgot-links">
-        Forgot <a href="#">Username / Password?</a>
-      </p> -->
       <p class="signup-link">
         Don't have an account? <router-link to="/signup">Sign up</router-link>
       </p>
@@ -32,10 +48,24 @@ export default {
       email: "",
       password: "",
       showPassword: false,
+      rememberMe: false
     };
+  },
+  created() {
+    // Load remembered email if exists
+    const rememberedEmail = localStorage.getItem('rememberedEmail');
+    if (rememberedEmail) {
+      this.email = rememberedEmail;
+      this.rememberMe = true;
+    }
   },
   methods: {
     login() {
+      if (this.rememberMe) {
+        localStorage.setItem('rememberedEmail', this.email);
+      } else {
+        localStorage.removeItem('rememberedEmail');
+      }
       alert("Login submitted!");
     },
   },
@@ -71,15 +101,27 @@ export default {
   border-radius: 5px;
   font-size: 1rem;
   outline: none;
+  transition: border-color 0.3s;
 }
 
-/* Checkbox */
+.input-group input:focus {
+  border-color: #00796b;
+}
+
+/* Checkbox Groups */
 .checkbox-group {
   display: flex;
   align-items: center;
-  gap: 5px;
+  margin: 8px 0;
   font-size: 0.9rem;
-  margin: 10px 0;
+}
+
+.styled-checkbox {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  accent-color: #00796b;
+  cursor: pointer;
 }
 
 /* Sign In Button */
@@ -92,7 +134,8 @@ export default {
   font-size: 1rem;
   border-radius: 5px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: background 0.3s;
+  margin-top: 10px;
 }
 
 .login-btn:hover {
@@ -100,20 +143,20 @@ export default {
 }
 
 /* Links */
-.forgot-links,
 .signup-link {
-  margin-top: 10px;
+  margin-top: 15px;
   font-size: 0.9rem;
+  color: #555;
 }
 
-.forgot-links a,
 .signup-link a {
   color: #00796b;
   text-decoration: none;
+  transition: color 0.3s;
 }
 
-.forgot-links a:hover,
 .signup-link a:hover {
+  color: #004d40;
   text-decoration: underline;
 }
 </style>
