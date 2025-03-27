@@ -15,7 +15,8 @@ import jakarta.persistence.Table;
 import java.util.Set;
 
 /**
- * This class represents a menu item with associated properties such as dietary and nutritional
+ * This class represents a menu item with associated properties such as dietary
+ * and nutritional
  * information.
  */
 @Entity
@@ -33,6 +34,8 @@ public class BaseItem {
   private int protein;
   private int carbs;
   private int fat;
+  @Column(name = "production_cost")
+  private float productionCost;
 
   @ElementCollection(fetch = FetchType.EAGER)
   @JoinTable(name = "allergen", joinColumns = @JoinColumn(name = "baseitem_id"))
@@ -45,31 +48,34 @@ public class BaseItem {
   @Column(name = "dietary", nullable = false)
   @Enumerated(EnumType.STRING)
   private Set<Dietary> dietary;
-  
+
   @Enumerated(EnumType.STRING)
   private Category category;
 
-  public BaseItem() {}
+  public BaseItem() {
+  }
 
   /**
    * A constructor with all variables initialised.
    *
-   * @param id An unique number to identify item
-   * @param name The name of the item
-   * @param description A brief description of the item
-   * @param price The cost to purchase the item
-   * @param imageUrl The url of the items image
-   * @param calories The number of calories in the item
-   * @param protein The amount of protein in grams
-   * @param carbs The amount of carbohydrates in grams
-   * @param fat The amount of fat in grams
-   * @param allergies Set of allergens present in the item
-   * @param dietary Set of dietary preferences for the item
-   * @param category Which type of course the item is, e.g. Starter, Main, etc
+   * @param id             An unique number to identify item
+   * @param name           The name of the item
+   * @param description    A brief description of the item
+   * @param price          The cost to purchase the item
+   * @param imageUrl       The url of the items image
+   * @param calories       The number of calories in the item
+   * @param protein        The amount of protein in grams
+   * @param carbs          The amount of carbohydrates in grams
+   * @param fat            The amount of fat in grams
+   * @param allergies      Set of allergens present in the item
+   * @param dietary        Set of dietary preferences for the item
+   * @param category       Which type of course the item is, e.g. Starter, Main,
+   *                       etc
+   * @param productionCost Cost of the making of the product
    */
   public BaseItem(int id, String name, String description, float price, String imageUrl,
       boolean isVegan, boolean isGlutenFree, int calories, int protein, int carbs, int fat,
-      Set<Allergen> allergies, Set<Dietary> dietary, Category category) {
+      Set<Allergen> allergies, Set<Dietary> dietary, Category category, float productionCost) {
     this.id = id;
     this.name = name;
     this.description = description;
@@ -82,6 +88,7 @@ public class BaseItem {
     this.allergies = allergies;
     this.dietary = dietary;
     this.category = category;
+    this.productionCost = productionCost;
   }
 
   /**
@@ -135,6 +142,10 @@ public class BaseItem {
     return this.category;
   }
 
+  public float getProductionCost() {
+    return this.productionCost;
+  }
+
   /**
    * Setters.
    */
@@ -184,5 +195,9 @@ public class BaseItem {
 
   public void setCategory(Category category) {
     this.category = category;
+  }
+
+  public void setProductionCost(float productionCost) {
+    this.productionCost = productionCost;
   }
 }
