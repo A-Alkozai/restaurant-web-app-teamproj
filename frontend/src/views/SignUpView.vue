@@ -58,15 +58,15 @@
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background: linear-gradient(to right, #3aa076, #3aa076);
+    background: linear-gradient(to right, var(--secondary), var(--secondary-hover));
   }
   
   /* Sign-Up Card */
   .signup-card {
     background: white;
     padding: 2rem;
-    border-radius: 10px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
     text-align: center;
     width: 350px;
   }
@@ -77,7 +77,7 @@
     padding: 12px;
     margin: 10px 0;
     border: 1px solid #ccc;
-    border-radius: 5px;
+    border-radius: var(--border-radius);
     font-size: 1rem;
     outline: none;
   }
@@ -93,19 +93,19 @@
   
   /* Sign Up Button */
   .signup-btn {
-    background: #00796b;
+    background: var(--secondary);
     color: white;
     border: none;
     padding: 12px;
     width: 100%;
     font-size: 1rem;
-    border-radius: 5px;
+    border-radius: var(--border-radius);
     cursor: pointer;
     transition: 0.3s;
   }
   
   .signup-btn:hover {
-    background: #004d40;
+    background: var(--secondary-hover);
   }
   
   /* Links */
@@ -115,7 +115,7 @@
   }
   
   .login-link a {
-    color: #00796b;
+    color: var(--secondary);
     text-decoration: none;
   }
   
