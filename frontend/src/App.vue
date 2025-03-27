@@ -24,12 +24,15 @@ import '@/assets/base.css'
 
 <style scoped>
 .header {
+  background-color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1rem 0;
   border-bottom: 2px solid var(--light);
   margin-bottom: 2rem;
+  position: sticky;
+  top: 0;
 }
 
 .logo {
