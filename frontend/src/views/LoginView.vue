@@ -43,10 +43,13 @@ export default {
           username: this.username,
           password: this.password
         });
+
+
         if (response.status === 200) {
           localStorage.setItem('accessToken', response.data.access_token);
           localStorage.setItem('refreshToken', response.data.refresh_token);
-          
+          localStorage.setItem('userRole', response.data.userRole);
+
           // Redirect to cart page
           this.$router.push('/cart');
         }
