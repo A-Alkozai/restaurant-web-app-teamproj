@@ -10,22 +10,35 @@ public class AuthResponse {
   private String accessToken;
   @JsonProperty("refresh_token")
   private String refreshToken;
+  @JsonProperty("userRole")
+  private String userRole;
 
   /**
    * Empty constructor.
    */
-  public AuthResponse() {}
+  public AuthResponse() {
+  }
 
   /**
    * Constructor.
    *
-   * @param accessToken accessToken.
+   * @param accessToken  accessToken.
    * @param refreshToken refreshToken.
+   * @param role         role.
    */
-  public AuthResponse(String accessToken, String refreshToken) {
+  public AuthResponse(String accessToken, String refreshToken, String userRole) {
     super();
     this.accessToken = accessToken;
     this.refreshToken = refreshToken;
+    this.userRole = userRole;
+  }
+
+  public String getUserRole() {
+    return userRole;
+  }
+
+  public void setUserRole(String role) {
+    this.userRole = role;
   }
 
   public String getAccessToken() {
@@ -59,6 +72,7 @@ public class AuthResponse {
   public static class Builder {
     private String accessToken;
     private String refreshToken;
+    private String userRole;
 
     /**
      * Builds accessToken.
@@ -83,12 +97,23 @@ public class AuthResponse {
     }
 
     /**
+     * Builds userRole.
+     *
+     * @param userRole userRole
+     * @return Built userRole.
+     */
+    public Builder userRole(String userRole) {
+      this.userRole = userRole;
+      return this;
+    }
+
+    /**
      * Builds AuthResponse with the tokens.
      *
      * @return Built.
      */
     public AuthResponse build() {
-      return new AuthResponse(accessToken, refreshToken);
+      return new AuthResponse(accessToken, refreshToken, userRole);
     }
   }
 }
