@@ -5,7 +5,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Set;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.access.AccessDeniedException;
@@ -35,10 +34,10 @@ public class AuthService {
   /**
    * Constructor.
    *
-   * @param repository            repository
-   * @param tokenRepository       tokenRepository
-   * @param passwordEncoder       passwordEncoder
-   * @param jwtService            jwtService
+   * @param repository repository
+   * @param tokenRepository tokenRepository
+   * @param passwordEncoder passwordEncoder
+   * @param jwtService jwtService
    * @param authenticationManager authenticationManager
    */
   public AuthService(UserRepository repository, TokenRepository tokenRepository,
@@ -118,7 +117,7 @@ public class AuthService {
   /**
    * Refresh JWT token.
    *
-   * @param request  The request to be proccessed.
+   * @param request The request to be proccessed.
    * @param response Will contain new access token or error status.
    * @throws IOException If output stream fails.
    */
@@ -138,7 +137,8 @@ public class AuthService {
         var accessToken = jwtService.generateToken(user);
         revokeAllUserTokens(user);
         saveUserToken(user, accessToken);
-        var authResponse = AuthResponse.builder().accessToken(accessToken).refreshToken(refreshToken).build();
+        var authResponse =
+            AuthResponse.builder().accessToken(accessToken).refreshToken(refreshToken).build();
         new ObjectMapper().writeValue(response.getOutputStream(), authResponse);
       }
     }
