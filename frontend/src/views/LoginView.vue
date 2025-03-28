@@ -11,8 +11,17 @@
             :type="showPassword ? 'text' : 'password'" 
             v-model="password" 
             placeholder="Password" 
-            required 
+            required
+            @input="checkPasswordStrength"
           />
+          <div class="password-strength" v-if="password.length > 0">
+            <div 
+              class="strength-meter" 
+              :class="strengthClass"
+              :style="{ width: strengthPercentage + '%' }"
+            ></div>
+            <span class="strength-text">{{ strengthText }}</span>
+          </div>
         </div>
         <div class="checkbox-group">
           <input 
@@ -48,11 +57,13 @@ export default {
       email: "",
       password: "",
       showPassword: false,
-      rememberMe: false
+      rememberMe: false,
+      strengthPercentage: 0,
+      strengthText: "",
+      strengthClass: ""
     };
   },
   created() {
-    // Load remembered email if exists
     const rememberedEmail = localStorage.getItem('rememberedEmail');
     if (rememberedEmail) {
       this.email = rememberedEmail;
@@ -68,6 +79,35 @@ export default {
       }
       alert("Login submitted!");
     },
+    checkPasswordStrength() {
+      let strength = 0;
+      const length = this.password.length;
+      
+      // Length contributes up to 50%
+      strength += Math.min(50, (length * 5));
+      
+      // Complexity contributes the remaining 50%
+      if (length > 0) {
+        if (/[A-Z]/.test(this.password)) strength += 10;
+        if (/[0-9]/.test(this.password)) strength += 10;
+        if (/[^A-Za-z0-9]/.test(this.password)) strength += 10;
+        if (length > 8) strength += 20;
+      }
+      
+      this.strengthPercentage = Math.min(100, strength);
+      
+      // Set strength text and class
+      if (strength < 40) {
+        this.strengthText = "Weak";
+        this.strengthClass = "weak";
+      } else if (strength < 70) {
+        this.strengthText = "Medium";
+        this.strengthClass = "medium";
+      } else {
+        this.strengthText = "Strong";
+        this.strengthClass = "strong";
+      }
+    }
   },
 };
 </script>
@@ -93,6 +133,10 @@ export default {
 }
 
 /* Input Fields */
+.input-group {
+  margin-bottom: 5px;
+}
+
 .input-group input {
   width: 100%;
   padding: 12px;
