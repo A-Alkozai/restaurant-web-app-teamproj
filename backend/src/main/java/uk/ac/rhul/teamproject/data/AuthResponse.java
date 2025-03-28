@@ -16,15 +16,14 @@ public class AuthResponse {
   /**
    * Empty constructor.
    */
-  public AuthResponse() {
-  }
+  public AuthResponse() {}
 
   /**
    * Constructor.
    *
-   * @param accessToken  accessToken.
+   * @param accessToken accessToken.
    * @param refreshToken refreshToken.
-   * @param role         role.
+   * @param userRole role.
    */
   public AuthResponse(String accessToken, String refreshToken, String userRole) {
     super();

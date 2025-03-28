@@ -3,7 +3,7 @@ import { onMounted, ref, reactive } from 'vue';
 import axios from 'axios';
 
 const apiUrl = 'http://localhost:2800/api/menu';
-const menuItems = ref([]);
+// Initialise input fields
 const menuItem = ref({
   id: '',
   name: '',
@@ -17,11 +17,13 @@ const menuItem = ref({
   dietary: [],
   category: ''
 });
+// Lists
+const menuItems = ref([]);
 const allergens = ref([]);
 const categories = ref([]);
 const dietary = ref([]);
-const selectedAllergens = ref([]);
 
+// Fetch list of allergens for input form
 const fetchAllergens = async () => {
   try {
     const response = await axios.get(apiUrl + "/allergens");
@@ -31,6 +33,7 @@ const fetchAllergens = async () => {
   }  
 };
 
+// Fetch list of categories for input form
 const fetchCategories = async () => {
   try {
     const response = await axios.get(apiUrl + "/categories");
@@ -40,6 +43,7 @@ const fetchCategories = async () => {
   }  
 };
 
+// Fetch list of dietary preferences for input form
 const fetchDietary = async () => {
   try {
     const response = await axios.get(apiUrl + "/dietary");
@@ -49,6 +53,7 @@ const fetchDietary = async () => {
   }  
 };
 
+// Fetch menu items to be displayed
 const fetchMenuItems = async () => {
   try {
     const response = await axios.get(apiUrl);
@@ -58,30 +63,35 @@ const fetchMenuItems = async () => {
   }
 };
 
+// Adds new item to menu, clears text fields and refreshes menu to show new item
 const addItem = async () => {
   if (confirm("Are you sure that you want to add this item?") == true) {
     try {
       await axios.post(apiUrl, menuItem.value);
-      fetchMenuItems();
-      resetForm();
+      fetchMenuItems(); // Refresh menu
+      resetForm();  // Clear input fields
+      alert("Menu item added to menu successfully.");
     } catch (error) {
       console.error('Error adding item:', error);
+      alert("Failed to add item to menu.");
     }
   }
 };
 
+// Copies item data into text fields to be edited
 const editItem = (item) => {
   menuItem.value = { ...item };
   const target = document.getElementById("form");
-  target.scrollIntoView({ behavior: 'smooth'});
+  target.scrollIntoView({ behavior: 'smooth'}); // Automatically scroll to form when edit button is pressed
 };
 
+// Update existing item
 const updateItem = async () => {
   if (confirm("Are you sure that you want to update this item?") == true) {
     try {
       await axios.put(`${apiUrl}/${menuItem.value.id}`, menuItem.value);
-      const index = menuItems.value.findIndex(item => item.id === menuItem.value.id);
-      menuItems.value[index] = { ...menuItem.value };
+      fetchMenuItems(); // Refresh menu
+      resetForm(); // Clear input fields
       alert("Menu item updated successfully!");
     } catch (error) {
       console.error("Error updating menu item:", error);
@@ -90,17 +100,21 @@ const updateItem = async () => {
   }
 };
 
+// Delete item from menu and refresh menu
 const deleteItem = async (id) => {
   if (confirm("Are you sure that you want to delete this item?") == true) {
     try {
       await axios.delete(`${apiUrl}/${id}`);
-      fetchMenuItems();
+      fetchMenuItems(); // Refresh menu
+      alert("Menu item removed from menu successfully.");
     } catch (error) {
       console.error('Error deleting item:', error);
+      alert("Failed to delete item from menu.");
     }  
   }
 };
 
+// Clear text fields
 function resetForm() {
   menuItem.value = {
     id: '',
@@ -186,13 +200,15 @@ onMounted(() => {
     </div>
   </div>
   
-  
+  <h2 class="menu-header">Menu</h2>
   <div class="menu-list">
-    <h2 class="menu-header">Menu</h2>
     <div v-for="(item, index) in menuItems" class="menu-item">
-      <h3><strong>Name: </strong>{{ item.name }}</h3>
-      <p><strong>Description: </strong>{{ item.description }}</p>
-      <p><strong>Price: </strong>£{{ item.price }}</p>
+      <div class="card-image">
+        <img :src="item.imageUrl" :alt="item.name" class="food-image">
+      </div>
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.description }}</p>
+      <p>£{{ item.price }}</p>
       <p><strong>Calories: </strong>{{ item.calories }}</p>
       <p><strong>Protein: </strong>{{ item.protein }}</p>
       <p><strong>Carbs: </strong>{{ item.carbs }}</p>
@@ -204,7 +220,6 @@ onMounted(() => {
         <button @click="editItem(item)">Edit</button>
         <button @click="deleteItem(item.id)">Delete</button>
       </div>
-      <hr v-if="index !== menuItems.length - 1">
     </div>
   </div>
 </template>
@@ -213,7 +228,7 @@ onMounted(() => {
 .header {
   text-align: center;
 }
-#form, .menu-list{
+#form {
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -221,6 +236,15 @@ onMounted(() => {
   box-shadow: var(--shadow);
   padding: 5px;
   margin: 10px;
+}
+
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 0 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 .form-header {
   text-align: center;
@@ -245,7 +269,14 @@ onMounted(() => {
   text-align: center;
 }
 .menu-item {
-  row-gap: 5px;
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 button {
   flex: 1;
@@ -260,11 +291,18 @@ button {
   font-weight: bold;
 }
 button:hover {
-  background-color: #3aa076;
+  background-color: var(--secondary-hover);
 }
 .button-group {
   display: flex;
   width: 100%;
+  bottom: 0%;
+  margin-top: auto;
+}
+.food-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
 }
 
 </style>

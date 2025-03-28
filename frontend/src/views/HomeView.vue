@@ -1,19 +1,8 @@
 <script setup>
-import { onMounted, ref } from 'vue';
-
-// Controls the fade-in page transition
-const isLoaded = ref(false);
-
-// Simulate initial page load animation
-onMounted(() => {
-  setTimeout(() => {
-    isLoaded.value = true;
-  }, 300);
-});
 </script>
 
 <template>
-  <div class="home-page" :class="{ 'loaded': isLoaded }">
+  <div class="home-page">
     <!-- Main hero section with background image -->
     <section class="hero-section" aria-label="Welcome to Oaxaca restaurant">
       <div class="hero-content">
@@ -56,12 +45,7 @@ onMounted(() => {
   padding: 0;
   max-width: 100%;
   margin: 0 auto;
-  opacity: 0;
   transition: opacity 0.5s ease;
-}
-
-.home-page.loaded {
-  opacity: 1;
 }
 
 /* Hero section styling */
@@ -88,7 +72,7 @@ onMounted(() => {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8));
+  background: linear-gradient(to bottom, var(--secondary), var(--secondary-hover));
   z-index: 1;
 }
 
@@ -130,7 +114,7 @@ onMounted(() => {
 .btn-primary {
   position: relative;
   padding: 0.85rem 2.5rem;
-  border-radius: 50px;
+  border-radius: var(--border-radius);
   font-size: 1.1rem;
   font-weight: 600;
   background-color: var(--secondary);
@@ -221,5 +205,3 @@ onMounted(() => {
   }
 }
 </style>
-
-

@@ -1,3 +1,20 @@
+<script setup>
+  import { ref } from 'vue';
+  const fullName = "";
+  const email = "";
+  const password = "";
+  const confirmPassword = "";
+  const showPassword = ref(false);
+
+  function signUp() {
+    if (password !== confirmPassword) {
+      alert("Passwords do not match!");
+    } else {
+      alert("Sign-up successful!");
+    }
+  }
+</script>
+
 <template>
     <div class="signup-container">
       <div class="signup-card">
