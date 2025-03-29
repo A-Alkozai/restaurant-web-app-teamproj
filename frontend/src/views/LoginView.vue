@@ -1,22 +1,25 @@
 <script setup>
 import { ref } from "vue";
+import { useRouter } from "vue-router";
 import axios from "axios";
 
-let username = "";
+let email = "";
 let password = "";
 let showPassword = ref(false);
 const apiUrl = "http://localhost:2800/api";
+const router = useRouter();
 
 const login = async () => {
   try {
     const response = await axios.post(apiUrl + "/auth/authenticate", {
-      username: username,
+      username: email,
       password: password,
     });
     if (response.status === 200) {
       localStorage.setItem("accessToken", response.data.access_token);
       localStorage.setItem("refreshToken", response.data.refresh_token);
       localStorage.setItem("userRole", response.data.userRole);
+      router.push("/");
     }
   } catch (error) {
     console.log(error);
@@ -32,12 +35,7 @@ const login = async () => {
       <h2>Login</h2>
       <form @submit.prevent="login">
         <div class="input-group">
-          <input
-            type="text"
-            v-model="username"
-            placeholder="Username"
-            required
-          />
+          <input type="email" v-model="email" placeholder="Email" required />
         </div>
         <div class="input-group">
           <input

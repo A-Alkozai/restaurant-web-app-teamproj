@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from "vue";
+import { useRouter } from "vue-router";
 import axios from "axios";
 let firstname = "";
 let lastname = "";
@@ -8,6 +9,7 @@ let password = "";
 let confirmPassword = "";
 let showPassword = ref(false);
 const apiUrl = "http://localhost:2800/api";
+const router = useRouter();
 
 const signUp = async () => {
   if (password !== confirmPassword) {
@@ -22,6 +24,10 @@ const signUp = async () => {
       password: password,
       role: "CUSTOMER", // Default role for signup
     });
+    if (response.status === 200) {
+      alert("Account Registered Successfully.");
+      router.push("/login");
+    }
   } catch (error) {
     console.log(error);
     const errorMessage =
@@ -71,6 +77,14 @@ const signUp = async () => {
             required
           />
         </div>
+        <div class="password-info">
+          <p>Password must be at least 8 characters and must contain:</p>
+          <ul>
+            <li>At least 1 uppercase character</li>
+            <li>At least 1 numerical character (0 to 9)</li>
+            <li>At least 1 special character</li>
+          </ul>
+        </div>
         <div class="checkbox-group">
           <input type="checkbox" id="showPassword" v-model="showPassword" />
           <label for="showPassword">Show Password</label>
@@ -91,15 +105,19 @@ const signUp = async () => {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: linear-gradient(to right, #3aa076, #3aa076);
+  background: linear-gradient(
+    to right,
+    var(--secondary),
+    var(--secondary-hover)
+  );
 }
 
 /* Sign-Up Card */
 .signup-card {
   background: white;
   padding: 2rem;
-  border-radius: 10px;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: car(--border-radius);
+  box-shadow: var(--shadow);
   text-align: center;
   width: 350px;
 }
@@ -110,7 +128,7 @@ const signUp = async () => {
   padding: 12px;
   margin: 10px 0;
   border: 1px solid #ccc;
-  border-radius: 5px;
+  border-radius: var(--border-radius);
   font-size: 1rem;
   outline: none;
 }
@@ -126,19 +144,19 @@ const signUp = async () => {
 
 /* Sign Up Button */
 .signup-btn {
-  background: #00796b;
+  background: var(--secondary);
   color: white;
   border: none;
   padding: 12px;
   width: 100%;
   font-size: 1rem;
-  border-radius: 5px;
+  border-radius: var(--border-radius);
   cursor: pointer;
   transition: 0.3s;
 }
 
 .signup-btn:hover {
-  background: #004d40;
+  background: var(--secondary-hover);
 }
 
 /* Links */
@@ -148,11 +166,15 @@ const signUp = async () => {
 }
 
 .login-link a {
-  color: #00796b;
+  color: var(--secondary);
   text-decoration: none;
 }
 
 .login-link a:hover {
   text-decoration: underline;
+}
+
+.password-info {
+  text-align: left;
 }
 </style>
