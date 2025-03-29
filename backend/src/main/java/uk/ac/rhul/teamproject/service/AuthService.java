@@ -71,7 +71,7 @@ public class AuthService {
     }
     var user = User.builder().firstname(request.getFirstname()).lastname(request.getLastname())
         .username(request.getUsername()).password(passwordEncoder.encode(request.getPassword()))
-        .role(Role.CUSTOMER).build();
+        .role(role).build();
     var savedUser = repository.save(user);
     var jwtToken = jwtService.generateToken(user);
     var refreshToken = jwtService.generateRefreshToken(user);
