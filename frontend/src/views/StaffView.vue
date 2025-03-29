@@ -105,6 +105,10 @@
           <p><strong>Table:</strong> {{ order.tableId }}</p>
           <p><strong>Items:</strong> {{ order.items.join(', ') }}</p>
           <p><strong>Status:</strong> {{ order.status }}</p>
+          <div class="orders__footer">
+            <button class="orders__button">Edit</button>
+            <button class="orders__button">Cancel</button>
+          </div>
         </div>
       </div>
     </div>
@@ -239,6 +243,25 @@
     padding-bottom: 10px;
     width: 350px;
     color: black;
+  }
+
+  .orders__footer {
+    display: flex;
+    justify-content: center;
+    column-gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .orders__button {
+    font-size: 1rem;
+    padding: 0.3rem 0.5rem;
+    border: 1.5px solid rgb(0, 0, 0);
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .orders__button:hover {
+    background-color: rgb(154, 152, 152);
   }
   
 </style>
