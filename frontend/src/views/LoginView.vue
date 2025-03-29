@@ -152,6 +152,42 @@ export default {
   border-color: #00796b;
 }
 
+/* Password Strength Meter */
+.password-strength {
+  margin-top: -5px;
+  margin-bottom: 10px;
+  height: 5px;
+  background: #f0f0f0;
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.strength-meter {
+  height: 100%;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.strength-meter.weak {
+  background: #ff4d4d;
+}
+
+.strength-meter.medium {
+  background: #ffa500;
+}
+
+.strength-meter.strong {
+  background: #3aa076;
+}
+
+.strength-text {
+  display: block;
+  font-size: 0.8rem;
+  color: #666;
+  text-align: right;
+  margin-top: 3px;
+}
+
 /* Checkbox Groups */
 .checkbox-group {
   display: flex;
