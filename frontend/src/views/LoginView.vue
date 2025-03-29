@@ -1,11 +1,29 @@
 <script setup>
-import { ref } from 'vue';
-const email = "";
-const password = ""
-const showPassword = ref(false);
-function login() {
-  alert("Login Submitted!");
-}
+import { ref } from "vue";
+import axios from "axios";
+
+let username = "";
+let password = "";
+let showPassword = ref(false);
+const apiUrl = "http://localhost:2800/api";
+
+const login = async () => {
+  try {
+    const response = await axios.post(apiUrl + "/auth/authenticate", {
+      username: username,
+      password: password,
+    });
+    if (response.status === 200) {
+      localStorage.setItem("accessToken", response.data.access_token);
+      localStorage.setItem("refreshToken", response.data.refresh_token);
+      localStorage.setItem("userRole", response.data.userRole);
+    }
+  } catch (error) {
+    console.log(error);
+    const errorMessage = error.response?.data?.message || "Invalid credentials";
+    alert(errorMessage);
+  }
+};
 </script>
 
 <template>
@@ -14,10 +32,20 @@ function login() {
       <h2>Login</h2>
       <form @submit.prevent="login">
         <div class="input-group">
-          <input type="email" v-model="username" placeholder="Email" required />
+          <input
+            type="text"
+            v-model="username"
+            placeholder="Username"
+            required
+          />
         </div>
         <div class="input-group">
-          <input :type="showPassword ? 'text' : 'password'" v-model="password" placeholder="Password" required />
+          <input
+            :type="showPassword ? 'text' : 'password'"
+            v-model="password"
+            placeholder="Password"
+            required
+          />
         </div>
         <div class="checkbox-group">
           <input type="checkbox" id="showPassword" v-model="showPassword" />
@@ -32,43 +60,6 @@ function login() {
   </div>
 </template>
 
-<script>
-import axios from '@/utils/axios';
-
-export default {
-  data() {
-    return {
-      username: "",
-      password: "",
-      showPassword: false,
-    };
-  },
-  methods: {
-    async login() {
-      try {
-        const response = await axios.post('/auth/authenticate', {
-          username: this.username,
-          password: this.password
-        });
-
-
-        if (response.status === 200) {
-          localStorage.setItem('accessToken', response.data.access_token);
-          localStorage.setItem('refreshToken', response.data.refresh_token);
-          localStorage.setItem('userRole', response.data.userRole);
-
-          // Redirect to cart page
-          this.$router.push('/cart');
-        }
-      } catch (error) {
-        const errorMessage = error.response?.data?.message || "Invalid credentials";
-        alert(errorMessage);
-      }
-    },
-  },
-};
-</script>
-
 <style scoped>
 /* Background */
 .login-container {
@@ -76,7 +67,11 @@ export default {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: linear-gradient(to right, var(--secondary), var(--secondary-hover));
+  background: linear-gradient(
+    to right,
+    var(--secondary),
+    var(--secondary-hover)
+  );
 }
 
 /* Login Card */
