@@ -116,7 +116,7 @@ const signUp = async () => {
 .signup-card {
   background: white;
   padding: 2rem;
-  border-radius: car(--border-radius);
+  border-radius: var(--border-radius);
   box-shadow: var(--shadow);
   text-align: center;
   width: 350px;
