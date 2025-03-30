@@ -66,7 +66,12 @@ public class SecurityConfig {
         // Swagger UI endpoints
         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
         // Public endpoints
-        .requestMatchers("/api/auth/authenticate", "api/auth/register", "/api/menu/getMenu", "api/menu/allergens", "api/menu/dietary", "api/menu/categories").permitAll()
+        .requestMatchers("/api/auth/authenticate", 
+          "api/auth/register", 
+          "/api/menu/getMenu", 
+          "api/menu/allergens", 
+          "api/menu/dietary", 
+          "api/menu/categories").permitAll()
         // Payment endpoints - allow authenticated users
         .requestMatchers("/api/payment/**").authenticated()
         // Admin endpoints
