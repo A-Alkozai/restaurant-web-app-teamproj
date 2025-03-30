@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, reactive } from "vue";
+import { onMounted, ref } from "vue";
 import axios from "axios";
 
 const apiUrl = "http://localhost:2800/api/menu";
@@ -67,7 +67,12 @@ const fetchMenuItems = async () => {
 const addItem = async () => {
   if (confirm("Are you sure that you want to add this item?") == true) {
     try {
-      await axios.post(`${apiUrl}/addItem`, menuItem.value);
+      await axios.post(`${apiUrl}/addItem`, menuItem.value, {
+        headers: {
+          // Send accessToken
+          Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        },
+      });
       fetchMenuItems(); // Refresh menu
       resetForm(); // Clear input fields
       alert("Menu item added to menu successfully.");
@@ -81,8 +86,7 @@ const addItem = async () => {
 // Copies item data into text fields to be edited
 const editItem = (item) => {
   menuItem.value = { ...item };
-  const target = document.getElementById("form");
-  target.scrollIntoView({ behavior: "smooth" }); // Automatically scroll to form when edit button is pressed
+  window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to top of screen
 };
 
 // Update existing item
@@ -91,7 +95,13 @@ const updateItem = async () => {
     try {
       await axios.put(
         `${apiUrl}/updateItem/${menuItem.value.id}`,
-        menuItem.value
+        menuItem.value,
+        {
+          headers: {
+            // Send accessToken
+            Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+          },
+        }
       );
       fetchMenuItems(); // Refresh menu
       resetForm(); // Clear input fields
@@ -107,7 +117,12 @@ const updateItem = async () => {
 const deleteItem = async (id) => {
   if (confirm("Are you sure that you want to delete this item?") == true) {
     try {
-      await axios.delete(`${apiUrl}/deleteItem/${id}`);
+      await axios.delete(`${apiUrl}/deleteItem/${id}`, {
+        headers: {
+          // Send accessToken
+          Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        },
+      });
       fetchMenuItems(); // Refresh menu
       alert("Menu item removed from menu successfully.");
     } catch (error) {
@@ -150,6 +165,10 @@ onMounted(() => {
     <div class="form-group">
       <label for="name">Name</label>
       <input type="text" id="name" v-model="menuItem.name" required />
+    </div>
+    <div class="form-group">
+      <label for="image-url">Image URL</label>
+      <input type="text" id="name" v-model="menuItem.imageUrl" required />
     </div>
     <div class="form-group">
       <label for="description">Description</label>
@@ -231,7 +250,7 @@ onMounted(() => {
     </div>
   </div>
 
-  <h2 class="menu-header">Menu</h2>
+  <h1 class="menu-header">Menu</h1>
   <div class="menu-list">
     <div v-for="(item, index) in menuItems" class="menu-item">
       <div class="card-image">
@@ -244,8 +263,8 @@ onMounted(() => {
       <p><strong>Protein: </strong>{{ item.protein }}</p>
       <p><strong>Carbs: </strong>{{ item.carbs }}</p>
       <p><strong>Fat: </strong>{{ item.fat }}</p>
-      <p><strong>Allergens: </strong>{{ item.allergies }}</p>
-      <p><strong>Dietary Preferences: </strong>{{ item.dietary }}</p>
+      <p><strong>Allergens: </strong>{{ item.allergies.join(", ") }}</p>
+      <p><strong>Dietary Preferences: </strong>{{ item.dietary.join(", ") }}</p>
       <p><strong>Category: </strong>{{ item.category }}</p>
       <div class="button-group">
         <button @click="editItem(item)">Edit</button>
