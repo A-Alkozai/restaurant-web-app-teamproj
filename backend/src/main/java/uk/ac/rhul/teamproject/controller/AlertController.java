@@ -1,45 +1,47 @@
 package uk.ac.rhul.teamproject.controller;
 
-import java.util.Optional;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
+import uk.ac.rhul.teamproject.data.CustomerAlertRequest;
+import uk.ac.rhul.teamproject.data.WaiterAlertRequest;
 import uk.ac.rhul.teamproject.model.Alert;
-import uk.ac.rhul.teamproject.model.AlertStatus;
+import uk.ac.rhul.teamproject.model.AlertSource;
 
 /**
  * Alert Controller implementing alert-related endpoints.
+ *
+ * @author Jim Marris
  */
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/alerts")
 public class AlertController {
 
   /**
-   * Handles the /alerts/add endpoint to create a new alert.
+   * Handles the /alerts/customer endpoint to create a new customer alert.
    *
-   * @param message the alert message describing the alert
-   * @param tableNumber the table number associated with the alert
-   * @param alertStatus an optional parameter representing the status of the alert
-   * @return a {@link ResponseEntity} containing the created {@link Alert} object and a status code
-   *         200 if successful
-   * @throws ResponseStatusException if the provided alert status is invalid
+   * @param request the request body containing the table number and message
+   * @return a {@link ResponseEntity} containing the created {@link Alert}
    */
-  @PostMapping("/alerts/add")
-  public ResponseEntity<Alert> add(@RequestParam String message, @RequestParam int tableNumber,
-      @RequestParam Optional<String> alertStatus) {
-    Alert alert = new Alert(tableNumber, message);
+  @PostMapping("/customer")
+  public ResponseEntity<Alert> createCustomerAlert(@RequestBody CustomerAlertRequest request) {
+    Alert alert = new Alert(request.getTableNumber(), request.getMessage(), AlertSource.CUSTOMER);
+    return ResponseEntity.ok(alert);
+  }
 
-    if (alertStatus.isPresent()) {
-      try {
-        alert.setStatus(AlertStatus.valueOf(alertStatus.get()));
-      } catch (IllegalArgumentException e) {
-        throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-            "Invalid alert status: " + alertStatus.get());
-      }
+  /**
+   * Handles the /alerts/waiter endpoint to create a new waiter alert.
+   *
+   * @param request the request body containing the table number, message, and status
+   * @return a {@link ResponseEntity} containing the created {@link Alert}
+   */
+  @PostMapping("/waiter")
+  public ResponseEntity<Alert> createWaiterAlert(@RequestBody WaiterAlertRequest request) {
+    Alert alert = new Alert(request.getTableNumber(), request.getMessage(), AlertSource.WAITER);
+    if (request.getStatus() != null) {
+      alert.setStatus(request.getStatus());
     }
     return ResponseEntity.ok(alert);
   }
