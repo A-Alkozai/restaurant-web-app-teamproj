@@ -1,6 +1,35 @@
 <script setup>
-import { RouterLink, RouterView } from 'vue-router'
-import '@/assets/base.css'
+import { RouterLink, RouterView } from "vue-router";
+import { ref, onMounted, watch } from "vue";
+import { useRouter } from "vue-router";
+import "@/assets/base.css";
+
+const router = useRouter();
+const isLoggedIn = ref(false);
+
+const checkAuthStatus = () => {
+  isLoggedIn.value = !!localStorage.getItem("accessToken");
+};
+
+const logout = () => {
+  localStorage.removeItem("accessToken");
+  localStorage.removeItem("refreshToken");
+  localStorage.removeItem("userRole");
+  isLoggedIn.value = false;
+  router.push("/");
+};
+
+onMounted(() => {
+  checkAuthStatus();
+});
+
+// Check auth status whenever the route changes
+watch(
+  () => router.currentRoute.value,
+  () => {
+    checkAuthStatus();
+  }
+);
 </script>
 
 <template>
@@ -11,12 +40,18 @@ import '@/assets/base.css'
         <RouterLink to="/" class="nav-link">Home</RouterLink>
         <RouterLink to="/menu" class="nav-link">Menu</RouterLink>
         <RouterLink to="/cart" class="nav-link">Cart</RouterLink>
-        <RouterLink to="/login" class="nav-link">Login</RouterLink>
-        <RouterLink to="/admin-menu" class="nav-link">Admin Menu</RouterLink>
+        <template v-if="isLoggedIn">
+          <RouterLink to="/admin-menu" class="nav-link">Admin Menu</RouterLink>
+          <button @click="logout" class="nav-link logout-btn">Logout</button>
+        </template>
+        <template v-else>
+          <RouterLink to="/login" class="nav-link">Login</RouterLink>
+          <RouterLink to="/signup" class="nav-link">Sign Up</RouterLink>
+        </template>
         <RouterLink to="/staff-page" class="nav-link">Staff Page</RouterLink>
       </nav>
     </header>
-    
+
     <main class="main-content">
       <RouterView />
     </main>
@@ -24,13 +59,22 @@ import '@/assets/base.css'
 </template>
 
 <style scoped>
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
 .header {
+  background-color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1rem 0;
   border-bottom: 2px solid var(--light);
   margin-bottom: 2rem;
+  position: sticky;
+  top: 0;
 }
 
 .logo {
@@ -52,6 +96,19 @@ import '@/assets/base.css'
 }
 
 .nav-link.router-link-active {
+  background-color: var(--secondary);
+  color: white;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.logout-btn:hover {
   background-color: var(--secondary);
   color: white;
 }

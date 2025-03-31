@@ -1,32 +1,32 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue';
-import MenuItem from './MenuItem.vue';
-import axios from 'axios';
+import { ref, computed, onMounted } from "vue";
+import MenuItem from "./MenuItem.vue";
+import axios from "axios";
 
 const menuItems = ref([]);
 const dietary = ref([]);
 const filters = ref([]);
 const categories = ref([]);
 const openSections = ref([]);
-const apiUrl = 'http://localhost:2800/api/menu';
+const apiUrl = "http://localhost:2800/api/menu";
 
 const fetchMenuItems = async () => {
-    try {
-        const response = await axios.get(apiUrl);
-        menuItems.value = response.data;
-    } catch (error) {
-        console.error('Error fetching menu items:', error);
-    }
+  try {
+    const response = await axios.get(apiUrl + "/getMenu");
+    menuItems.value = response.data;
+  } catch (error) {
+    console.error("Error fetching menu items:", error);
+  }
 };
 
 const fetchDietaryPreferences = async () => {
   try {
-        const response = await axios.get(apiUrl + '/dietary');
-        dietary.value = response.data;
-    } catch (error) {
-        console.error('Error fetching dietary preferences:', error);
-    }
-}
+    const response = await axios.get(apiUrl + "/dietary");
+    dietary.value = response.data;
+  } catch (error) {
+    console.error("Error fetching dietary preferences:", error);
+  }
+};
 
 const fetchCategories = async () => {
   try {
@@ -34,24 +34,24 @@ const fetchCategories = async () => {
     categories.value = response.data;
   } catch (error) {
     console.log("Error fetching categories:", error);
-  }  
+  }
 };
 
 const toggleSection = (category) => {
   if (openSections.value.includes(category)) {
-    openSections.value = openSections.value.filter(c => c !== category);
+    openSections.value = openSections.value.filter((c) => c !== category);
   } else {
     openSections.value.push(category);
   }
-}
+};
 
 const filteredMenu = computed(() => {
-  if(filters.value.length === 0) {
+  if (filters.value.length === 0) {
     return menuItems.value;
   }
-  return menuItems.value.filter(item =>
-    filters.value.every(filter => item.dietary.includes(filter))
-  )
+  return menuItems.value.filter((item) =>
+    filters.value.every((filter) => item.dietary.includes(filter))
+  );
 });
 
 const groupedMenu = computed(() => {
@@ -59,7 +59,7 @@ const groupedMenu = computed(() => {
     if (!groups[item.category]) {
       groups[item.category] = [];
     }
-    groups[item.category].push(item)
+    groups[item.category].push(item);
     return groups;
   }, {});
 });
@@ -74,24 +74,22 @@ onMounted(() => {
 <template>
   <div class="menu-container">
     <h1 class="menu-title">Our Menu</h1>
-    <div  class="filter-container">
+    <div class="filter-container">
       <div v-for="preference in dietary" :key="preference">
-        <input
-          type="checkbox"
-          :value="preference"
-          v-model="filters"
-        />
+        <input type="checkbox" :value="preference" v-model="filters" />
         <label>{{ preference }}</label>
       </div>
     </div>
 
     <div v-for="(items, category) in groupedMenu" :key="category">
       <h1 class="menu-title" @click="toggleSection(category)">
-        {{ openSections.includes(category) ? category+ ' ▴' : category + ' ▾' }}
+        {{
+          openSections.includes(category) ? category + " ▴" : category + " ▾"
+        }}
       </h1>
       <div class="card-container" v-show="openSections.includes(category)">
-        <MenuItem 
-          v-for="item in items" 
+        <MenuItem
+          v-for="item in items"
           :key="item.name"
           :id="item.id"
           :name="item.name"

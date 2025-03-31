@@ -57,7 +57,7 @@ public class OrderController {
     }
 
     // Validate customer ID and table ID
-    if (order.getCustomerId() <= 0) {
+    if (order.getUserId() <= 0) {
       return "Invalid customer ID";
     }
     if (order.getTableId() <= 0) {
@@ -108,12 +108,10 @@ public class OrderController {
    */
   @GetMapping("/getOrderTimestamp/{id}")
   public ResponseEntity<?> getOrderTimestamp(@PathVariable Long id) {
-    return orderRepository.findById(id)
-        .map(order -> {
-          long timestamp = order.getOrderTimestamp();
-          return ResponseEntity.ok(timestamp);
-        })
-        .orElse(ResponseEntity.notFound().build());
+    return orderRepository.findById(id).map(order -> {
+      long timestamp = order.getOrderTimestamp();
+      return ResponseEntity.ok(timestamp);
+    }).orElse(ResponseEntity.notFound().build());
   }
 
   /**
@@ -131,7 +129,7 @@ public class OrderController {
         return ResponseEntity.badRequest().body(validationError);
       }
 
-      existingOrder.setCustomerId(orderDetails.getCustomerId());
+      existingOrder.setUserId(orderDetails.getUserId());
       existingOrder.setTableId(orderDetails.getTableId());
       existingOrder.setOrderItems(orderDetails.getOrderItems());
       existingOrder.setOrderStatus(orderDetails.getOrderStatus());
@@ -183,13 +181,13 @@ public class OrderController {
   /**
    * Retrieves all orders for a specific customer.
    *
-   * @param customerId The ID of the customer
-   * @return List of orders for the customer or empty list if none found
+   * @param userId The ID of the user
+   * @return List of orders for the user or empty list if none found
    */
-  @GetMapping("/getOrdersByCustomer/{customerId}")
-  public ResponseEntity<?> getOrdersByCustomer(@PathVariable Long customerId) {
-    List<Order> customerOrders = orderRepository.findByCustomerId(customerId);
-    return ResponseEntity.ok(customerOrders);
+  @GetMapping("/getOrdersByCustomer/{userId}")
+  public ResponseEntity<?> getOrdersByCustomer(@PathVariable Long userId) {
+    List<Order> userOrders = orderRepository.findByUserId(userId);
+    return ResponseEntity.ok(userOrders);
   }
 
   /**

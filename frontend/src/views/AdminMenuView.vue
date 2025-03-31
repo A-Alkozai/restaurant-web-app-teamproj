@@ -1,87 +1,110 @@
 <script setup>
-import { onMounted, ref, reactive } from 'vue';
-import axios from 'axios';
+import { onMounted, ref } from "vue";
+import axios from "axios";
 
-const apiUrl = 'http://localhost:2800/api/menu';
-const menuItems = ref([]);
+const apiUrl = "http://localhost:2800/api/menu";
+// Initialise input fields
 const menuItem = ref({
-  id: '',
-  name: '',
-  description: '',
-  price: '',
-  calories: '',
-  protein: '',
-  carbs: '',
-  fat: '',
+  id: "",
+  name: "",
+  description: "",
+  price: "",
+  calories: "",
+  protein: "",
+  carbs: "",
+  fat: "",
   allergies: [],
   dietary: [],
-  category: ''
+  category: "",
 });
+// Lists
+const menuItems = ref([]);
 const allergens = ref([]);
 const categories = ref([]);
 const dietary = ref([]);
-const selectedAllergens = ref([]);
 
+// Fetch list of allergens for input form
 const fetchAllergens = async () => {
   try {
-    const response = await axios.get(apiUrl + "/allergens");
+    const response = await axios.get(`${apiUrl}/allergens`);
     allergens.value = response.data;
   } catch (error) {
     console.log("Error fetching allergens:", error);
-  }  
-};
-
-const fetchCategories = async () => {
-  try {
-    const response = await axios.get(apiUrl + "/categories");
-    categories.value = response.data;
-  } catch (error) {
-    console.log("Error fetching categories:", error);
-  }  
-};
-
-const fetchDietary = async () => {
-  try {
-    const response = await axios.get(apiUrl + "/dietary");
-    dietary.value = response.data;
-  } catch (error) {
-    console.log("Error fetching dietary preferences:", error);
-  }  
-};
-
-const fetchMenuItems = async () => {
-  try {
-    const response = await axios.get(apiUrl);
-    menuItems.value = response.data;
-  } catch (error) {
-    console.error('Error fetching menu items:', error);
   }
 };
 
+// Fetch list of categories for input form
+const fetchCategories = async () => {
+  try {
+    const response = await axios.get(`${apiUrl}/categories`);
+    categories.value = response.data;
+  } catch (error) {
+    console.log("Error fetching categories:", error);
+  }
+};
+
+// Fetch list of dietary preferences for input form
+const fetchDietary = async () => {
+  try {
+    const response = await axios.get(`${apiUrl}/dietary`);
+    dietary.value = response.data;
+  } catch (error) {
+    console.log("Error fetching dietary preferences:", error);
+  }
+};
+
+// Fetch menu items to be displayed
+const fetchMenuItems = async () => {
+  try {
+    const response = await axios.get(`${apiUrl}/getMenu`);
+    menuItems.value = response.data;
+  } catch (error) {
+    console.error("Error fetching menu items:", error);
+  }
+};
+
+// Adds new item to menu, clears text fields and refreshes menu to show new item
 const addItem = async () => {
   if (confirm("Are you sure that you want to add this item?") == true) {
     try {
-      await axios.post(apiUrl, menuItem.value);
-      fetchMenuItems();
-      resetForm();
+      await axios.post(`${apiUrl}/addItem`, menuItem.value, {
+        headers: {
+          // Send accessToken
+          Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        },
+      });
+      fetchMenuItems(); // Refresh menu
+      resetForm(); // Clear input fields
+      alert("Menu item added to menu successfully.");
     } catch (error) {
-      console.error('Error adding item:', error);
+      console.error("Error adding item:", error);
+      alert("Failed to add item to menu.");
     }
   }
 };
 
+// Copies item data into text fields to be edited
 const editItem = (item) => {
   menuItem.value = { ...item };
-  const target = document.getElementById("form");
-  target.scrollIntoView({ behavior: 'smooth'});
+  window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to top of screen
 };
 
+// Update existing item
 const updateItem = async () => {
   if (confirm("Are you sure that you want to update this item?") == true) {
     try {
-      await axios.put(`${apiUrl}/${menuItem.value.id}`, menuItem.value);
-      const index = menuItems.value.findIndex(item => item.id === menuItem.value.id);
-      menuItems.value[index] = { ...menuItem.value };
+      await axios.put(
+        `${apiUrl}/updateItem/${menuItem.value.id}`,
+        menuItem.value,
+        {
+          headers: {
+            // Send accessToken
+            Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+          },
+        }
+      );
+      fetchMenuItems(); // Refresh menu
+      resetForm(); // Clear input fields
       alert("Menu item updated successfully!");
     } catch (error) {
       console.error("Error updating menu item:", error);
@@ -90,30 +113,39 @@ const updateItem = async () => {
   }
 };
 
+// Delete item from menu and refresh menu
 const deleteItem = async (id) => {
   if (confirm("Are you sure that you want to delete this item?") == true) {
     try {
-      await axios.delete(`${apiUrl}/${id}`);
-      fetchMenuItems();
+      await axios.delete(`${apiUrl}/deleteItem/${id}`, {
+        headers: {
+          // Send accessToken
+          Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        },
+      });
+      fetchMenuItems(); // Refresh menu
+      alert("Menu item removed from menu successfully.");
     } catch (error) {
-      console.error('Error deleting item:', error);
-    }  
+      console.error("Error deleting item:", error);
+      alert("Failed to delete item from menu.");
+    }
   }
 };
 
+// Clear text fields
 function resetForm() {
   menuItem.value = {
-    id: '',
-    name: '',
-    description: '',
-    price: '',
-    calories: '',
-    protein: '',
-    carbs: '',
-    fat: '',
+    id: "",
+    name: "",
+    description: "",
+    price: "",
+    calories: "",
+    protein: "",
+    carbs: "",
+    fat: "",
     allergies: [],
     dietary: [],
-    category: ''
+    category: "",
   };
 }
 
@@ -132,31 +164,63 @@ onMounted(() => {
     <h2 class="form-header">Add or Update Items</h2>
     <div class="form-group">
       <label for="name">Name</label>
-      <input type="text" id="name" v-model="menuItem.name" required>
+      <input type="text" id="name" v-model="menuItem.name" required />
+    </div>
+    <div class="form-group">
+      <label for="image-url">Image URL</label>
+      <input type="text" id="name" v-model="menuItem.imageUrl" required />
     </div>
     <div class="form-group">
       <label for="description">Description</label>
-      <textarea id="description" v-model="menuItem.description" required></textarea>
+      <textarea
+        id="description"
+        v-model="menuItem.description"
+        required
+      ></textarea>
     </div>
     <div class="form-group">
       <label for="price">Price</label>
-      <input type="number" id="price" v-model="menuItem.price" required step="0.01">
+      <input
+        type="number"
+        id="price"
+        v-model="menuItem.price"
+        required
+        step="0.01"
+      />
     </div>
     <div class="form-group">
       <label for="calories">Calories</label>
-      <input type="number" id="calories" v-model="menuItem.calories" required>
+      <input type="number" id="calories" v-model="menuItem.calories" required />
     </div>
     <div class="form-group">
       <label for="protein">Protein (g)</label>
-      <input type="number" id="protein" v-model="menuItem.protein" required step="0.1">
+      <input
+        type="number"
+        id="protein"
+        v-model="menuItem.protein"
+        required
+        step="0.1"
+      />
     </div>
     <div class="form-group">
       <label for="carbs">Carbs (g)</label>
-      <input type="number" id="carbs" v-model="menuItem.carbs" required step="0.1">
+      <input
+        type="number"
+        id="carbs"
+        v-model="menuItem.carbs"
+        required
+        step="0.1"
+      />
     </div>
     <div class="form-group">
       <label for="fat">Fat (g)</label>
-      <input type="number" id="fat" v-model="menuItem.fat" required step="0.1">
+      <input
+        type="number"
+        id="fat"
+        v-model="menuItem.fat"
+        required
+        step="0.1"
+      />
     </div>
     <div class="form-group">
       <label for="allergens">Allergens</label>
@@ -185,26 +249,27 @@ onMounted(() => {
       <button type="button" @click="resetForm">Clear Form</button>
     </div>
   </div>
-  
-  
+
+  <h1 class="menu-header">Menu</h1>
   <div class="menu-list">
-    <h2 class="menu-header">Menu</h2>
     <div v-for="(item, index) in menuItems" class="menu-item">
-      <h3><strong>Name: </strong>{{ item.name }}</h3>
-      <p><strong>Description: </strong>{{ item.description }}</p>
-      <p><strong>Price: </strong>£{{ item.price }}</p>
+      <div class="card-image">
+        <img :src="item.imageUrl" :alt="item.name" class="food-image" />
+      </div>
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.description }}</p>
+      <p>£{{ item.price }}</p>
       <p><strong>Calories: </strong>{{ item.calories }}</p>
       <p><strong>Protein: </strong>{{ item.protein }}</p>
       <p><strong>Carbs: </strong>{{ item.carbs }}</p>
       <p><strong>Fat: </strong>{{ item.fat }}</p>
-      <p><strong>Allergens: </strong>{{ item.allergies }}</p>
-      <p><strong>Dietary Preferences: </strong>{{ item.dietary }}</p>
+      <p><strong>Allergens: </strong>{{ item.allergies.join(", ") }}</p>
+      <p><strong>Dietary Preferences: </strong>{{ item.dietary.join(", ") }}</p>
       <p><strong>Category: </strong>{{ item.category }}</p>
       <div class="button-group">
         <button @click="editItem(item)">Edit</button>
         <button @click="deleteItem(item.id)">Delete</button>
       </div>
-      <hr v-if="index !== menuItems.length - 1">
     </div>
   </div>
 </template>
@@ -213,7 +278,7 @@ onMounted(() => {
 .header {
   text-align: center;
 }
-#form, .menu-list{
+#form {
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -221,6 +286,15 @@ onMounted(() => {
   box-shadow: var(--shadow);
   padding: 5px;
   margin: 10px;
+}
+
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 0 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 .form-header {
   text-align: center;
@@ -234,7 +308,8 @@ onMounted(() => {
   margin-right: 10px;
   font-weight: bold;
 }
-.form-group input, .form-group textarea{
+.form-group input,
+.form-group textarea {
   flex: 1;
   padding: 8px;
   font-size: 14px;
@@ -245,7 +320,14 @@ onMounted(() => {
   text-align: center;
 }
 .menu-item {
-  row-gap: 5px;
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 button {
   flex: 1;
@@ -260,11 +342,17 @@ button {
   font-weight: bold;
 }
 button:hover {
-  background-color: #3aa076;
+  background-color: var(--secondary-hover);
 }
 .button-group {
   display: flex;
   width: 100%;
+  bottom: 0%;
+  margin-top: auto;
 }
-
+.food-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
 </style>
