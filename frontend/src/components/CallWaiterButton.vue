@@ -8,25 +8,30 @@
       >
         {{ buttonText }}
       </button>
+      <p v-if="error" class="error-text">{{ error }}</p>
       <p v-if="status !== 'idle'" class="status-text">{{ statusText }}</p>
     </div>
   </template>
   
   <script>
   import { ref, computed } from 'vue'
+  import { useRouter } from 'vue-router'
   import { useWaiterStore } from '@/stores/waiter'
+  import axios from '@/utils/axios';
   
   export default {
     name: 'CallWaiterButton',
     props: {
-      tableId: {
-        type: String,
+      tableNumber: {
+        type: Number,
         required: true
       }
     },
     setup(props) {
+      const router = useRouter()
       const waiterStore = useWaiterStore()
       const status = ref('idle') // idle, pending, acknowledged, completed
+      const error = ref(null)
   
       const buttonStateClass = computed(() => ({
         'is-pending': status.value === 'pending',
@@ -53,20 +58,29 @@
       })
   
       const callWaiter = async () => {
+        error.value = null
+        
+        // Check if user is logged in
+        if (!localStorage.getItem('accessToken')) {
+          router.push('/login')
+          return
+        }
+  
         try {
           status.value = 'pending'
-          await waiterStore.createWaiterRequest({
-            tableId: props.tableId,
-            timestamp: new Date().toISOString()
+          await axios.post('/alerts/customer', {
+            tableNumber: props.tableNumber,
+            message: 'Customer needs assistance'
           })
-        } catch (error) {
-          console.error('Failed to call waiter:', error)
+        } catch (err) {
+          error.value = 'Failed to call waiter. Please try again.'
           status.value = 'idle'
         }
       }
   
       return {
         status,
+        error,
         buttonStateClass,
         buttonText,
         statusText,
@@ -113,6 +127,12 @@
   .status-text {
     font-size: 0.9rem;
     color: #666;
+    text-align: center;
+  }
+  
+  .error-text {
+    font-size: 0.9rem;
+    color: #dc3545;
     text-align: center;
   }
   </style>
