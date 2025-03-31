@@ -4,12 +4,15 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 /**
- * Represents an alert item.
+ * Represents an alert item in the system from a customer or waiter.
+ *
+ * @author Jim Marris
  */
 public class Alert {
   private UUID id;
   private int tableNumber;
   private AlertStatus status;
+  private AlertSource source;
   private LocalDateTime createdAt;
   private String description;
 
@@ -23,12 +26,13 @@ public class Alert {
    *
    * @param tableNumber The table number requesting service
    * @param description Additional details about the alert
+   * @param source The source of the alert (CUSTOMER, WAITER, or SYSTEM)
    */
-  public Alert(int tableNumber, String description) {
+  public Alert(int tableNumber, String description, AlertSource source) {
     this.id = UUID.randomUUID();
     this.status = AlertStatus.PENDING;
     this.createdAt = LocalDateTime.now();
-
+    this.source = source;
     this.tableNumber = tableNumber;
     this.description = description;
   }
@@ -72,5 +76,13 @@ public class Alert {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public AlertSource getSource() {
+    return source;
+  }
+
+  public void setSource(AlertSource source) {
+    this.source = source;
   }
 }
