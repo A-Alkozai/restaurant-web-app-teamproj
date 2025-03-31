@@ -1,105 +1,110 @@
 <script setup>
-import { ref, computed } from 'vue';
-import MenuItem from './MenuItem.vue';
+import { ref, computed, onMounted } from "vue";
+import MenuItem from "./MenuItem.vue";
+import axios from "axios";
 
-const filters = ref({
-  vegan: false,
-  glutenFree: false
-});
+const menuItems = ref([]);
+const dietary = ref([]);
+const filters = ref([]);
+const categories = ref([]);
+const openSections = ref([]);
+const apiUrl = "http://localhost:2800/api/menu";
 
-const menuItems = ref([
-  { 
-    id: 1,
-    name: "Tacos al Pastor",
-    description: "Three corn tortillas filled with marinated pork, pineapple, onions, and cilantro. Served with salsa.",
-    price: 12.99,
-    isVegan: false,
-    isGlutenFree: false,
-    imageUrl: "https://placehold.co/300x300",
-    nutritionInfo: { calories: 550, protein: 35, carbs: 60, fat: 20, allergens: "Soy, may contain Gluten" }
-  },
-  { 
-    id: 2,
-    name: "Enchiladas Verdes",
-    description: "Three corn tortillas rolled with shredded chicken, covered in green tomatillo sauce, melted cheese, and sour cream. Served with rice and beans.",
-    price: 14.99,
-    isVegan: false,
-    isGlutenFree: false,
-    imageUrl: "https://placehold.co/300x300",
-    nutritionInfo: { calories: 700, protein: 40, carbs: 75, fat: 30, allergens: "Dairy, may contain Gluten" }
-  },
-  { 
-    id: 3,
-    name: "Chilles Rellenos",
-    description: "Poblano peppers stuffed with cheese, battered, and fried. Served with tomato sauce, rice, and beans.",
-    price: 15.99,
-    isVegan: true,
-    isGlutenFree: false,
-    imageUrl: "https://placehold.co/300x300",
-    nutritionInfo: { calories: 650, protein: 25, carbs: 50, fat: 35, allergens: "Dairy, Eggs, Gluten" }
-  },
-  { 
-    id: 4,
-    name: "Carne Asada",
-    description: "Grilled marinated steak, served with guacamole, rice, beans, and warm tortillas.",
-    price: 18.99,
-    isVegan: false,
-    isGlutenFree: true,
-    imageUrl: "https://placehold.co/300x300",
-    nutritionInfo: { calories: 800, protein: 50, carbs: 70, fat: 40, allergens: "Soy" }
-  },
-  { 
-    id: 5,
-    name: "Tamales",
-    description: "Two steamed corn masa tamales filled with chicken or pork, wrapped in corn husks. Served with salsa.",
-    price: 10.99,
-    isVegan: false,
-    isGlutenFree: true,
-    imageUrl: "https://placehold.co/300x300",
-    nutritionInfo: { calories: 500, protein: 20, carbs: 60, fat: 15, allergens: "Soy" }
+const fetchMenuItems = async () => {
+  try {
+    const response = await axios.get(apiUrl + "/getMenu");
+    menuItems.value = response.data;
+  } catch (error) {
+    console.error("Error fetching menu items:", error);
   }
-]);
+};
+
+const fetchDietaryPreferences = async () => {
+  try {
+    const response = await axios.get(apiUrl + "/dietary");
+    dietary.value = response.data;
+  } catch (error) {
+    console.error("Error fetching dietary preferences:", error);
+  }
+};
+
+const fetchCategories = async () => {
+  try {
+    const response = await axios.get(apiUrl + "/categories");
+    categories.value = response.data;
+  } catch (error) {
+    console.log("Error fetching categories:", error);
+  }
+};
+
+const toggleSection = (category) => {
+  if (openSections.value.includes(category)) {
+    openSections.value = openSections.value.filter((c) => c !== category);
+  } else {
+    openSections.value.push(category);
+  }
+};
 
 const filteredMenu = computed(() => {
-  return menuItems.value.filter(item => {
-    if (filters.value.vegan && !item.isVegan) return false;
-    if (filters.value.glutenFree && !item.isGlutenFree) return false;
-    return true;
-  });
+  if (filters.value.length === 0) {
+    return menuItems.value;
+  }
+  return menuItems.value.filter((item) =>
+    filters.value.every((filter) => item.dietary.includes(filter))
+  );
+});
+
+const groupedMenu = computed(() => {
+  return filteredMenu.value.reduce((groups, item) => {
+    if (!groups[item.category]) {
+      groups[item.category] = [];
+    }
+    groups[item.category].push(item);
+    return groups;
+  }, {});
+});
+
+onMounted(() => {
+  fetchMenuItems();
+  fetchDietaryPreferences();
+  fetchCategories();
 });
 </script>
 
 <template>
   <div class="menu-container">
     <h1 class="menu-title">Our Menu</h1>
-    
     <div class="filter-container">
-      <label class="filter-toggle">
-        <input type="checkbox" v-model="filters.vegan">
-        <span class="toggle-slider"></span>
-        <span class="toggle-label">Vegan</span>
-      </label>
-      
-      <label class="filter-toggle">
-        <input type="checkbox" v-model="filters.glutenFree">
-        <span class="toggle-slider"></span>
-        <span class="toggle-label">Gluten Free</span>
-      </label>
+      <div v-for="preference in dietary" :key="preference">
+        <input type="checkbox" :value="preference" v-model="filters" />
+        <label>{{ preference }}</label>
+      </div>
     </div>
 
-    <div class="card-container">
-      <MenuItem 
-        v-for="item in filteredMenu" 
-        :key="item.id"
-        :id="item.id"
-        :name="item.name"
-        :description="item.description"
-        :price="item.price"
-        :is-vegan="item.isVegan"
-        :is-gluten-free="item.isGlutenFree"
-        :image-url="item.imageUrl"
-        :nutrition-info="item.nutritionInfo"
-      />
+    <div v-for="(items, category) in groupedMenu" :key="category">
+      <h1 class="menu-title" @click="toggleSection(category)">
+        {{
+          openSections.includes(category) ? category + " ▴" : category + " ▾"
+        }}
+      </h1>
+      <div class="card-container" v-show="openSections.includes(category)">
+        <MenuItem
+          v-for="item in items"
+          :key="item.name"
+          :id="item.id"
+          :name="item.name"
+          :description="item.description"
+          :price="item.price"
+          :image-url="item.imageUrl"
+          :calories="item.calories"
+          :protein="item.protein"
+          :carbs="item.carbs"
+          :fat="item.fat"
+          :allergens="item.allergies"
+          :dietary="item.dietary"
+          :category="item.category"
+        />
+      </div>
     </div>
   </div>
 </template>

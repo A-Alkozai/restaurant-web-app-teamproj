@@ -5,6 +5,9 @@ import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
@@ -19,27 +22,30 @@ import java.util.Set;
 @Table(name = "base_item")
 public class BaseItem {
   @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   private int id;
   private String name;
   private String description;
   private float price;
   @Column(name = "image_url")
   private String imageUrl;
-  @Column(name = "is_vegan")
-  private boolean isVegan;
-  @Column(name = "is_gluten_free")
-  private boolean isGlutenFree;
   private int calories;
   private int protein;
   private int carbs;
   private int fat;
 
-  @ElementCollection
+  @ElementCollection(fetch = FetchType.EAGER)
   @JoinTable(name = "allergen", joinColumns = @JoinColumn(name = "baseitem_id"))
   @Column(name = "allergy", nullable = false)
   @Enumerated(EnumType.STRING)
   private Set<Allergen> allergies;
 
+  @ElementCollection(fetch = FetchType.EAGER)
+  @JoinTable(name = "dietary", joinColumns = @JoinColumn(name = "baseitem_id"))
+  @Column(name = "dietary", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private Set<Dietary> dietary;
+  
   @Enumerated(EnumType.STRING)
   private Category category;
 
@@ -53,30 +59,28 @@ public class BaseItem {
    * @param description A brief description of the item
    * @param price The cost to purchase the item
    * @param imageUrl The url of the items image
-   * @param isVegan Whether the item is suitable for vegans
-   * @param isGlutenFree Whether the item is gluten free
    * @param calories The number of calories in the item
    * @param protein The amount of protein in grams
    * @param carbs The amount of carbohydrates in grams
    * @param fat The amount of fat in grams
    * @param allergies Set of allergens present in the item
+   * @param dietary Set of dietary preferences for the item
    * @param category Which type of course the item is, e.g. Starter, Main, etc
    */
   public BaseItem(int id, String name, String description, float price, String imageUrl,
       boolean isVegan, boolean isGlutenFree, int calories, int protein, int carbs, int fat,
-      Set<Allergen> allergies, Category category) {
+      Set<Allergen> allergies, Set<Dietary> dietary, Category category) {
     this.id = id;
     this.name = name;
     this.description = description;
     this.price = price;
     this.imageUrl = imageUrl;
-    this.isVegan = isVegan;
-    this.isGlutenFree = isGlutenFree;
     this.calories = calories;
     this.protein = protein;
     this.carbs = carbs;
     this.fat = fat;
     this.allergies = allergies;
+    this.dietary = dietary;
     this.category = category;
   }
 
@@ -103,14 +107,6 @@ public class BaseItem {
     return this.imageUrl;
   }
 
-  public boolean getIsVegan() {
-    return this.isVegan;
-  }
-
-  public boolean getIsGlutenFree() {
-    return this.isGlutenFree;
-  }
-
   public int getCalories() {
     return this.calories;
   }
@@ -129,6 +125,10 @@ public class BaseItem {
 
   public Set<Allergen> getAllergies() {
     return this.allergies;
+  }
+
+  public Set<Dietary> getDietary() {
+    return this.dietary;
   }
 
   public Category getCategory() {
@@ -158,14 +158,6 @@ public class BaseItem {
     this.imageUrl = imageUrl;
   }
 
-  public void setIsVegan(boolean isVegan) {
-    this.isVegan = isVegan;
-  }
-
-  public void setIsGlutenFree(boolean isGlutenFree) {
-    this.isGlutenFree = isGlutenFree;
-  }
-
   public void setCalories(int calories) {
     this.calories = calories;
   }
@@ -184,6 +176,10 @@ public class BaseItem {
 
   public void setAllergies(Set<Allergen> allergies) {
     this.allergies = allergies;
+  }
+
+  public void setDietary(Set<Dietary> dietary) {
+    this.dietary = dietary;
   }
 
   public void setCategory(Category category) {

@@ -7,10 +7,14 @@ const props = defineProps({
   name: { type: String, required: true },
   description: { type: String, required: true },
   price: { type: Number, required: true },
-  isVegan: { type: Boolean, default: false },
-  isGlutenFree: { type: Boolean, default: false },
   imageUrl: { type: String, required: true },
-  nutritionInfo: { type: Object, required: true }
+  calories: { type: Number, required: true },
+  protein: { type: Number, required: true },
+  carbs: { type: Number, required: true },
+  fat: { type: Number, required: true },
+  allergens: { type: Array, required: true },
+  dietary: { type: Array, required: true },
+  category: { type: String, required: true}
 });
 
 let showNutritionalInfo = ref(false);
@@ -44,23 +48,37 @@ function addToCart() {
 
     <div class="card-content">
       <h2 class="food-name">{{ props.name }}</h2>
+      <p class="category">{{ props.category }}</p>
       <p class="food-description">{{ props.description }}</p>
-
+      <span>  {{ props.dietary.join(', ') }} </span>
       <div class="nutrition-toggle" @click="showNutritionalInfo = !showNutritionalInfo">
-        {{ showNutritionalInfo ? 'Hide Nutrition' : 'Show Nutrition' }}
-        <span class="toggle-icon">▼</span>
+        {{ showNutritionalInfo ? 'Hide Nutrition ▲' : 'Show Nutrition ▼' }}
       </div>
-
       <transition name="slide">
         <div v-if="showNutritionalInfo" class="nutrition-info">
           <div class="nutrition-grid">
             <div class="nutrition-item">
-              <span class="nutrition-value">{{ props.nutritionInfo.calories }}</span>
-              <span class="nutrition-label">Calories</span>
+              <span class="nutrition-label">Calories: </span>
+              <span class="nutrition-value">{{ props.calories }}</span>
+              <span class="nutrition-label"> Kcal</span>
             </div>
-            <!-- Add other nutrition items similarly -->
+            <div class="nutrition-item">
+              <span class="nutrition-label">Protein: </span>
+              <span class="nutrition-value">{{ props.protein }}</span>
+              <span class="nutrition-label">g</span>
+            </div>
+            <div class="nutrition-item">
+              <span class="nutrition-label">Carbs: </span>
+              <span class="nutrition-value">{{ props.carbs }}</span>
+              <span class="nutrition-label">g</span>
+            </div>
+            <div class="nutrition-item">
+              <span class="nutrition-label">Fat: </span>
+              <span class="nutrition-value">{{ props.fat }}</span>
+              <span class="nutrition-label">g</span>
+            </div>
           </div>
-          <p class="allergens"><strong>Allergens:</strong> {{ props.nutritionInfo.allergens }}</p>
+          <span> <strong>Allergens: </strong> {{ props.allergens.join(', ') }} </span>
         </div>
       </transition>
 
@@ -107,16 +125,6 @@ function addToCart() {
   border-radius: 20px;
   font-size: 0.8rem;
   font-weight: 500;
-}
-
-.vegan {
-  background-color: #4CAF50;
-  color: white;
-}
-
-.gluten-free {
-  background-color: #FF9800;
-  color: white;
 }
 
 .card-content {
@@ -181,5 +189,10 @@ function addToCart() {
 .slide-leave-to {
   opacity: 0;
   transform: translateY(-10px);
+}
+
+.category {
+  font-style: italic;
+  font-size: 0.9rem;
 }
 </style>
