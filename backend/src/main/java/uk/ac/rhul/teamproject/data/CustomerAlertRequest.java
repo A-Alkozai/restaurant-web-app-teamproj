@@ -1,7 +1,7 @@
 package uk.ac.rhul.teamproject.data;
 
 /**
- * Request model for customer-initiated alerts.
+ * Data class storing request model for customer alerts.
  *
  * @author Jim Marris
  */
