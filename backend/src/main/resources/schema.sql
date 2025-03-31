@@ -77,7 +77,7 @@ CREATE TABLE orders (
   customer_id INT NOT NULL,
   table_id INT NOT NULL,
   order_timestamp BIGINT NOT NULL,
-  order_status VARCHAR(20) CHECK (order_status IN ('DRAFT', 'CONFIRMED', 'PREPARING', 'READY', 'SERVED', 'COMPLETED', 'CANCELLED'))
+  order_status VARCHAR(20) CHECK (order_status IN ('', 'CONFIRMED', 'PREPARING', 'READY', 'SERVED', 'CANCELLED'))
 );
 
 CREATE TABLE order_items (
@@ -192,3 +192,21 @@ INSERT INTO dietary (baseitem_id, dietary) VALUES
 (14, 'VEGETARIAN'),
 (15, 'VEGETARIAN'),
 (16, 'HALAL');
+
+-- Insert customer relationships
+INSERT INTO customer (id, table_id, name) VALUES
+(1, 5, 'Ahad'),
+(2, 3, 'Alex'),
+(3, 2, 'Jim'),
+(4, 1, 'Jack'),
+(5, 6, 'Jamie'),
+(6, 4, 'Hamza');
+
+-- Insert order relationships
+INSERT INTO orders (id, customer_id, table_id, order_timestamp, order_status) VALUES
+(1, 1, 5, 1743432902, 'SERVED'),
+(2, 2, 3, 1743332458, ''),
+(3, 3, 2, 1743432202, 'READY'),
+(4, 4, 1, 1743432911, 'CANCELLED'),
+(5, 5, 6, 1743436902, 'PREPARING'),
+(6, 6, 4, 1746932902, 'PREPARING');
