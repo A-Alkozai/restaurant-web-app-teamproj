@@ -1,31 +1,35 @@
 <script setup>
-import { RouterLink, RouterView } from 'vue-router'
-import { ref, onMounted, watch } from 'vue'
-import { useRouter } from 'vue-router'
-import '@/assets/base.css'
+import { RouterLink, RouterView } from "vue-router";
+import { ref, onMounted, watch } from "vue";
+import { useRouter } from "vue-router";
+import "@/assets/base.css";
 
-const router = useRouter()
-const isLoggedIn = ref(false)
+const router = useRouter();
+const isLoggedIn = ref(false);
 
 const checkAuthStatus = () => {
-  isLoggedIn.value = !!localStorage.getItem('accessToken')
-}
+  isLoggedIn.value = !!localStorage.getItem("accessToken");
+};
 
 const logout = () => {
-  localStorage.removeItem('accessToken')
-  localStorage.removeItem('refreshToken')
-  isLoggedIn.value = false
-  router.push('/')
-}
+  localStorage.removeItem("accessToken");
+  localStorage.removeItem("refreshToken");
+  localStorage.removeItem("userRole");
+  isLoggedIn.value = false;
+  router.push("/");
+};
 
 onMounted(() => {
-  checkAuthStatus()
-})
+  checkAuthStatus();
+});
 
 // Check auth status whenever the route changes
-watch(() => router.currentRoute.value, () => {
-  checkAuthStatus()
-})
+watch(
+  () => router.currentRoute.value,
+  () => {
+    checkAuthStatus();
+  }
+);
 </script>
 
 <template>
@@ -36,18 +40,17 @@ watch(() => router.currentRoute.value, () => {
         <RouterLink to="/" class="nav-link">Home</RouterLink>
         <RouterLink to="/menu" class="nav-link">Menu</RouterLink>
         <RouterLink to="/cart" class="nav-link">Cart</RouterLink>
-        <RouterLink to="/login" class="nav-link">Login</RouterLink>
-        <RouterLink to="/signup" class="nav-link">Sign Up</RouterLink>
-        <RouterLink to="/admin-menu" class="nav-link">Admin Menu</RouterLink>
         <template v-if="isLoggedIn">
+          <RouterLink to="/admin-menu" class="nav-link">Admin Menu</RouterLink>
           <button @click="logout" class="nav-link logout-btn">Logout</button>
         </template>
         <template v-else>
           <RouterLink to="/login" class="nav-link">Login</RouterLink>
+          <RouterLink to="/signup" class="nav-link">Sign Up</RouterLink>
         </template>
       </nav>
     </header>
-    
+
     <main class="main-content">
       <RouterView />
     </main>
