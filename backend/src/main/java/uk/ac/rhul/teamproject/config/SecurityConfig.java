@@ -66,12 +66,9 @@ public class SecurityConfig {
         // Swagger UI endpoints
         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
         // Public endpoints
-        .requestMatchers("/api/auth/authenticate", 
-          "api/auth/register", 
-          "/api/menu/getMenu", 
-          "api/menu/allergens", 
-          "api/menu/dietary", 
-          "api/menu/categories").permitAll()
+        .requestMatchers("/api/auth/authenticate", "api/auth/register", "/api/menu/getMenu",
+            "api/menu/allergens", "api/menu/dietary", "api/menu/categories")
+        .permitAll()
         // Payment endpoints - allow authenticated users
         .requestMatchers("/api/payment/**").authenticated()
         // Admin endpoints
@@ -80,7 +77,9 @@ public class SecurityConfig {
         .requestMatchers("/api/staff/**", "api/menu/**").hasAnyRole("STAFF", "ADMIN")
         // Customer endpoints - including profile
         .requestMatchers("/api/customer/**").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
-        .anyRequest().authenticated())
+        .requestMatchers("/api/alerts/customer").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
+        .requestMatchers("/api/alerts/waiter").hasAnyRole("STAFF", "ADMIN").anyRequest()
+        .authenticated())
         .sessionManagement(
             session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .userDetailsService(userDetailsService).authenticationProvider(authenticationProvider)
