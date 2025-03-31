@@ -7,6 +7,21 @@
           <input type="email" v-model="email" placeholder="Email" required />
         </div>
         <div class="input-group">
+          <div class="password-label">
+            <label>Password</label>
+            <div class="tooltip-container">
+              <span class="info-icon">i</span>
+              <div class="tooltip">
+                Password must contain:
+                <ul>
+                  <li>At least 8 characters</li>
+                  <li>1 uppercase letter</li>
+                  <li>1 number</li>
+                  <li>1 special character</li>
+                </ul>
+              </div>
+            </div>
+          </div>
           <input 
             :type="showPassword ? 'text' : 'password'" 
             v-model="password" 
@@ -83,10 +98,8 @@ export default {
       let strength = 0;
       const length = this.password.length;
       
-      // Length contributes up to 50%
       strength += Math.min(50, (length * 5));
       
-      // Complexity contributes the remaining 50%
       if (length > 0) {
         if (/[A-Z]/.test(this.password)) strength += 10;
         if (/[0-9]/.test(this.password)) strength += 10;
@@ -96,7 +109,6 @@ export default {
       
       this.strengthPercentage = Math.min(100, strength);
       
-      // Set strength text and class
       if (strength < 40) {
         this.strengthText = "Weak";
         this.strengthClass = "weak";
@@ -150,6 +162,76 @@ export default {
 
 .input-group input:focus {
   border-color: #00796b;
+}
+
+/* Password Label */
+.password-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Tooltip Styles */
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: #00796b;
+  color: white;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: bold;
+  cursor: help;
+}
+
+.tooltip {
+  visibility: hidden;
+  width: 200px;
+  background-color: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 6px;
+  padding: 10px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 0.8rem;
+}
+
+.tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #333 transparent transparent transparent;
+}
+
+.tooltip-container:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.tooltip ul {
+  padding-left: 20px;
+  margin: 8px 0 0 0;
+}
+
+.tooltip li {
+  margin-bottom: 3px;
 }
 
 /* Password Strength Meter */
@@ -238,5 +320,18 @@ export default {
 .signup-link a:hover {
   color: #004d40;
   text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    width: 90%;
+    padding: 1.5rem;
+  }
+  
+  .tooltip {
+    width: 180px;
+    left: 30px;
+    transform: none;
+  }
 }
 </style>
