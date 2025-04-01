@@ -1,14 +1,13 @@
 <script setup>
 import { ref } from "vue";
 import { useRouter } from "vue-router";
-import axios from "axios";
+import axios from "@/utils/axios";
 let firstname = "";
 let lastname = "";
 let email = "";
 let password = "";
 let confirmPassword = "";
 let showPassword = ref(false);
-const apiUrl = "http://localhost:2800/api";
 const router = useRouter();
 
 const signUp = async () => {
@@ -17,7 +16,7 @@ const signUp = async () => {
     return;
   }
   try {
-    const response = await axios.post(apiUrl + "/auth/register", {
+    const response = await axios.post(`/auth/register`, {
       firstname: firstname,
       lastname: lastname,
       username: email,
