@@ -1,17 +1,16 @@
 <script setup>
 import { ref } from "vue";
 import { useRouter } from "vue-router";
-import axios from "axios";
+import axios from "@/utils/axios";
 
 let email = "";
 let password = "";
 let showPassword = ref(false);
-const apiUrl = "http://localhost:2800/api";
 const router = useRouter();
 
 const login = async () => {
   try {
-    const response = await axios.post(apiUrl + "/auth/authenticate", {
+    const response = await axios.post(`/auth/authenticate`, {
       username: email,
       password: password,
     });

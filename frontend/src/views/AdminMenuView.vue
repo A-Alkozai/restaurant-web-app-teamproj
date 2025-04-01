@@ -1,8 +1,6 @@
 <script setup>
 import { onMounted, ref } from "vue";
-import axios from "axios";
-
-const apiUrl = "http://localhost:2800/api/menu";
+import axios from "@/utils/axios";
 // Initialise input fields
 const menuItem = ref({
   id: "",
@@ -26,7 +24,7 @@ const dietary = ref([]);
 // Fetch list of allergens for input form
 const fetchAllergens = async () => {
   try {
-    const response = await axios.get(`${apiUrl}/allergens`);
+    const response = await axios.get(`menu/allergens`);
     allergens.value = response.data;
   } catch (error) {
     console.log("Error fetching allergens:", error);
@@ -36,7 +34,7 @@ const fetchAllergens = async () => {
 // Fetch list of categories for input form
 const fetchCategories = async () => {
   try {
-    const response = await axios.get(`${apiUrl}/categories`);
+    const response = await axios.get(`menu/categories`);
     categories.value = response.data;
   } catch (error) {
     console.log("Error fetching categories:", error);
@@ -46,7 +44,7 @@ const fetchCategories = async () => {
 // Fetch list of dietary preferences for input form
 const fetchDietary = async () => {
   try {
-    const response = await axios.get(`${apiUrl}/dietary`);
+    const response = await axios.get(`menu/dietary`);
     dietary.value = response.data;
   } catch (error) {
     console.log("Error fetching dietary preferences:", error);
@@ -56,7 +54,7 @@ const fetchDietary = async () => {
 // Fetch menu items to be displayed
 const fetchMenuItems = async () => {
   try {
-    const response = await axios.get(`${apiUrl}/getMenu`);
+    const response = await axios.get(`menu/getMenu`);
     menuItems.value = response.data;
   } catch (error) {
     console.error("Error fetching menu items:", error);
@@ -67,12 +65,7 @@ const fetchMenuItems = async () => {
 const addItem = async () => {
   if (confirm("Are you sure that you want to add this item?") == true) {
     try {
-      await axios.post(`${apiUrl}/addItem`, menuItem.value, {
-        headers: {
-          // Send accessToken
-          Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
-        },
-      });
+      await axios.post(`menu/addItem`, menuItem.value);
       fetchMenuItems(); // Refresh menu
       resetForm(); // Clear input fields
       alert("Menu item added to menu successfully.");
@@ -93,16 +86,7 @@ const editItem = (item) => {
 const updateItem = async () => {
   if (confirm("Are you sure that you want to update this item?") == true) {
     try {
-      await axios.put(
-        `${apiUrl}/updateItem/${menuItem.value.id}`,
-        menuItem.value,
-        {
-          headers: {
-            // Send accessToken
-            Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
-          },
-        }
-      );
+      await axios.put(`menu/updateItem/${menuItem.value.id}`, menuItem.value);
       fetchMenuItems(); // Refresh menu
       resetForm(); // Clear input fields
       alert("Menu item updated successfully!");
@@ -117,12 +101,7 @@ const updateItem = async () => {
 const deleteItem = async (id) => {
   if (confirm("Are you sure that you want to delete this item?") == true) {
     try {
-      await axios.delete(`${apiUrl}/deleteItem/${id}`, {
-        headers: {
-          // Send accessToken
-          Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
-        },
-      });
+      await axios.delete(`menu/deleteItem/${id}`);
       fetchMenuItems(); // Refresh menu
       alert("Menu item removed from menu successfully.");
     } catch (error) {

@@ -1,18 +1,17 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import MenuItem from "./MenuItem.vue";
-import axios from "axios";
+import axios from "@/utils/axios";
 
 const menuItems = ref([]);
 const dietary = ref([]);
 const filters = ref([]);
 const categories = ref([]);
 const openSections = ref([]);
-const apiUrl = "http://localhost:2800/api/menu";
 
 const fetchMenuItems = async () => {
   try {
-    const response = await axios.get(apiUrl + "/getMenu");
+    const response = await axios.get(`menu/getMenu`);
     menuItems.value = response.data;
   } catch (error) {
     console.error("Error fetching menu items:", error);
@@ -21,7 +20,7 @@ const fetchMenuItems = async () => {
 
 const fetchDietaryPreferences = async () => {
   try {
-    const response = await axios.get(apiUrl + "/dietary");
+    const response = await axios.get(`menu/dietary`);
     dietary.value = response.data;
   } catch (error) {
     console.error("Error fetching dietary preferences:", error);
@@ -30,7 +29,7 @@ const fetchDietaryPreferences = async () => {
 
 const fetchCategories = async () => {
   try {
-    const response = await axios.get(apiUrl + "/categories");
+    const response = await axios.get(`menu/categories`);
     categories.value = response.data;
   } catch (error) {
     console.log("Error fetching categories:", error);
