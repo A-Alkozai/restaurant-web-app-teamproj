@@ -22,7 +22,7 @@ import uk.ac.rhul.teamproject.repository.OrderRepository;
  * @author Jim Marris
  */
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/order")
 public class OrderController {
 
   @Autowired
