@@ -1,19 +1,25 @@
 <script>
+  import { ref, onMounted } from "vue";
+  import axios from "@/utils/axios";
+  
+  const orders = ref([]);
+  const apiUrl = "http://localhost:2800/api/order";
+
   export default {
     data() {
       return {
         orderId: '',
-        orders: [
-          { id: 101, tableId: 5, items: ['Tacos al Pastor', 'Chips & Salsa'], status: 'CONFIRMED' },
-          { id: 102, tableId: 8, items: ['Enchiladas Verdes', 'Elote'], status: 'PREPARING' },
-          { id: 103, tableId: 3, items: ['Tamales', 'Churros'], status: 'READY' },
-          { id: 104, tableId: 7, items: ['Carne Asada', 'Mexican Rice'], status: 'CONFIRMED' },
-          { id: 105, tableId: 4, items: ['Vegetarian Burrito', 'Street Corn Salad'], status: 'PREPARING' },
-          { id: 106, tableId: 9, items: ['Chips & Salsa', 'Fresh Guacamole'], status: '' },
-          { id: 107, tableId: 2, items: ['Flan', 'Tres Leches Cake'], status: 'SERVED' },
-          { id: 108, tableId: 6, items: ['Sopapillas', 'Churros'], status: 'SERVED' },
-          { id: 109, tableId: 1, items: ['Enchiladas Verdes', 'Refried Beans'], status: 'CANCELLED' }
-        ],
+        // dummyOrders: [
+        //   { id: 101, table_id: 5, items: ['Tacos al Pastor', 'Chips & Salsa'], order_status: 'CONFIRMED' },
+        //   { id: 102, table_id: 8, items: ['Enchiladas Verdes', 'Elote'], order_status: 'PREPARING' },
+        //   { id: 103, table_id: 3, items: ['Tamales', 'Churros'], order_status: 'READY' },
+        //   { id: 104, table_id: 7, items: ['Carne Asada', 'Mexican Rice'], order_status: 'CONFIRMED' },
+        //   { id: 105, table_id: 4, items: ['Vegetarian Burrito', 'Street Corn Salad'], order_status: 'PREPARING' },
+        //   { id: 106, table_id: 9, items: ['Chips & Salsa', 'Fresh Guacamole'], order_status: '' },
+        //   { id: 107, table_id: 2, items: ['Flan', 'Tres Leches Cake'], order_status: 'SERVED' },
+        //   { id: 108, table_id: 6, items: ['Sopapillas', 'Churros'], order_status: 'SERVED' },
+        //   { id: 109, table_id: 1, items: ['Enchiladas Verdes', 'Refried Beans'], order_status: 'CANCELLED' }
+        // ],
       };
     },
     methods: {
@@ -25,20 +31,32 @@
           alert('Please enter a valid order number.');
         }
       },
-      
       setStatusClass(status) {
         return {
-          'status__none' : status === '',
-          'status__confirmed': status === 'CONFIRMED',
-          'status__preparing': status === 'PREPARING',
-          'status__ready': status === 'READY',
-          'status__served': status === 'SERVED',
-          'status__completed': status === 'COMPLETED',
-          'status__cancelled': status === 'CANCELLED',
+          'status--none' : status === '',
+          'status--confirmed': status === 'CONFIRMED',
+          'status--preparing': status === 'PREPARING',
+          'status--ready': status === 'READY',
+          'status--served': status === 'SERVED',
+          'status--completed': status === 'COMPLETED',
+          'status--cancelled': status === 'CANCELLED',
         };
+      },
+      async fetchOrders() {
+        try {
+          const response = await axios.get(apiUrl + "/getAllOrders");
+          orders.value = response.data;
+          singleOrder = orders[0];
+        } catch (error) {
+          console.error("Error fetcçhing orders:", error);
+          alert("Error fetching orders:", error);
+        }
       }
     },
   };
+  onMounted(() => {
+    fetchOrders();
+  });
 </script>
 
 <template>
@@ -61,35 +79,40 @@
       <button @click="notifyWaiters">Notify Waiters</button>
     </div>
 
+    <!-- Fetch Order Testing Button -->
+    <div class="notify__waiter">
+      <button @click="fetchOrders">Fetch Orders</button>
+    </div>
+
     <!-- Key Table -->
     <div class="key">
       <h3 class="key__title">Key:</h3>
       <ul class="key__list">
         <div>
           <div class="key__element">
-            <div class="key__icon status__none"></div>
+            <div class="key__icon status--none"></div>
             <li class="key__name">N/A</li>
           </div>
           <div class="key__element">
-            <div class="key__icon status__confirmed"></div>
+            <div class="key__icon status--confirmed"></div>
             <li class="key__name">Confirmed</li>
           </div>
           <div class="key__element">
-            <div class="key__icon status__preparing"></div>
+            <div class="key__icon status--preparing"></div>
             <li class="key__name">Preparing</li>
           </div>
         </div>
         <div>
           <div class="key__element">
-            <div class="key__icon status__ready"></div>
+            <div class="key__icon status--ready"></div>
             <li class="key__name">Ready</li>
           </div>
           <div class="key__element">
-            <div class="key__icon status__served"></div>
+            <div class="key__icon status--served"></div>
             <li class="key__name">Served</li>
           </div>
           <div class="key__element">
-            <div class="key__icon status__cancelled"></div>
+            <div class="key__icon status--cancelled"></div>
             <li class="key__name">Cancelled</li>
           </div>
         </div>
@@ -100,11 +123,11 @@
     <div class="orders">
       <h2>Orders</h2>
       <div class="orders__list">
-        <div class="orders__element" v-for="order in orders" :key="order.id" :class="setStatusClass(order.status)">
+        <div class="orders__element" v-for="order in orders" :key="order.id" :class="setStatusClass(order.order_status)">
           <p><strong>Order ID:</strong> {{ order.id }}</p>
-          <p><strong>Table:</strong> {{ order.tableId }}</p>
-          <p><strong>Items:</strong> {{ order.items.join(', ') }}</p>
-          <p><strong>Status:</strong> {{ order.status }}</p>
+          <p><strong>Table: </strong> {{ order.table_id }}</p>
+          <!-- <p><strong>Items:</strong> {{ order.items.join(', ') }}</p> -->
+          <p><strong>Status:</strong> {{ order.order_status }}</p>
           <div class="orders__footer">
             <button class="orders__button">Edit</button>
             <button class="orders__button">Cancel</button>
@@ -197,27 +220,27 @@
     border: 2px solid black;
   }
 
-  .status__none {
+  .status--none {
     background-color: rgb(171, 173, 171);
   }
 
-  .status__confirmed {
+  .status--confirmed {
     background-color: rgb(16, 167, 217);
   }
 
-  .status__preparing {
+  .status--preparing {
     background-color: rgb(167, 142, 241);
   }
 
-  .status__ready {
+  .status--ready {
     background-color: rgb(238, 134, 14);
   }
   
-  .status__served {
+  .status--served {
     background-color: rgb(41, 206, 41);
   }
 
-  .status__cancelled {
+  .status--cancelled {
     background-color: rgb(238, 14, 14);
   }
 
