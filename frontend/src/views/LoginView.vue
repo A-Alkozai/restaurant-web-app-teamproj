@@ -1,17 +1,33 @@
 <template>
+  <!-- Main login container with gradient background -->
   <div class="login-container">
+    <!-- Centered card containing all login elements -->
     <div class="login-card">
       <h2>Login</h2>
+      
+      <!-- Form with submit prevention to handle manually -->
       <form @submit.prevent="login">
+        <!-- Email input group -->
         <div class="input-group">
-          <input type="email" v-model="email" placeholder="Email" required />
+          <input 
+            type="email" 
+            v-model="email" 
+            placeholder="Email" 
+            required 
+            aria-label="Email address"
+          />
         </div>
+
+        <!-- Password input group with additional features -->
         <div class="input-group">
+          <!-- Password label with info tooltip -->
           <div class="password-label">
             <label>Password</label>
             <div class="tooltip-container">
-              <span class="info-icon">i</span>
-              <div class="tooltip">
+              <!-- Info icon that triggers tooltip on hover -->
+              <span class="info-icon" aria-label="Password requirements">i</span>
+              <!-- Tooltip with password requirements -->
+              <div class="tooltip" role="tooltip">
                 Password must contain:
                 <ul>
                   <li>At least 8 characters</li>
@@ -22,42 +38,60 @@
               </div>
             </div>
           </div>
+
+          <!-- Password input with dynamic type (text/password) -->
           <input 
             :type="showPassword ? 'text' : 'password'" 
             v-model="password" 
             placeholder="Password" 
             required
             @input="checkPasswordStrength"
+            aria-label="Password"
           />
+
+          <!-- Visual password strength indicator -->
           <div class="password-strength" v-if="password.length > 0">
             <div 
               class="strength-meter" 
               :class="strengthClass"
               :style="{ width: strengthPercentage + '%' }"
+              aria-hidden="true"
             ></div>
             <span class="strength-text">{{ strengthText }}</span>
           </div>
         </div>
+
+        <!-- Show password toggle -->
         <div class="checkbox-group">
           <input 
             type="checkbox" 
             id="showPassword" 
             v-model="showPassword" 
             class="styled-checkbox"
+            aria-label="Toggle password visibility"
           />
           <label for="showPassword">Show Password</label>
         </div>
+
+        <!-- Remember me option -->
         <div class="checkbox-group">
           <input 
             type="checkbox" 
             id="rememberMe" 
             v-model="rememberMe" 
             class="styled-checkbox"
+            aria-label="Remember my email"
           />
           <label for="rememberMe">Remember Me</label>
         </div>
-        <button type="submit" class="login-btn">SIGN IN</button>
+
+        <!-- Submit button -->
+        <button type="submit" class="login-btn" aria-label="Sign in">
+          SIGN IN
+        </button>
       </form>
+
+      <!-- Sign up link for new users -->
       <p class="signup-link">
         Don't have an account? <router-link to="/signup">Sign up</router-link>
       </p>
@@ -69,23 +103,32 @@
 export default {
   data() {
     return {
-      email: "",
-      password: "",
-      showPassword: false,
-      rememberMe: false,
-      strengthPercentage: 0,
-      strengthText: "",
-      strengthClass: ""
+      email: "", // Stores user email input
+      password: "", // Stores user password input
+      showPassword: false, // Toggles password visibility
+      rememberMe: false, // Controls 'Remember Me' functionality
+      strengthPercentage: 0, // Password strength score (0-100)
+      strengthText: "", // Text description of strength
+      strengthClass: "" // CSS class for strength meter color
     };
   },
+
+  // Lifecycle hook - runs when component is created
   created() {
+    // Check for remembered email in localStorage
     const rememberedEmail = localStorage.getItem('rememberedEmail');
     if (rememberedEmail) {
       this.email = rememberedEmail;
       this.rememberMe = true;
     }
   },
+
   methods: {
+    /**
+     * Handles login form submission
+     * - Stores email in localStorage if 'Remember Me' is checked
+     * - Currently shows alert (to be replaced with actual auth)
+     */
     login() {
       if (this.rememberMe) {
         localStorage.setItem('rememberedEmail', this.email);
@@ -94,21 +137,36 @@ export default {
       }
       alert("Login submitted!");
     },
+
+    /**
+     * Calculates password strength based on complexity
+     * - Length contributes 50% of score (max 50 points)
+     * - Complexity contributes remaining 50%:
+     *   - Uppercase letters (+10)
+     *   - Numbers (+10)
+     *   - Special chars (+10)
+     *   - Length > 8 chars (+20)
+     * - Updates visual strength meter in real-time
+     */
     checkPasswordStrength() {
       let strength = 0;
       const length = this.password.length;
       
+      // Length contributes up to 50% of total score
       strength += Math.min(50, (length * 5));
       
+      // Complexity contributes remaining 50%
       if (length > 0) {
-        if (/[A-Z]/.test(this.password)) strength += 10;
-        if (/[0-9]/.test(this.password)) strength += 10;
-        if (/[^A-Za-z0-9]/.test(this.password)) strength += 10;
-        if (length > 8) strength += 20;
+        if (/[A-Z]/.test(this.password)) strength += 10; // Uppercase
+        if (/[0-9]/.test(this.password)) strength += 10; // Numbers
+        if (/[^A-Za-z0-9]/.test(this.password)) strength += 10; // Special chars
+        if (length > 8) strength += 20; // Bonus for longer passwords
       }
       
+      // Ensure score doesn't exceed 100%
       this.strengthPercentage = Math.min(100, strength);
       
+      // Set strength level text and color class
       if (strength < 40) {
         this.strengthText = "Weak";
         this.strengthClass = "weak";
@@ -125,7 +183,7 @@ export default {
 </script>
 
 <style scoped>
-/* Background */
+/* Background styling with gradient */
 .login-container {
   display: flex;
   justify-content: center;
@@ -134,7 +192,7 @@ export default {
   background: linear-gradient(to right, #3aa076, #00f2fe);
 }
 
-/* Login Card */
+/* Card styling */
 .login-card {
   background: white;
   padding: 2rem;
@@ -144,7 +202,7 @@ export default {
   width: 350px;
 }
 
-/* Input Fields */
+/* Input field styling */
 .input-group {
   margin-bottom: 5px;
 }
@@ -164,14 +222,14 @@ export default {
   border-color: #00796b;
 }
 
-/* Password Label */
+/* Password label with tooltip */
 .password-label {
   display: flex;
   align-items: center;
   gap: 5px;
 }
 
-/* Tooltip Styles */
+/* Tooltip styling */
 .tooltip-container {
   position: relative;
   display: inline-block;
@@ -209,6 +267,7 @@ export default {
   font-size: 0.8rem;
 }
 
+/* Tooltip arrow */
 .tooltip::after {
   content: "";
   position: absolute;
@@ -220,21 +279,13 @@ export default {
   border-color: #333 transparent transparent transparent;
 }
 
+/* Show tooltip on hover */
 .tooltip-container:hover .tooltip {
   visibility: visible;
   opacity: 1;
 }
 
-.tooltip ul {
-  padding-left: 20px;
-  margin: 8px 0 0 0;
-}
-
-.tooltip li {
-  margin-bottom: 3px;
-}
-
-/* Password Strength Meter */
+/* Password strength meter */
 .password-strength {
   margin-top: -5px;
   margin-bottom: 10px;
@@ -250,16 +301,17 @@ export default {
   transition: width 0.3s ease, background 0.3s ease;
 }
 
+/* Strength level colors */
 .strength-meter.weak {
-  background: #ff4d4d;
+  background: #ff4d4d; /* Red for weak */
 }
 
 .strength-meter.medium {
-  background: #ffa500;
+  background: #ffa500; /* Orange for medium */
 }
 
 .strength-meter.strong {
-  background: #3aa076;
+  background: #3aa076; /* Green for strong */
 }
 
 .strength-text {
@@ -270,7 +322,7 @@ export default {
   margin-top: 3px;
 }
 
-/* Checkbox Groups */
+/* Checkbox styling */
 .checkbox-group {
   display: flex;
   align-items: center;
@@ -286,7 +338,7 @@ export default {
   cursor: pointer;
 }
 
-/* Sign In Button */
+/* Login button styling */
 .login-btn {
   background: #00796b;
   color: white;
@@ -304,7 +356,7 @@ export default {
   background: #004d40;
 }
 
-/* Links */
+/* Sign up link styling */
 .signup-link {
   margin-top: 15px;
   font-size: 0.9rem;
@@ -322,6 +374,7 @@ export default {
   text-decoration: underline;
 }
 
+/* Mobile responsiveness */
 @media (max-width: 480px) {
   .login-card {
     width: 90%;
