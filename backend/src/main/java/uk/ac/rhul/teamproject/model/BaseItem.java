@@ -5,6 +5,7 @@ import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -33,13 +34,13 @@ public class BaseItem {
   private int carbs;
   private int fat;
 
-  @ElementCollection
+  @ElementCollection(fetch = FetchType.EAGER)
   @JoinTable(name = "allergen", joinColumns = @JoinColumn(name = "baseitem_id"))
   @Column(name = "allergy", nullable = false)
   @Enumerated(EnumType.STRING)
   private Set<Allergen> allergies;
 
-  @ElementCollection
+  @ElementCollection(fetch = FetchType.EAGER)
   @JoinTable(name = "dietary", joinColumns = @JoinColumn(name = "baseitem_id"))
   @Column(name = "dietary", nullable = false)
   @Enumerated(EnumType.STRING)

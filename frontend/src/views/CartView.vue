@@ -1,6 +1,8 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import StripePaymentWidget from '@/components/StripePaymentWidget.vue';
+import axios from '@/utils/axios';
+import { useRouter } from 'vue-router';
 
 // Reactive state for cart items
 const cartItems = ref([]);
@@ -22,6 +24,8 @@ const showPayment = ref(false);
 
 // Reactive state to store the order ID
 const orderId = ref(null);
+
+const router = useRouter();
 
 // Load cart items from localStorage when the component mounts
 onMounted(() => {
@@ -48,31 +52,27 @@ onUnmounted(() => {
 
 // Function to place an order
 async function placeOrder() {
+  const token = localStorage.getItem('accessToken');
+  if (!token) {
+    router.push('/login');
+    return;
+  }
+
   try {
-    // Create the order first
-    const response = await fetch('http://localhost:2800/api/addOrder', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        customerId: 1, // Replace with actual customer ID
-        tableId: 1, // Replace with actual table ID
-        orderItems: cartItems.value.reduce((acc, item) => {
-          acc[item.id] = item.quantity;
-          return acc;
-        }, {}),
-      }),
+    // Get the logged in user profile id
+    const userResponse = await axios.get('/customer/profile');
+    const userId = userResponse.data.id;
+
+    const response = await axios.post('/addOrder', {
+      userId: userId,
+      tableId: 1, // Replace with actual table ID
+      orderItems: cartItems.value.reduce((acc, item) => {
+        acc[item.id] = item.quantity;
+        return acc;
+      }, {}),
     });
 
-    if (!response.ok) {
-      throw new Error('Failed to place order.');
-    }
-
-    const order = await response.json();
-    orderId.value = order.id;
-    
-    // Show payment widget
+    orderId.value = response.data.id;
     showPayment.value = true;
   } catch (error) {
     console.error('Error placing order:', error);
@@ -83,13 +83,8 @@ async function placeOrder() {
 // Handle successful payment
 const handlePaymentSuccess = async (paymentIntent) => {
   try {
-    // Fetch the order timestamp and complete the order process
-    const timestampResponse = await fetch(`http://localhost:2800/api/getOrderTimestamp/${orderId.value}`);
-    if (!timestampResponse.ok) {
-      throw new Error('Failed to fetch order timestamp');
-    }
-
-    const timestamp = await timestampResponse.json();
+    const response = await axios.get(`/getOrderTimestamp/${orderId.value}`);
+    const timestamp = response.data;
 
     // Update the order time and start the timer
     orderPlaced.value = true;
