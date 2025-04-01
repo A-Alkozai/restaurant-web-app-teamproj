@@ -3,6 +3,7 @@ import { ref, onMounted } from "vue";
 import axios from "@/utils/axios";
 
 const orders = ref([]);
+const orderTimes = ref([])
 let orderId = "";
 
 function notifyWaiters() {
@@ -16,7 +17,7 @@ function notifyWaiters() {
 
 function setStatusClass(status) {
   return {
-    "status--none": status === "",
+    "status--none": status === "AWAITING_CONFIRMATION",
     "status--confirmed": status === "CONFIRMED",
     "status--preparing": status === "PREPARING",
     "status--ready": status === "READY",
@@ -35,6 +36,14 @@ const fetchOrders = async () => {
     alert("Error fetching orders:", error);
   }
 };
+
+const convertEpochTime = (epochTime) => {
+  return new Date(epochTime).toLocaleString();
+}
+
+const updateStatus = (order, status) => {
+  order.orderStatus = status;
+}
 
 onMounted(() => {
   fetchOrders();
@@ -59,11 +68,6 @@ onMounted(() => {
     <div class="notify__waiter">
       <input v-model="orderId" type="text" placeholder="Order ID" />
       <button @click="notifyWaiters">Notify Waiters</button>
-    </div>
-
-    <!-- Fetch Order Testing Button -->
-    <div class="notify__waiter">
-      <button @click="fetchOrders">Fetch Orders</button>
     </div>
 
     <!-- Key Table -->
@@ -109,15 +113,24 @@ onMounted(() => {
           class="orders__element"
           v-for="order in orders"
           :key="order.id"
-          :class="setStatusClass(order.order_status)"
+          :class="setStatusClass(order.orderStatus)"
         >
           <p><strong>Order ID:</strong> {{ order.id }}</p>
-          <p><strong>Table: </strong> {{ order.table_id }}</p>
-          <!-- <p><strong>Items:</strong> {{ order.items.join(', ') }}</p> -->
-          <p><strong>Status:</strong> {{ order.order_status }}</p>
+          <p><strong>Table: </strong> {{ order.tableId }}</p>
+          <p><strong>Status:</strong> {{ order.orderStatus }}</p>
+          <p><strong>Order Time:</strong> 
+            {{ convertEpochTime(order.orderTimestamp) }} 
+          </p>
           <div class="orders__footer">
-            <button class="orders__button">Edit</button>
-            <button class="orders__button">Cancel</button>
+            <button v-if="order.orderStatus == 'AWAITING_CONFIRMATION'" class="orders__button">Confirm</button>
+            <button v-if="order.orderStatus == 'CONFIRMED'" class="orders__button">Prepare</button>
+            <button v-if="order.orderStatus == 'PREPARING'" class="orders__button">Ready</button>
+            <button v-if="order.orderStatus == 'READY'" class="orders__button">Served</button>
+            <button 
+              v-if="order.orderStatus != 'CANCELLED' 
+              && order.orderStatus != 'SERVED'" 
+              class="orders__button">Cancel
+            </button>
           </div>
         </div>
       </div>
