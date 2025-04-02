@@ -48,4 +48,18 @@ const router = createRouter({
   ],
 })
 
+router.beforeEach((to, from, next) => {
+  const publicPages = ['/login', '/signup', '/menu', '/cart', '/'];
+  const authRequired = !publicPages.includes(to.path);
+  const token = localStorage.getItem('accessToken');
+
+  if (authRequired && !token) {
+    next('/login');
+  } else if ((to.path === '/login' || to.path === '/signup') && token) {
+    next('/');
+  } else {
+    next();
+  }
+});
+
 export default router

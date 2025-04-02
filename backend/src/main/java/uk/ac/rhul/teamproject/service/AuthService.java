@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Set;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
@@ -12,6 +13,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import uk.ac.rhul.teamproject.data.AuthRequest;
@@ -49,6 +51,7 @@ public class AuthService {
     this.authenticationManager = authenticationManager;
   }
 
+  @Autowired
   private final UserRepository repository;
   private final TokenRepository tokenRepository;
   private final PasswordEncoder passwordEncoder;
@@ -68,7 +71,7 @@ public class AuthService {
     }
     var user = User.builder().firstname(request.getFirstname()).lastname(request.getLastname())
         .username(request.getUsername()).password(passwordEncoder.encode(request.getPassword()))
-        .role(Role.CUSTOMER).build();
+        .role(role).build();
     var savedUser = repository.save(user);
     var jwtToken = jwtService.generateToken(user);
     var refreshToken = jwtService.generateRefreshToken(user);
@@ -100,7 +103,7 @@ public class AuthService {
   }
 
   private void revokeAllUserTokens(User user) {
-    var validUserTokens = tokenRepository.findAllValidTokenByUser(user.getId());
+    var validUserTokens = tokenRepository.findByUser_IdAndExpiredFalseAndRevokedFalse(user.getId());
     if (validUserTokens.isEmpty()) {
       return;
     }
@@ -176,5 +179,10 @@ public class AuthService {
     saveUserToken(savedUser, jwtToken);
 
     return AuthResponse.builder().accessToken(jwtToken).refreshToken(refreshToken).build();
+  }
+
+  public User getUserByEmail(String email) {
+    return repository.findByUsername(email)
+        .orElseThrow(() -> new UsernameNotFoundException("User not found"));
   }
 }
