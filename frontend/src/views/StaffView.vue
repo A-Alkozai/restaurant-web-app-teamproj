@@ -33,7 +33,7 @@ const fetchOrders = async () => {
     orders.value = response.data;
   } catch (error) {
     console.error("Error fetching orders:", error);
-    alert("Error fetching orders:", error);
+    alert("Error fetching orders!");
   }
 };
 
@@ -41,8 +41,17 @@ const convertEpochTime = (epochTime) => {
   return new Date(epochTime).toLocaleString();
 }
 
-const updateStatus = (order, status) => {
-  order.orderStatus = status;
+const updateStatus = async (order, status) => {
+  if (confirm("Are you sure you want to update the status?") == true) {
+    order.orderStatus = status;
+    try {
+      await axios.put(`order/updateStatus/${order.id}`, { status: order.orderStatus });
+      alert("Order status updated successfully.");
+    } catch (error) {
+      console.error("Error updating order status:", error);
+      alert("Error updating order!");
+    }
+  }
 }
 
 onMounted(() => {
@@ -121,15 +130,43 @@ onMounted(() => {
           <p><strong>Order Time:</strong> 
             {{ convertEpochTime(order.orderTimestamp) }} 
           </p>
+          <!-- Buttons for Orders -->
           <div class="orders__footer">
-            <button v-if="order.orderStatus == 'AWAITING_CONFIRMATION'" class="orders__button">Confirm</button>
-            <button v-if="order.orderStatus == 'CONFIRMED'" class="orders__button">Prepare</button>
-            <button v-if="order.orderStatus == 'PREPARING'" class="orders__button">Ready</button>
-            <button v-if="order.orderStatus == 'READY'" class="orders__button">Served</button>
+            <button 
+              v-if="order.orderStatus == 'AWAITING_CONFIRMATION'" 
+              @click="updateStatus(order, 'CONFIRMED')" 
+              class="orders__button"
+            >Confirm
+            </button>
+            <button 
+              v-if="order.orderStatus == 'CONFIRMED'" 
+              @click="updateStatus(order, 'PREPARING')" 
+              class="orders__button"
+            >Prepare
+            </button>
+            <button 
+              v-if="order.orderStatus == 'PREPARING'" 
+              @click="updateStatus(order, 'READY')" 
+              class="orders__button"
+            >Ready
+            </button>
+            <button 
+            v-if="order.orderStatus == 'READY'" 
+            @click="updateStatus(order, 'SERVED')" 
+            class="orders__button"
+            >Served
+            </button>
             <button 
               v-if="order.orderStatus != 'CANCELLED' 
-              && order.orderStatus != 'SERVED'" 
-              class="orders__button">Cancel
+              && order.orderStatus != 'SERVED'"
+              @click="updateStatus(order, 'CANCELLED')" 
+              class="orders__button"
+            >Cancel
+            </button>
+            <button 
+              v-if="order.orderStatus == 'CANCELLED'"
+              class="orders__button"
+            >Edit
             </button>
           </div>
         </div>
