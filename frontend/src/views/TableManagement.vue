@@ -2,9 +2,9 @@
 import { ref } from "vue";
 
 const tables = ref([
-        { id: 1, number: "A1", seats: 4, occupied: true, staff: "John Doe", paymentStatus: "Paid"},
-        { id: 2, number: "A2", seats: 2, occupied: false, staff: "Jane Smith", paymentStatus: "Pending"},
-        { id: 3, number: "B1", seats: 6, occupied: true, staff: "Emily Johnson", paymentStatus: "Unpaid"},
+        { id: 1, number: "A1", seats: 4, occupied: true, staff: "John Doe", paymentStatus: "Paid", orderId : 101},
+        { id: 2, number: "A2", seats: 2, occupied: false, staff: "Jane Smith", paymentStatus: "Pending", orderId : null},
+        { id: 3, number: "B1", seats: 6, occupied: true, staff: "Emily Johnson", paymentStatus: "Unpaid", orderId : 102},
     ]);
 
 const staffList = ref(["Unassigned", "John Doe", "Jane Smith", "Emily Johnson", "Michael Brown", "Sarah Wilsom"]);
@@ -30,6 +30,7 @@ const toggleOccupancy = (table) => {
                         <th class="border p-4 ">Seats</th>
                         <th class="border p-4 ">Status</th>
                         <th class="border p-4 ">Assigned Staff</th>
+                        <th class="border p-4 ">Order ID</th>
                         <th class="border p-4 ">Payment Status</th>
                         <th class="border p-4 text-center">Actions</th>
                     </tr>
@@ -52,6 +53,9 @@ const toggleOccupancy = (table) => {
                                     {{ staff }}
                                 </option>
                             </select>
+                        </td>
+                        <td class="border p-4 text-center font-semibold">
+                            {{ table.orderId ? table.orderId : "—" }}
                         </td>
                         <td class="border p-4 text-center">
                             <span
