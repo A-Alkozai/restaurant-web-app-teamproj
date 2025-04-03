@@ -1,5 +1,11 @@
 package uk.ac.rhul.teamproject.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -8,11 +14,20 @@ import java.util.UUID;
  *
  * @author Jim Marris
  */
+@Entity
+@Table(name = "alerts")
 public class Alert {
+  @Id
   private UUID id;
+  
   private int tableNumber;
+  
+  @Enumerated(EnumType.STRING)
   private AlertStatus status;
+  
+  @Enumerated(EnumType.STRING)
   private AlertSource source;
+  
   private LocalDateTime createdAt;
   private String description;
 
