@@ -77,11 +77,13 @@ public class SecurityConfig {
         .requestMatchers("/api/auth/admin/**", "/api/admin/**").hasRole("ADMIN")
         // Staff endpoints
         .requestMatchers("/api/staff/**", "api/menu/**").hasAnyRole("STAFF", "ADMIN")
+        // Table endpoints
+        .requestMatchers("/api/getTables").hasAnyRole("STAFF", "ADMIN")
         // Customer endpoints - including profile
         .requestMatchers("/api/customer/**").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
         .requestMatchers("/api/alerts/customer").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
-        .requestMatchers("/api/alerts/waiter").hasAnyRole("STAFF", "ADMIN").anyRequest()
-        .authenticated())
+        .requestMatchers("/api/alerts/waiter").hasAnyRole("STAFF", "ADMIN")
+        .requestMatchers("/api/alerts").hasAnyRole("STAFF", "ADMIN").anyRequest().authenticated())
         .sessionManagement(
             session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .userDetailsService(userDetailsService).authenticationProvider(authenticationProvider)
@@ -106,4 +108,19 @@ public class SecurityConfig {
 
     return source;
   }
+
+  // @Bean
+  // public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+  // http.csrf((csrf) -> csrf.disable())
+  // .cors(withDefaults())
+  // .authorizeHttpRequests(auth -> auth
+  // // Temporarily permit all requests
+  // .anyRequest().permitAll())
+  // .sessionManagement(
+  // session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+  // .userDetailsService(userDetailsService)
+  // .authenticationProvider(authenticationProvider)
+  // .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+  // return http.build();
+  // }
 }

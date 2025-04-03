@@ -8,6 +8,7 @@ DROP TABLE IF EXISTS order_items CASCADE;
 DROP TABLE IF EXISTS user_allergies CASCADE;
 DROP TABLE IF EXISTS user_dietary CASCADE;
 DROP TABLE IF EXISTS user_orders CASCADE;
+DROP TABLE IF EXISTS alerts CASCADE;
 DROP SEQUENCE IF EXISTS order_id_seq;
 
 CREATE SEQUENCE order_id_seq;
@@ -109,6 +110,15 @@ CREATE TABLE order_items (
   PRIMARY KEY (order_id, item_id),
   FOREIGN KEY (order_id) REFERENCES orders(id),
   FOREIGN KEY (item_id) REFERENCES base_item(id)
+);
+
+CREATE TABLE alerts (
+    id SERIAL PRIMARY KEY,
+    table_number INT NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    source VARCHAR(20) NOT NULL,
+    created_at TIMESTAMP NOT NULL,
+    description VARCHAR(255)
 );
 
 -- Insert menu items
