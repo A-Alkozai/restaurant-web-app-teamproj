@@ -50,3 +50,7 @@ body {
 .btn-primary:hover {
   background-color: #3aa076;
 }
+
+.border__bottom {
+  border-bottom: 2px solid black;
+}
