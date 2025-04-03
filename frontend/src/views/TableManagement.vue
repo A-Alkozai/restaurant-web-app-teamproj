@@ -72,7 +72,7 @@ const toggleOccupancy = async (table) => {
         error.value = "Failed to update table occupancy";
     }
 };
-
+/* Fetch alerts function here - fails to fetch from endpoint*/
 const fetchAlerts = async () => {
     try{
         const response = await axios.get('alerts/getAlerts');
@@ -137,6 +137,7 @@ onUnmounted (() =>{
                             </div>
                         </td>
                         
+                        <!-- Toggle Occupancy Button Here-->
                         <td class="border p-4 flex justify-center space-x-2">
                             
                             <button
@@ -161,6 +162,7 @@ onUnmounted (() =>{
             </table>
         </div>
     </div>
+    <!-- Alert List here-->
     <div>
         <h2> Alerts </h2>
         <div v-if="isLoading">Loading alerts...</div>
@@ -172,6 +174,7 @@ onUnmounted (() =>{
         </ul>
     </div>
 
+    <!--Alert Table Button Here-->
     <h2 class="text-2xl font-semibold mb-4 text-gray-600 text-center">Add alert</h2>
         <div class="waiter-section">
             <div v-if="showTableInput" class="table-input-container">
