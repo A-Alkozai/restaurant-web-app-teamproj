@@ -1,5 +1,4 @@
 <script setup>
-  import ReviewList from "../components/ReviewList.vue";
 </script>
 
 <template>
@@ -37,8 +36,6 @@
         <p>01784 123456<br>oaxaca@restaurant.com</p>
       </div>
     </section>
-
-    <ReviewList></ReviewList>
   </div>
 </template>
 
