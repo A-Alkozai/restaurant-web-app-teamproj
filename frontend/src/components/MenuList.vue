@@ -115,7 +115,7 @@ onMounted(() => {
 
 .menu-title {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-block: 2rem;
   color: var(--primary);
 }
 
