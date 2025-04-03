@@ -1,6 +1,7 @@
 package uk.ac.rhul.teamproject.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.List;
 import java.util.Set;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
@@ -13,7 +14,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import uk.ac.rhul.teamproject.model.Allergen;
 import uk.ac.rhul.teamproject.model.Dietary;
+import uk.ac.rhul.teamproject.model.Order;
 import uk.ac.rhul.teamproject.model.User;
+import uk.ac.rhul.teamproject.repository.OrderRepository;
 import uk.ac.rhul.teamproject.repository.UserRepository;
 import uk.ac.rhul.teamproject.service.JwtService;
 
@@ -29,10 +32,20 @@ public class CustomerController {
 
   private final UserRepository userRepository;
   private final JwtService jwtService;
+  private final OrderRepository orderRepository;
 
-  public CustomerController(UserRepository userRepository, JwtService jwtService) {
+  /**
+   * Constructs a new CustomerController with repository and service classes from required objects.
+   *
+   * @param userRepository the repository class for users
+   * @param jwtService the service class for tokens
+   * @param orderRepository the repository class for orders
+   */
+  public CustomerController(UserRepository userRepository, JwtService jwtService,
+      OrderRepository orderRepository) {
     this.userRepository = userRepository;
     this.jwtService = jwtService;
+    this.orderRepository = orderRepository;
   }
 
   /**
@@ -100,5 +113,25 @@ public class CustomerController {
     userRepository.save(user);
 
     return ResponseEntity.ok().build();
+  }
+
+  /**
+   * Retrieves all orders for the authenticated user.
+   *
+   * @param request HTTP request containing the authentication token
+   * @return ResponseEntity containing the user's orders
+   * @throws UsernameNotFoundException if the user is not found
+   */
+  @GetMapping("/orders")
+  public ResponseEntity<?> getUserOrders(HttpServletRequest request) {
+    final String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
+    final String jwt = authHeader.substring(7);
+    final String username = jwtService.extractUsername(jwt);
+
+    User user = userRepository.findByUsername(username)
+        .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+
+    List<Order> userOrders = orderRepository.findByUserId(user.getId().longValue());
+    return ResponseEntity.ok(userOrders);
   }
 }
