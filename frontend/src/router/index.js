@@ -3,8 +3,9 @@ import HomeView from '@/views/HomeView.vue'
 import MenuView from '@/views/MenuView.vue'
 import CartView from '@/views/CartView.vue'
 import LoginView from '@/views/LoginView.vue'
-import SignUpView from '@/views/SignUpView.vue' // Import SignUp Page
+import SignUpView from '@/views/SignUpView.vue'
 import AdminMenuView from '@/views/AdminMenuView.vue'
+import MyOrdersView from '@/views/MyOrdersView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -38,6 +39,11 @@ const router = createRouter({
       path: '/admin-menu',
       name: 'admin-menu',
       component: AdminMenuView
+    },
+    {
+      path: '/my-orders',
+      name: 'myOrders',
+      component: MyOrdersView
     }
   ],
 })
