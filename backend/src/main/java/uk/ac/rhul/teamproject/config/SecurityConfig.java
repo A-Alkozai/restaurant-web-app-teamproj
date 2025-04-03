@@ -59,34 +59,36 @@ public class SecurityConfig {
   /**
    * Configures the security filter chain for the application.
    */
-  @Bean
-  public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-    http.csrf((csrf) -> csrf.disable()).cors(withDefaults()).authorizeHttpRequests(auth -> auth
-        // Swagger UI endpoints
-        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
-        // Public endpoints
-        .requestMatchers("/api/auth/authenticate", "api/auth/register", "/api/menu/getMenu",
-            "api/menu/allergens", "api/menu/dietary", "api/menu/categories")
-        .permitAll()
-        // Payment endpoints - allow authenticated users
-        .requestMatchers("/api/payment/**").authenticated()
-        // Admin endpoints
-        .requestMatchers("/api/auth/admin/**", "/api/admin/**").hasRole("ADMIN")
-        // Staff endpoints
-        .requestMatchers("/api/staff/**", "api/menu/**").hasAnyRole("STAFF", "ADMIN")
-        //Table endpoints
-        .requestMatchers("/api/getTables").hasAnyRole("STAFF", "ADMIN")
-        // Customer endpoints - including profile
-        .requestMatchers("/api/customer/**").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
-        .requestMatchers("/api/alerts/customer").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
-        .requestMatchers("/api/alerts/waiter").hasAnyRole("STAFF", "ADMIN").anyRequest()
-        .authenticated())
-        .sessionManagement(
-            session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .userDetailsService(userDetailsService).authenticationProvider(authenticationProvider)
-        .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
-    return http.build();
-  }
+  // @Bean
+  // public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+  //   http.csrf((csrf) -> csrf.disable()).cors(withDefaults()).authorizeHttpRequests(auth -> auth
+  //       // Swagger UI endpoints
+  //       .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
+  //       // Public endpoints
+  //       .requestMatchers("/api/auth/authenticate", "api/auth/register", "/api/menu/getMenu",
+  //           "api/menu/allergens", "api/menu/dietary", "api/menu/categories")
+  //       .permitAll()
+  //       // Payment endpoints - allow authenticated users
+  //       .requestMatchers("/api/payment/**").authenticated()
+  //       // Admin endpoints
+  //       .requestMatchers("/api/auth/admin/**", "/api/admin/**").hasRole("ADMIN")
+  //       // Staff endpoints
+  //       .requestMatchers("/api/staff/**", "api/menu/**").hasAnyRole("STAFF", "ADMIN")
+  //       //Table endpoints
+  //       .requestMatchers("/api/getTables").hasAnyRole("STAFF", "ADMIN")
+  //       // Customer endpoints - including profile
+  //       .requestMatchers("/api/customer/**").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
+  //       .requestMatchers("/api/alerts/customer").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
+  //       .requestMatchers("/api/alerts/waiter").hasAnyRole("STAFF", "ADMIN")
+  //       .requestMatchers("/api/alerts").hasAnyRole("STAFF", "ADMIN")
+  //       .anyRequest()
+  //       .authenticated())
+  //       .sessionManagement(
+  //           session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+  //       .userDetailsService(userDetailsService).authenticationProvider(authenticationProvider)
+  //       .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+  //   return http.build();
+  // }
 
   /**
    * Configures the CORS settings for the application.
@@ -104,5 +106,23 @@ public class SecurityConfig {
     source.registerCorsConfiguration("/**", config);
 
     return source;
+  }
+
+  /**
+   * Configures the security filter chain for the application.
+   */
+  @Bean
+  public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    http.csrf((csrf) -> csrf.disable())
+        .cors(withDefaults())
+        .authorizeHttpRequests(auth -> auth
+            // Temporarily permit all requests
+            .anyRequest().permitAll())
+        .sessionManagement(
+            session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .userDetailsService(userDetailsService)
+        .authenticationProvider(authenticationProvider)
+        .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+    return http.build();
   }
 }
