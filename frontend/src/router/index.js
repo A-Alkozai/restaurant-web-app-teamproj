@@ -48,6 +48,7 @@ router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('accessToken');
 
   if (authRequired && !token) {
+    alert("You must be logged in to access this page.")
     next('/login');
   } else if ((to.path === '/login' || to.path === '/signup') && token) {
     next('/');
