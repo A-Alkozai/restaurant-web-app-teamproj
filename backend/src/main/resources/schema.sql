@@ -218,8 +218,6 @@ INSERT INTO dietary (baseitem_id, dietary) VALUES
 INSERT INTO app_user (firstname, lastname, username, password, role) VALUES
 ('John', 'Smith', 'admin@gmail.com', '$2a$10$aXEBY6zOQPj/8SXQyHlTQOkqH3s/hrp9xLTFB38G0kaR2hI/FGY5.', 'ADMIN');
 
-
-
 -- Insert customer relationships
 INSERT INTO customer (id, table_id, name) VALUES
 (1, 5, 'Ahad'),
