@@ -6,9 +6,11 @@ import "@/assets/base.css";
 
 const router = useRouter();
 const isLoggedIn = ref(false);
+const userRole = ref(null);
 
 const checkAuthStatus = () => {
   isLoggedIn.value = !!localStorage.getItem("accessToken");
+  userRole.value = localStorage.getItem("userRole");
 };
 
 const logout = () => {
@@ -16,6 +18,7 @@ const logout = () => {
   localStorage.removeItem("refreshToken");
   localStorage.removeItem("userRole");
   isLoggedIn.value = false;
+  userRole.value = null;
   router.push("/");
 };
 
@@ -41,7 +44,8 @@ watch(
         <RouterLink to="/menu" class="nav-link">Menu</RouterLink>
         <RouterLink to="/cart" class="nav-link">Cart</RouterLink>
         <template v-if="isLoggedIn">
-          <RouterLink to="/admin-menu" class="nav-link">Admin Menu</RouterLink>
+          <RouterLink v-if="userRole === 'CUSTOMER'" to="/my-orders" class="nav-link">My Orders</RouterLink>
+          <RouterLink v-if="userRole === 'ADMIN'" to="/admin-menu" class="nav-link">Admin Menu</RouterLink>
           <button @click="logout" class="nav-link logout-btn">Logout</button>
         </template>
         <template v-else>
