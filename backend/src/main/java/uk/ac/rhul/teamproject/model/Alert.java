@@ -1,18 +1,34 @@
 package uk.ac.rhul.teamproject.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 /**
  * Represents an alert item in the system from a customer or waiter.
  *
  * @author Jim Marris
  */
+@Entity
+@Table(name = "alerts")
 public class Alert {
-  private UUID id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Integer id;
+
   private int tableNumber;
+
+  @Enumerated(EnumType.STRING)
   private AlertStatus status;
+
+  @Enumerated(EnumType.STRING)
   private AlertSource source;
+
   private LocalDateTime createdAt;
   private String description;
 
@@ -29,7 +45,6 @@ public class Alert {
    * @param source The source of the alert (CUSTOMER, WAITER, or SYSTEM)
    */
   public Alert(int tableNumber, String description, AlertSource source) {
-    this.id = UUID.randomUUID();
     this.status = AlertStatus.PENDING;
     this.createdAt = LocalDateTime.now();
     this.source = source;
@@ -38,11 +53,11 @@ public class Alert {
   }
 
   // Getters and Setters
-  public UUID getId() {
+  public Integer getId() {
     return id;
   }
 
-  public void setId(UUID id) {
+  public void setId(Integer id) {
     this.id = id;
   }
 
@@ -62,6 +77,14 @@ public class Alert {
     this.status = status;
   }
 
+  public AlertSource getSource() {
+    return source;
+  }
+
+  public void setSource(AlertSource source) {
+    this.source = source;
+  }
+
   public LocalDateTime getCreatedAt() {
     return createdAt;
   }
@@ -76,13 +99,5 @@ public class Alert {
 
   public void setDescription(String description) {
     this.description = description;
-  }
-
-  public AlertSource getSource() {
-    return source;
-  }
-
-  public void setSource(AlertSource source) {
-    this.source = source;
   }
 }

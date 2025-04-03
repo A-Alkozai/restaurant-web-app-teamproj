@@ -7,6 +7,7 @@ const menuItem = ref({
   name: "",
   description: "",
   price: "",
+  productionCost: "",
   calories: "",
   protein: "",
   carbs: "",
@@ -20,6 +21,10 @@ const menuItems = ref([]);
 const allergens = ref([]);
 const categories = ref([]);
 const dietary = ref([]);
+
+const validatePriceChange = (newPrice, productionCost) => {
+  return newPrice > productionCost * 1.4
+}
 
 // Fetch list of allergens for input form
 const fetchAllergens = async () => {
@@ -63,6 +68,11 @@ const fetchMenuItems = async () => {
 
 // Adds new item to menu, clears text fields and refreshes menu to show new item
 const addItem = async () => {
+  if (!validatePriceChange(menuItem.value.price, menuItem.value.productionCost)) {
+    alert("Price must be 40% more than ProductionCost")
+    return;
+  }
+
   if (confirm("Are you sure that you want to add this item?") == true) {
     try {
       await axios.post(`menu/addItem`, menuItem.value);
@@ -84,6 +94,11 @@ const editItem = (item) => {
 
 // Update existing item
 const updateItem = async () => {
+  if (!validatePriceChange(menuItem.value.price, menuItem.value.productionCost)) {
+    alert("Price must be 40% more than ProductionCost")
+    return;
+  }
+
   if (confirm("Are you sure that you want to update this item?") == true) {
     try {
       await axios.put(`menu/updateItem/${menuItem.value.id}`, menuItem.value);
@@ -168,6 +183,11 @@ onMounted(() => {
       />
     </div>
     <div class="form-group">
+      <label for="productionCost">ProductionCost</label>
+      <input type="number" id="productionCost" v-model="menuItem.productionCost" required step="0.01">
+    </div>
+
+    <div class="form-group">
       <label for="calories">Calories</label>
       <input type="number" id="calories" v-model="menuItem.calories" required />
     </div>
@@ -229,6 +249,7 @@ onMounted(() => {
     </div>
   </div>
 
+
   <h1 class="menu-header">Menu</h1>
   <div class="menu-list">
     <div v-for="(item, index) in menuItems" class="menu-item">
@@ -238,6 +259,7 @@ onMounted(() => {
       <h3>{{ item.name }}</h3>
       <p>{{ item.description }}</p>
       <p>£{{ item.price }}</p>
+      <p>£{{ item.productionCost }}</p>
       <p><strong>Calories: </strong>{{ item.calories }}</p>
       <p><strong>Protein: </strong>{{ item.protein }}</p>
       <p><strong>Carbs: </strong>{{ item.carbs }}</p>
@@ -278,10 +300,12 @@ onMounted(() => {
 .form-header {
   text-align: center;
 }
+
 .form-group {
   display: flex;
   align-items: center;
 }
+
 .form-group label {
   width: 120px;
   margin-right: 10px;
@@ -295,9 +319,11 @@ onMounted(() => {
   border: 1px solid #ccc;
   border-radius: var(--border-radius);
 }
+
 .menu-header {
   text-align: center;
 }
+
 .menu-item {
   background: white;
   border-radius: var(--border-radius);
@@ -308,6 +334,7 @@ onMounted(() => {
   flex-direction: column;
   height: 100%;
 }
+
 button {
   flex: 1;
   padding: 10px;
@@ -320,9 +347,11 @@ button {
   margin: 2px;
   font-weight: bold;
 }
+
 button:hover {
   background-color: var(--secondary-hover);
 }
+
 .button-group {
   display: flex;
   width: 100%;

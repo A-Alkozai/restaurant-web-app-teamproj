@@ -63,7 +63,7 @@ async function placeOrder() {
     const userResponse = await axios.get('/customer/profile');
     const userId = userResponse.data.id;
 
-    const response = await axios.post('/addOrder', {
+    const response = await axios.post('/order/addOrder', {
       userId: userId,
       tableId: 1, // Replace with actual table ID
       orderItems: cartItems.value.reduce((acc, item) => {
@@ -83,14 +83,6 @@ async function placeOrder() {
 // Handle successful payment
 const handlePaymentSuccess = async (paymentIntent) => {
   try {
-    const response = await axios.get(`/getOrderTimestamp/${orderId.value}`);
-    const timestamp = response.data;
-
-    // Update the order time and start the timer
-    orderPlaced.value = true;
-    orderTime.value = new Date(timestamp);
-    startTimer();
-    
     // Clear the cart
     cartItems.value = [];
     localStorage.setItem('cart', JSON.stringify([]));
