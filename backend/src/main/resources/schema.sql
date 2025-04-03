@@ -44,6 +44,7 @@ CREATE TABLE base_item(
   carbs INT,
   fat INT,
   category VARCHAR(30),
+  production_cost DECIMAL(10, 2),
   CHECK (category IN ('STARTER', 'MAIN', 'SECONDARY', 'SIDE', 'DESSERT'))
 );
 
@@ -63,13 +64,13 @@ CREATE TABLE dietary(
   CHECK (dietary IN ('HALAL', 'VEGAN', 'VEGETARIAN', 'GLUTENFREE'))
 );
 
--- CREATE TABLE customer (
---     id INT PRIMARY KEY,
---     table_id INT,
---     name VARCHAR(100) NOT NULL,
---     email VARCHAR(100),
---     phone VARCHAR(20)
--- );
+CREATE TABLE customer (
+    id INT PRIMARY KEY,
+    table_id INT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100),
+    phone VARCHAR(20)
+);
 
 CREATE TABLE user_allergies (
     user_id INT,
@@ -99,7 +100,7 @@ CREATE TABLE orders (
   user_id INT NOT NULL,
   table_id INT NOT NULL,
   order_timestamp BIGINT NOT NULL,
-  order_status VARCHAR(20) CHECK (order_status IN ('DRAFT', 'CONFIRMED', 'PREPARING', 'READY', 'SERVED', 'COMPLETED', 'CANCELLED'))
+  order_status VARCHAR(21) DEFAULT 'AWAITING_CONFIRMATION' CHECK (order_status IN ('AWAITING_CONFIRMATION', 'CONFIRMED', 'PREPARING', 'READY', 'SERVED', 'CANCELLED', 'REMOVED'))
 );
 
 CREATE TABLE order_items (
@@ -121,54 +122,54 @@ CREATE TABLE alerts (
 );
 
 -- Insert menu items
-INSERT INTO base_item (name, description, price, image_url, calories, protein, carbs, fat, category) VALUES
+INSERT INTO base_item (name, description, price, image_url, calories, protein, carbs, fat, category, production_cost) VALUES
 ('Tacos al Pastor', 'Three corn tortillas filled with marinated pork, pineapple, onions, and cilantro. Served with salsa.', 
-12.99, '/images/tacos-al-pastor.png', 550, 35, 60, 20, 'MAIN'),
+12.99, '/images/tacos-al-pastor.png', 550, 35, 60, 20, 'MAIN', 9.00),
 
 ('Enchiladas Verdes', 'Three corn tortillas rolled with shredded chicken, covered in green tomatillo sauce, melted cheese, and sour cream. Served with rice and beans.',
-14.99, '/images/enchiladas-verdes.png', 700, 40, 75, 30, 'MAIN'),
+14.99, '/images/enchiladas-verdes.png', 700, 40, 75, 30, 'MAIN', 9.99),
 
 ('Chilles Rellenos', 'Poblano peppers stuffed with cheese, battered, and fried. Served with tomato sauce, rice, and beans.',
-15.99, '/images/chilles-rellenos.png', 650, 25, 50, 35, 'MAIN'),
+15.99, '/images/chilles-rellenos.png', 650, 25, 50, 35, 'MAIN', 11.00),
 
 ('Carne Asada', 'Grilled marinated steak, served with guacamole, rice, beans, and warm tortillas.',
-18.99, '/images/carne-asada.png', 800, 50, 70, 40, 'MAIN'),
+18.99, '/images/carne-asada.png', 800, 50, 70, 40, 'MAIN', 13.50),
 
 ('Tamales', 'Two steamed corn masa tamales filled with chicken or pork, wrapped in corn husks. Served with salsa.',
-10.99, '/images/tamales.png', 500, 20, 60, 15, 'MAIN'),
+10.99, '/images/tamales.png', 500, 20, 60, 15, 'MAIN', 7.80),
 
 ('Chips & Salsa', 'Crisp, golden tortilla chips served with a zesty, house-made tomato salsa.', 
-5.99, '/images/chips-and-salsa.png', 250, 4, 30, 12, 'STARTER'),
+5.99, '/images/chips-and-salsa.png', 250, 4, 30, 12, 'STARTER', 4.00),
 
 ('Fresh Guacamole', 'Creamy mashed avocados blended with lime, cilantro, tomatoes, and red onions.',
-7.99, '/images/fresh-guacamole.png', 320, 4, 18, 28, 'STARTER'),
+7.99, '/images/fresh-guacamole.png', 320, 4, 18, 28, 'STARTER', 5.65),
 
 ('Elote (Mexican Street Corn)', 'Grilled corn on the cob slathered in a creamy chili-lime sauce and sprinkled with cotija cheese.',
-6.99, '/images/elote.png', 350, 9, 45, 14, 'STARTER'),
+6.99, '/images/elote.png', 350, 9, 45, 14, 'STARTER', 4.50),
 
 ('Vegetarian Burrito', 'A hearty mix of black beans, rice, grilled veggies, and spicy salsa wrapped in a soft flour tortilla.', 
-9.99, '/images/vegetarian-burrito.png', 550, 18, 80, 15, 'MAIN'),
+9.99, '/images/vegetarian-burrito.png', 550, 18, 80, 15, 'MAIN', 7.00),
 
 ('Mexican Rice', 'Fluffy, tomato-infused rice seasoned with traditional spices and garnished with fresh cilantro.', 
-3.99, '/images/mexican-rice.png', 220, 4, 40, 5, 'SIDE'),
+3.99, '/images/mexican-rice.png', 220, 4, 40, 5, 'SIDE', 2.75),
 
 ('Refried Beans', 'Creamy pinto beans slow-cooked with aromatic spices.', 
-3.99, '/images/refried-beans.png', 210, 9, 30, 6, 'SIDE'),
+3.99, '/images/refried-beans.png', 210, 9, 30, 6, 'SIDE', 2.00),
 
 ('Street Corn Salad', 'A deconstructed take on elote with grilled corn, red bell peppers, onions, and a light lime dressing.', 
-4.99, '/images/street-corn-salad.png', 250, 6, 35, 10, 'SIDE'),
+4.99, '/images/street-corn-salad.png', 250, 6, 35, 10, 'SIDE', 3.54),
 
 ('Churros', 'Crispy fried dough dusted with cinnamon sugar, served with a side of rich chocolate dipping sauce.', 
-5.99, '/images/churros.png', 400, 6, 60, 18, 'DESSERT'),
+5.99, '/images/churros.png', 400, 6, 60, 18, 'DESSERT', 4.00),
 
 ('Flan', 'A silky caramel custard topped with a luscious caramel sauce.', 
-4.99, '/images/flan.png', 350, 8, 40, 15, 'DESSERT'),
+4.99, '/images/flan.png', 350, 8, 40, 15, 'DESSERT', 1.20),
 
 ('Tres Leches Cake', 'Moist sponge cake soaked in three types of milk and topped with whipped cream.', 
-6.99, '/images/tres-leches-cake.png', 500, 10, 70, 20, 'DESSERT'),
+6.99, '/images/tres-leches-cake.png', 500, 10, 70, 20, 'DESSERT', 4.50),
 
 ('Sopapillas', 'Light and airy fried pastry drizzled with honey and a dusting of powdered sugar.', 
-5.49, '/images/sopapillas.png', 420, 5, 50, 20, 'DESSERT');
+5.49, '/images/sopapillas.png', 420, 5, 50, 20, 'DESSERT', 3.90);
 
 -- Insert allergy relationships
 INSERT INTO allergen (baseitem_id, allergy) VALUES
@@ -226,3 +227,42 @@ INSERT INTO dietary (baseitem_id, dietary) VALUES
 
 INSERT INTO app_user (firstname, lastname, username, password, role) VALUES
 ('John', 'Smith', 'admin@gmail.com', '$2a$10$aXEBY6zOQPj/8SXQyHlTQOkqH3s/hrp9xLTFB38G0kaR2hI/FGY5.', 'ADMIN');
+
+-- Insert customer relationships
+INSERT INTO customer (id, table_id, name) VALUES
+(1, 5, 'Ahad'),
+(2, 3, 'Alex'),
+(3, 2, 'Jim'),
+(4, 1, 'Jack'),
+(5, 6, 'Jamie'),
+(6, 4, 'Hamza');
+
+-- Insert order relationships
+INSERT INTO orders (user_id, table_id, order_timestamp, order_status) VALUES
+(1, 5, 1743680973, 'AWAITING_CONFIRMATION'),
+(2, 3, 1743680950, 'PREPARING'),
+(3, 2, 1743680920, 'READY'),
+(4, 1, 1743680900, 'SERVED'),
+(5, 6, 1743680860, 'CANCELLED'),
+(6, 4, 1743680833, 'CONFIRMED'),
+(1, 5, 1743680801, 'PREPARING'),
+(2, 3, 1743680673, 'AWAITING_CONFIRMATION'),
+(3, 2, 1743680573, 'SERVED'),
+(4, 1, 1743680424, 'CANCELLED'),
+(5, 6, 1743680377, 'CONFIRMED'),
+(6, 4, 1743680115, 'PREPARING');
+
+-- Insert ordered items relationships
+INSERT INTO order_items (order_id, item_id, quantity) VALUES
+(1, 1, 2), (1, 6, 1), (1, 10, 2),
+(2, 2, 1), (2, 7, 2),
+(3, 3, 1), (3, 8, 1), (3, 11, 2),
+(4, 4, 2), (4, 9, 1),
+(5, 5, 1), (5, 10, 2), (5, 12, 1),
+(6, 6, 2), (6, 11, 1),
+(7, 7, 3), (7, 13, 1),
+(8, 8, 1), (8, 14, 2), (8, 15, 1),
+(9, 9, 1), (9, 16, 1),
+(10, 10, 2), (10, 3, 1), (10, 7, 1),
+(11, 11, 1), (11, 12, 2),
+(12, 12, 1), (12, 14, 1), (12, 15, 2);

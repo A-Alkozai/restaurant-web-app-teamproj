@@ -71,6 +71,8 @@ public class SecurityConfig {
         .permitAll()
         // Payment endpoints - allow authenticated users
         .requestMatchers("/api/payment/**").authenticated()
+        // Order endpoints - allow authenticated users
+        .requestMatchers("/api/order/**").authenticated()
         // Admin endpoints
         .requestMatchers("/api/auth/admin/**", "/api/admin/**").hasRole("ADMIN")
         // Staff endpoints

@@ -25,3 +25,7 @@ Name:         ChatGPT
 Provider:     OpenAI
 URL:          https://chatgpt.com
 Description:  ChatGPT was used to generate images of menu items for the menu page.
+
+Icons:
+  bin.png
+    <a href="https://www.flaticon.com/free-icons/trash" title="trash icons">Trash icons created by Freepik - Flaticon</a>

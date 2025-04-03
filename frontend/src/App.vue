@@ -6,9 +6,11 @@ import "@/assets/base.css";
 
 const router = useRouter();
 const isLoggedIn = ref(false);
+const userRole = ref(null);
 
 const checkAuthStatus = () => {
   isLoggedIn.value = !!localStorage.getItem("accessToken");
+  userRole.value = localStorage.getItem("userRole");
 };
 
 const logout = () => {
@@ -16,6 +18,7 @@ const logout = () => {
   localStorage.removeItem("refreshToken");
   localStorage.removeItem("userRole");
   isLoggedIn.value = false;
+  userRole.value = null;
   router.push("/");
 };
 
@@ -41,8 +44,9 @@ watch(
         <RouterLink to="/menu" class="nav-link">Menu</RouterLink>
         <RouterLink to="/cart" class="nav-link">Cart</RouterLink>
         <template v-if="isLoggedIn">
-          <RouterLink to="/admin-menu" class="nav-link">Admin Menu</RouterLink>
           <RouterLink to="/table-management" class="nav-link">Tables</RouterLink>
+          <RouterLink v-if="userRole === 'CUSTOMER'" to="/my-orders" class="nav-link">My Orders</RouterLink>
+          <RouterLink v-if="userRole === 'ADMIN'" to="/staff-page" class="nav-link">Staff Page</RouterLink>
           <button @click="logout" class="nav-link logout-btn">Logout</button>
         </template>
         <template v-else>
@@ -75,6 +79,7 @@ watch(
   margin-bottom: 2rem;
   position: sticky;
   top: 0;
+  z-index: 3;
 }
 
 .logo {
@@ -95,6 +100,11 @@ watch(
   border-radius: var(--border-radius);
 }
 
+.nav-link:hover {
+  background-color: var(--secondary);
+  color: black;
+}
+
 .nav-link.router-link-active {
   background-color: var(--secondary);
   color: white;
@@ -102,6 +112,9 @@ watch(
 
 .logout-btn {
   background: none;
+  background-color: rgb(239, 14, 14);
+  box-shadow: 2px 2px 2px black;
+  color: black;
   border: none;
   cursor: pointer;
   font-size: inherit;
@@ -109,8 +122,7 @@ watch(
 }
 
 .logout-btn:hover {
-  background-color: var(--secondary);
-  color: white;
+  background-color: rgb(194, 15, 15);
 }
 
 .main-content {
