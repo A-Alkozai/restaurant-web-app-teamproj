@@ -3,8 +3,9 @@ import { ref, onMounted } from "vue";
 import axios from "@/utils/axios";
 
 const orders = ref([]);
-const orderTimes = ref([])
+const menu = ref([])
 let orderId = "";
+let selectedItemId = "";
 
 function notifyWaiters() {
   if (!isNaN(orderId)) {
@@ -17,7 +18,7 @@ function notifyWaiters() {
 
 function setStatusClass(status) {
   return {
-    "status--none": status === "AWAITING_CONFIRMATION",
+    "status--none": status === "AWAITING_CONFIRMATION" || status === "EDITING",
     "status--confirmed": status === "CONFIRMED",
     "status--preparing": status === "PREPARING",
     "status--ready": status === "READY",
@@ -25,6 +26,101 @@ function setStatusClass(status) {
     "status--completed": status === "COMPLETED",
     "status--cancelled": status === "CANCELLED",
   };
+}
+
+const convertEpochTime = (epochTime) => {
+  return new Date(epochTime).toLocaleString();
+}
+
+const adjustSelectWidth = async (event) => {
+  const select = event.target;
+  const tempSpan = document.createElement("span");
+  
+  tempSpan.style.visibility = "hidden";
+  tempSpan.style.position = "absolute";
+  tempSpan.style.whiteSpace = "nowrap";
+  tempSpan.innerText = select.options[select.selectedIndex].text;
+
+  document.body.appendChild(tempSpan);
+  select.style.width = tempSpan.offsetWidth + 35 + "px";
+  document.body.removeChild(tempSpan);
+};
+
+const getItemName = (itemId) => {
+  const item = menu.value.find(item => item.id == itemId);
+  return item ? item.name : "Item Name Not Found";
+}
+
+const editOrder = (order) => {
+  order.orderStatus = 'EDITING';
+  adjustSelectWidth();
+}
+
+const deleteItem = async (order, itemId) => {
+  if (confirm("Are you sure you want to remove the item?")) {
+    delete order.orderItems[itemId]
+  }
+}
+
+const addItem = async (order, selectedItemId) => {
+  if (selectedItemId == '') {
+    alert("Please select an item!")
+  } 
+  else if (selectedItemId in order.orderItems) {
+    alert("Item already added to order!")
+  }
+  else {
+    order.orderItems[selectedItemId] = 1;
+  }
+}
+
+const updateItemQuantity = async (order, itemId, itemQuantity, increase=true) => {
+  let newQuantity = null;
+  if (increase) {
+    newQuantity = itemQuantity + 1;
+  } else {
+    newQuantity = itemQuantity - 1;
+  }
+  if (newQuantity <= 0) {
+    deleteItem(order, itemId);
+  } else {
+    order.orderItems[itemId] = newQuantity;
+  }
+}
+
+const updateItem = async (order) => {
+  try {
+    let requestBody = {
+      id: order.id,
+      userId: order.userId,
+      tableId: order.tableId,
+      orderStatus: "CONFIRMED",
+      orderTimestamp: order.orderTimestamp,
+      orderItems: order.orderItems,
+    };
+    await axios.put(`order/updateOrder/${order.id}`, requestBody);
+  } catch (error) {
+    console.error("Error updating order item:", error);
+    alert("Error updating order item!");
+  }
+}
+
+const confirmEdit = async (order) => {
+  if (confirm("Are you sure you want to save your changes?")) {
+    updateItem(order);
+    order.orderStatus = 'CONFIRMED';
+  }
+}
+
+const cancelEdit = async (order) => {
+  try {
+    const response = await axios.get(`/order/getOrder/${order.id}`);
+    Object.assign(order, response.data);
+    order.orderStatus = 'CANCELLED'
+  } catch (error) {
+    console.error("Error fetching order to cancel edit:", error);
+    alert("Error fetching order to cancel!");
+  }
 }
 
 const fetchOrders = async () => {
@@ -37,16 +133,28 @@ const fetchOrders = async () => {
   }
 };
 
-const convertEpochTime = (epochTime) => {
-  return new Date(epochTime).toLocaleString();
+const fetchMenu = async () => {
+  try {
+    const response = await axios.get(`/menu/getMenu`);
+    menu.value = response.data;
+  } catch (error) {
+    console.error("Error fetching menu items:", error);
+    alert("Error fetching menu items!");
+  }
 }
 
-const updateStatus = async (order, status) => {
-  if (confirm("Are you sure you want to update the status?") == true) {
+const updateStatus = async (order, status, verify=true) => {
+  let accept = false;
+  if (verify && confirm("Are you sure you want to update the status?")) {
+    accept = true;
+  }
+  if (accept || !verify) {
     order.orderStatus = status;
     try {
       await axios.put(`order/updateStatus/${order.id}`, { status: order.orderStatus });
-      alert("Order status updated successfully.");
+      if (verify) {
+        alert("Order status updated successfully.");
+      }
     } catch (error) {
       console.error("Error updating order status:", error);
       alert("Error updating order!");
@@ -56,6 +164,7 @@ const updateStatus = async (order, status) => {
 
 onMounted(() => {
   fetchOrders();
+  fetchMenu();
 });
 </script>
 
@@ -116,24 +225,82 @@ onMounted(() => {
 
     <!-- Orders List -->
     <div class="orders">
-      <h2>Orders</h2>
+      <h1 class="orders__title">Orders</h1>
+
       <div class="orders__list">
         <div
           class="orders__element"
           v-for="order in orders"
-          :key="order.id"
+          v-show="order.orderStatus != 'SERVED'"
           :class="setStatusClass(order.orderStatus)"
+          :key="order.id"
         >
-          <p><strong>Order ID:</strong> {{ order.id }}</p>
-          <p><strong>Table: </strong> {{ order.tableId }}</p>
-          <p><strong>Status:</strong> {{ order.orderStatus }}</p>
+          <div 
+          class="orders__header"
+          :class="setStatusClass(order.orderStatus)"
+          >
+            <p><strong>Order ID:</strong> {{ order.id }}</p>
+            <p><strong>Table: </strong> {{ order.tableId }}</p>
+          </div>
+          <p
+            class="border__bottom"
+            :class="setStatusClass(order.orderStatus)">
+            <strong>Status:</strong> 
+            {{ order.orderStatus }}
+          </p>
+          <div 
+            class="orders__main"
+            v-if="order.orderStatus != 'SERVED'"
+          >
+            <div class="orders__item"
+              v-for="(itemQuantity, itemId) in order.orderItems">
+              <strong> x{{ itemQuantity }} </strong> 
+              <strong> {{getItemName(itemId)}} </strong>
+              <!-- Buttons for Editing Orders -->
+              <button
+                class="item__button--quantity item__button"
+                v-if="order.orderStatus == 'EDITING'"
+                @click="updateItemQuantity(order, itemId, itemQuantity)"
+              >+
+              </button>
+              <button
+                class="item__button--quantity item__button"
+                v-if="order.orderStatus == 'EDITING'"
+                @click="updateItemQuantity(order, itemId, itemQuantity, false)"
+              >-
+              </button>
+              <button
+                class="item__button--del item__button"
+                v-if="order.orderStatus == 'EDITING'"
+                @click="deleteItem(order, itemId)"
+              ><img class="item__icon" src="/public/images/bin.png">
+              </button>
+            </div>
+            <div class="item__addItem" v-if="order.orderStatus == 'EDITING'">
+              <select 
+                v-model="selectedItemId" 
+                class="item__list--addItem" 
+                @change="adjustSelectWidth"
+              >
+                <option value="">Select</option>
+                <option v-for="item in menu" :value="item.id">{{ item.name }}</option>
+              </select>
+              <button 
+                class="item__button--addItem item__button"
+                @click="addItem(order, selectedItemId)"
+              >Add Item
+              </button>
+            </div>
+          </div>
           <p><strong>Order Time:</strong> 
             {{ convertEpochTime(order.orderTimestamp) }} 
           </p>
-          <!-- Buttons for Orders -->
+          <!-- Buttons for Order Status -->
           <div class="orders__footer">
             <button 
-              v-if="order.orderStatus == 'AWAITING_CONFIRMATION'" 
+              v-if="
+                order.orderStatus == 'AWAITING_CONFIRMATION' || 
+                order.orderStatus == 'CANCELLED'" 
               @click="updateStatus(order, 'CONFIRMED')" 
               class="orders__button"
             >Confirm
@@ -157,16 +324,36 @@ onMounted(() => {
             >Served
             </button>
             <button 
-              v-if="order.orderStatus != 'CANCELLED' 
-              && order.orderStatus != 'SERVED'"
+              v-if="
+              order.orderStatus != 'CANCELLED' &&
+              order.orderStatus != 'SERVED' &&
+              order.orderStatus != 'EDITING'"
               @click="updateStatus(order, 'CANCELLED')" 
               class="orders__button"
             >Cancel
             </button>
             <button 
               v-if="order.orderStatus == 'CANCELLED'"
+              @click="editOrder(order)"
               class="orders__button"
             >Edit
+            </button>
+            <button 
+              v-if="order.orderStatus == 'CANCELLED'"
+              class="orders__button"
+            >Remove
+            </button>
+            <button 
+              v-if="order.orderStatus == 'EDITING'"
+              @click="confirmEdit(order)"
+              class="orders__button"
+            >Confirm 
+            </button>
+            <button 
+              v-if="order.orderStatus == 'EDITING'"
+              @click="cancelEdit(order)" 
+              class="orders__button"
+            >Cancel
             </button>
           </div>
         </div>
@@ -279,14 +466,19 @@ onMounted(() => {
 
 .orders {
   margin-top: 20px;
-  background-color: rgb(238, 238, 238);
+  background-color: rgb(255, 255, 255);
   border-radius: 20px;
   border: 2px solid black;
 }
 
+.orders__title {
+  margin-top: 10px;
+  color: rgb(0, 0, 0);
+}
+
 .orders__list {
   margin-top: 15px;
-  padding: 20px;
+  padding: 1rem;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
@@ -299,6 +491,28 @@ onMounted(() => {
   padding-bottom: 10px;
   width: 350px;
   color: black;
+  max-height: fit-content;
+}
+
+.orders__header {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  border-bottom: 2px solid black;
+}
+
+.orders__main {
+  background-color: rgb(255, 255, 255);
+  border-bottom: 2px solid black;
+  padding: 0.5rem;
+}
+
+.orders__item {
+  display: flex;
+  flex-direction: row;
+  column-gap: 0.5rem;
+  margin-block: 0.3rem;
+  margin-left: 1rem;
 }
 
 .orders__footer {
@@ -314,9 +528,60 @@ onMounted(() => {
   border: 1.5px solid rgb(0, 0, 0);
   border-radius: 5px;
   cursor: pointer;
+  background-color: var(--secondary);
+  font-weight: 500;
 }
 
-.orders__button:hover {
-  background-color: rgb(154, 152, 152);
+.orders__button:hover, 
+.item__button--addItem:hover, 
+.item__button--quantity:hover {
+  background-color: #3aa076;
+}
+
+.item__button {
+  font-size: 1rem;
+  border: 1.5px solid rgb(0, 0, 0);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.item__button--del {
+  background-color: red;
+  padding: 1px;
+}
+
+.item__button--del:hover {
+  background-color: rgb(220, 0, 0);
+}
+
+.item__button--quantity {
+  width: 1.5rem;
+  background-color: var(--secondary);
+}
+
+.item__addItem {
+  margin-block: 1rem;
+  font-size: 1.2rem;
+  column-gap: 0.4rem;
+
+  select {
+    font-size: 1rem;
+    border: 1px solid rgb(0, 0, 0, 0.4);
+  }
+}
+
+.item__button--addItem {
+  width: max-content;
+  padding: 0.2rem;
+  background-color: var(--secondary);
+}
+
+.item__list--addItem {
+  background-color: rgb(213, 213, 213);
+  width: 100px;
+}
+
+.item__icon {
+  width: 1rem;
 }
 </style>

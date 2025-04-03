@@ -14,6 +14,11 @@ local.properties
 .loadpath
 .recommenders
 
+# macOS specific ignores
+.DS_Store
+frontend/public/.DS_Store
+frontend/src/.DS_Store
+
 # External tool builders
 .externalToolBuilders/
 
