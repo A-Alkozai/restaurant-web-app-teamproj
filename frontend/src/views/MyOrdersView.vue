@@ -7,13 +7,12 @@ const menuItems = ref({});
 const loading = ref(true);
 const error = ref(null);
 
-const formatDate = (dateString) => {
-  const date = new Date(dateString);
-  return date.toLocaleString();
+const convertEpochTime = (epochTime) => {
+  return new Date(epochTime * 1000).toLocaleString();
 };
 
-const getTimeSince = (dateString) => {
-  const orderDate = new Date(dateString);
+const getTimeSince = (epochTime) => {
+  const orderDate = new Date(epochTime * 1000);
   const now = new Date();
   const diffMs = now - orderDate;
   
@@ -101,7 +100,7 @@ onMounted(async () => {
         </div>
         
         <div class="order-details">
-          <p class="order-date">Placed on: {{ formatDate(order.orderTimestamp) }}</p>
+          <p class="order-date">Placed on: {{ convertEpochTime(order.orderTimestamp) }}</p>
           <p class="order-status" :class="order.orderStatus.toLowerCase()">
             Status: {{ order.orderStatus }}
           </p>
