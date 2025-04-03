@@ -58,7 +58,7 @@ import OrderHistory from "../components/OrderHistory.vue";
     <div class="sections__header">
       <h3 class="sections__title" @click="section = 'order'">Orders</h3>
       <h3 class="sections__title" @click="section = 'orderHistory'">Order History</h3>
-      <h3 class="sections__title" @click="section = 'menu'">Menu</h3>
+      <h3 class="sections__title" @click="section = 'adminMenuView'">Menu</h3>
     </div>
 
     <div class="sections__orders section" v-if="section == 'order'">

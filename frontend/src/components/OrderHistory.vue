@@ -52,30 +52,12 @@ onMounted(() => {
       <ul class="key__list">
         <div>
           <div class="key__element">
-            <div class="key__icon status--none"></div>
-            <li class="key__name">N/A</li>
-          </div>
-          <div class="key__element">
-            <div class="key__icon status--confirmed"></div>
-            <li class="key__name">Confirmed</li>
-          </div>
-          <div class="key__element">
-            <div class="key__icon status--preparing"></div>
-            <li class="key__name">Preparing</li>
-          </div>
-        </div>
-        <div>
-          <div class="key__element">
-            <div class="key__icon status--ready"></div>
-            <li class="key__name">Ready</li>
-          </div>
-          <div class="key__element">
             <div class="key__icon status--served"></div>
             <li class="key__name">Served</li>
           </div>
           <div class="key__element">
             <div class="key__icon status--cancelled"></div>
-            <li class="key__name">Cancelled</li>
+            <li class="key__name">Removed</li>
           </div>
         </div>
       </ul>

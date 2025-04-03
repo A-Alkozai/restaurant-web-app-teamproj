@@ -35,7 +35,7 @@ const adjustSelectWidth = async (event) => {
   tempSpan.innerText = select.options[select.selectedIndex].text;
 
   document.body.appendChild(tempSpan);
-  select.style.width = tempSpan.offsetWidth + 35 + "px";
+  select.style.width = tempSpan.offsetWidth + 45 + "px";
   document.body.removeChild(tempSpan);
 };
 
@@ -474,9 +474,10 @@ onMounted(() => {
   margin-block: 1rem;
   font-size: 1.2rem;
   column-gap: 0.4rem;
+  text-align: center;
 
   select {
-    font-size: 1rem;
+    font-size: 1.1rem;
     border: 1px solid rgb(0, 0, 0, 0.4);
   }
 }
