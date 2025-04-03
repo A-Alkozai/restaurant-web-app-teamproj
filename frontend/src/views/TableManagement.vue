@@ -1,16 +1,36 @@
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import axios from "@/utils/axios";
 
-const tables = ref([
-        { id: 1, number: "A1", seats: 4, occupied: true, staff: "John Doe", paymentStatus: "Paid"},
-        { id: 2, number: "A2", seats: 2, occupied: false, staff: "Jane Smith", paymentStatus: "Pending"},
-        { id: 3, number: "B1", seats: 6, occupied: true, staff: "Emily Johnson", paymentStatus: "Unpaid"},
-    ]);
 
+const tables = ref([]);
 const staffList = ref(["Unassigned", "John Doe", "Jane Smith", "Emily Johnson", "Michael Brown", "Sarah Wilsom"]);
 const isLoading = ref(false);
 const error = ref(null);
+
+const fetchTables = async () => {
+    try{
+        isLoading.value = true;
+        error.value = null;
+
+        const response = await axios.get ("/table/getTables");
+
+        tables.value = response.data.map(table => ({
+            id: table.id,
+            number: 'Table ${table.id}',
+            seats: table.seats,
+            occupied: table.isOccupied,
+            staff: "Unassigned",
+            paymentStatus: "Pending",
+            orderIdsText: "Not fetched"
+        }));
+    }catch (err) {
+        console.error ("Error fetching tables:", err);
+        error.value = "Failed to load table data";
+    } finally{
+        isLoading.value = false;
+    }
+}
 
 const showOrders = async (table) => {
     try {
@@ -35,9 +55,17 @@ const showOrders = async (table) => {
     }
 };
 
-const toggleOccupancy = (table) => {
-    table.occupied = !table.occupied;
+const toggleOccupancy = async (table) => {
+    try {
+        await axios.post ('/updateTableOccupancy/${table.id}', { isOccupied: !table.isOccupied});
+        table.isOccupied = !table.isOccupied;
+    } catch(err) {
+        console.error("Error updating occupancy:", err);
+        error.value = "Failed to update table occupancy";
+    }
 };
+
+onMounted(fetchTables);
 </script>
 
 <template>
@@ -107,7 +135,7 @@ const toggleOccupancy = (table) => {
                         <td class="border p-4 flex justify-center space-x-2">
                             <button
                                 class="px-4 py-2 rounded text-white font-semibold transition hover:opacity-80"
-                                :class="table.occupied ? 'bg-red-600' : 'bg-green-600'"
+                                :class="table.isOccupied ? 'bg-red-600' : 'bg-green-600'"
                                 @click="toggleOccupancy(table)"
                             >
                             {{ table.occupied ? "Free" : "Occupy" }}

@@ -1,7 +1,6 @@
 package uk.ac.rhul.teamproject.config;
 
 import static org.springframework.security.config.Customizer.withDefaults;
-
 import java.util.Arrays;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -75,6 +74,8 @@ public class SecurityConfig {
         .requestMatchers("/api/auth/admin/**", "/api/admin/**").hasRole("ADMIN")
         // Staff endpoints
         .requestMatchers("/api/staff/**", "api/menu/**").hasAnyRole("STAFF", "ADMIN")
+        //Table endpoints
+        .requestMatchers("/api/getTables").hasAnyRole("STAFF", "ADMIN")
         // Customer endpoints - including profile
         .requestMatchers("/api/customer/**").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
         .requestMatchers("/api/alerts/customer").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
