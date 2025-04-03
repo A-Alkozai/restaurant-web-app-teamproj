@@ -7,7 +7,7 @@
             </div>
             <div class="review__content">
                 <div class="review__header">
-                    <h2 class="review__name">Mr. Bean</h2>
+                    <h2 class="review__name">Mr Bean</h2>
                     <div class="review__stars">
                         <img class="review__star" src="/public/images/star.png">
                         <img class="review__star" src="/public/images/star.png">
