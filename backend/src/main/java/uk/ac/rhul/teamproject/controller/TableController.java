@@ -14,8 +14,8 @@ import uk.ac.rhul.teamproject.model.Table;
  * This class provides an endpoint to retrieve a list of tables with their details such as ID,
  * number of seats, assigned order ID, and occupancy status.
  * </p>
- * 
- * @author Alexandru Simpetru
+ *
+ * @author Alexandru Simpetru, Jim Marris
  */
 @RestController
 @RequestMapping("/api")
@@ -26,12 +26,9 @@ public class TableController {
    *
    * @return a {@code ResponseEntity} containing a list of {@link Table} objects.
    */
-    @GetMapping("/getTables")
-    public ResponseEntity<List<Table>> getTables() {
-      return ResponseEntity.ok(
-          Arrays.asList(
-              new Table(1, 4, 101, true),
-              new Table(2, 2, 0, false),
-              new Table(3, 6, 102, true)));
-    }
+  @GetMapping("/getTables")
+  public ResponseEntity<List<Table>> getTables() {
+    return ResponseEntity.ok(Arrays.asList(new Table(1, 4, 101, true), new Table(2, 2, 0, false),
+        new Table(3, 6, 102, true)));
+  }
 }

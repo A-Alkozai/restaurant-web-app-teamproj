@@ -1,8 +1,12 @@
 package uk.ac.rhul.teamproject.controller;
 
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,8 +16,6 @@ import uk.ac.rhul.teamproject.data.WaiterAlertRequest;
 import uk.ac.rhul.teamproject.model.Alert;
 import uk.ac.rhul.teamproject.model.AlertSource;
 import uk.ac.rhul.teamproject.service.AlertService;
-
-import java.util.List;
 
 /**
  * Alert Controller implementing alert-related endpoints.
@@ -62,6 +64,27 @@ public class AlertController {
   @GetMapping("/getAlerts")
   public ResponseEntity<List<Alert>> getAllAlerts() {
     return ResponseEntity.ok(alertService.getAllAlerts());
+  }
+
+  /**
+   * Deletes an alert from the system.
+   *
+   * @param id the ID of the alert to delete
+   * @return a {@link ResponseEntity} with status OK if successful
+   */
+  @DeleteMapping("/delete/{id}")
+  public ResponseEntity<?> deleteAlert(@PathVariable Integer id) {
+    try {
+      boolean deleted = alertService.deleteAlert(id);
+      if (deleted) {
+        return ResponseEntity.ok().build();
+      } else {
+        return ResponseEntity.notFound().build();
+      }
+    } catch (Exception e) {
+      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+          .body("Failed to delete alert: " + e.getMessage());
+    }
   }
 }
 

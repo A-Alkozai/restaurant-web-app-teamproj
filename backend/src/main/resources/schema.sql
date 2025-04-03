@@ -112,7 +112,7 @@ CREATE TABLE order_items (
 );
 
 CREATE TABLE alerts (
-    id UUID PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     table_number INT NOT NULL,
     status VARCHAR(20) NOT NULL,
     source VARCHAR(20) NOT NULL,
