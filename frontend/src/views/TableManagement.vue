@@ -1,9 +1,19 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 import axios from "@/utils/axios";
+import AlertTableButton from '@/components/AlertTableButton.vue';
 
+const tableNumber = ref('');
+const showTableInput = ref(true);
+
+const handleTableNumberSubmit = () => {
+  if (tableNumber.value) {
+    showTableInput.value = false;
+  }
+};
 
 const tables = ref([]);
+const alerts = ref([]);
 const staffList = ref(["Unassigned", "John Doe", "Jane Smith", "Emily Johnson", "Michael Brown", "Sarah Wilsom"]);
 const isLoading = ref(false);
 const error = ref(null);
@@ -13,15 +23,12 @@ const fetchTables = async () => {
         isLoading.value = true;
         error.value = null;
 
-        const response = await axios.get ("/table/getTables");
+        const response = await axios.get ("/api/getTables");
 
         tables.value = response.data.map(table => ({
             id: table.id,
-            number: 'Table ${table.id}',
             seats: table.seats,
             occupied: table.isOccupied,
-            staff: "Unassigned",
-            paymentStatus: "Pending",
             orderIdsText: "Not fetched"
         }));
     }catch (err) {
@@ -57,7 +64,7 @@ const showOrders = async (table) => {
 
 const toggleOccupancy = async (table) => {
     try {
-        await axios.post ('/updateTableOccupancy/${table.id}', { isOccupied: !table.isOccupied});
+        await axios.post(`/updateTableOccupancy/${table.id}`, { isOccupied: !table.isOccupied });
         table.isOccupied = !table.isOccupied;
     } catch(err) {
         console.error("Error updating occupancy:", err);
@@ -65,60 +72,56 @@ const toggleOccupancy = async (table) => {
     }
 };
 
+const fetchAlerts = async () => {
+    try{
+        const response = await axios.get('api/alerts/getAlerts');
+        alerts.value = response.data;
+    } catch (err){
+        error.value = "Failed to fetch alerts.";
+    } finally{
+        isLoading.value = false;
+    }
+};
+
 onMounted(fetchTables);
+
+let intervalId;
+onMounted(() => {
+    fetchAlerts();
+    intervalId = setInterval(fetchAlerts, 5000); //Auto-refresh alerts every 5 seconds
+});
+
+onUnmounted (() =>{
+    clearInterval(intervalId); //Cleanup for when component is unmounted
+})
 </script>
 
 <template>
     <div class="p-6">
         <h1 class="text-2xl font-bold mb-6 text-gray-800 text-center">Table Management</h1>
-        
-        <!-- Error alert if fetch fails -->
-        <div v-if="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-            {{ error }}
-        </div>
-        
         <div class="overflow-x-auto bg-white shadow-md rounded-lg">
             <table class="w-full border-collapse">
                 <thead class="bg-green-600 text-white text-lg">
                     <tr>
-                        <th class="border p-4">Table Number</th>
-                        <th class="border p-4">Seats</th>
-                        <th class="border p-4">Status</th>
-                        <th class="border p-4">Assigned Staff</th>
-                        <th class="border p-4">Payment Status</th>
-                        <th class="border p-4">Order IDs</th>
-                        <th class="border p-4 text-center">Actions</th>
+                        <th class="border p-4">Table ID</th>
+                    <th class="border p-4">Seats</th>
+                    <th class="border p-4">User ID</th>
+                    <th class="border p-4">Occupied</th>
+                    <th class="border p-4">Order IDs</th>
+                    <th class="border p-4 text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="text-gray-700">
                     <tr v-for="table in tables" :key="table.id" class="hover:bg-gray-100 transition">
-                        <td class="border p-4 text-center">{{ table.number }}</td>
+                        <td class="border p-4 text-center">{{ table.id }}</td>
                         <td class="border p-4 text-center">{{ table.seats }}</td>
+                        <td class="border p-4 text-center">{{ table.userId || 'N/A' }}</td>
                         <td class="border p-4 text-center">
                             <span 
                                 class="px-3 py-1 rounded text-white text-sm font-semibold"
                                 :class="table.occupied ? 'bg-red-500' : 'bg-green-500'"
                             >
                             {{ table.occupied ? "Occupied" : "Available" }}
-                            </span>
-                        </td>
-                        <td class="border p-4 text-center">
-                            <select v-model="table.staff" class="border rounded px-3 py-1 text-gray-800 bg-gray-100">
-                                <option v-for="staff in staffList" :key="staff" :value="staff">
-                                    {{ staff }}
-                                </option>
-                            </select>
-                        </td>
-                        <td class="border p-4 text-center">
-                            <span
-                                class="px-3 py-1 rounded text-white text-sm font-semibold"
-                                :class="{
-                                    'bg-green-500': table.paymentStatus === 'Paid',
-                                    'bg-yellow-500': table.paymentStatus === 'Pending',
-                                    'bg-red-500' : table.paymentStatus === 'Unpaid'
-                                }"
-                            >
-                            {{ table.paymentStatus }}
                             </span>
                         </td>
                         <td class="border p-4 text-center">
@@ -155,14 +158,77 @@ onMounted(fetchTables);
             </table>
         </div>
     </div>
+    <div>
+        <h2> Alerts </h2>
+        <div v-if="isLoading">Loading alerts...</div>
+        <div v-else-if="error"> {{ error }}</div>
+        <ul v-else>
+            <li v-for="(alert,index) in alerts" :key="index">
+                <strong> Table {{ alert.tableNumber }}</strong>: {{ alert.description }} 
+            </li>
+        </ul>
+    </div>
+
+    <h2 class="text-2xl font-semibold mb-4 text-gray-600 text-center">Add alert</h2>
+        <div class="waiter-section">
+            <div v-if="showTableInput" class="table-input-container">
+                <input 
+                    type="number" 
+                    v-model="tableNumber" 
+                    placeholder="Enter Table Number"
+                    min="1"
+                    class="table-input"
+                />
+                <button 
+                @click="handleTableNumberSubmit"
+                :disabled="!tableNumber"
+                class="btn btn-primary"
+                >
+                Confirm Table
+                </button>
+            </div>
+            <div v-else>
+                <p class="table-display">Table {{ tableNumber }}</p>
+                <!-- Use the new AlertTableButton component here -->
+                <AlertTableButton :tableNumber="parseInt(tableNumber)" />
+            </div>
+        </div>
+        <!-- Error alert if fetch fails -->
+        <div v-if="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+            {{ error }}
+        </div>
+        
 </template>
 
 <style scoped>
-/* Styling adjustments */
 table {
-  min-width: 800px;
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: auto !important;
+  word-wrap: break-word;
+}
+td{
+    padding: 24px;
+    text-align:center;
+    border-bottom: 1px solid rgb(224,242,237);
+}
+.header-item {
+    padding: 30px 20px;
+    font-size: 12px;
+    background-color: rgb(224,242,237);
+    text-transform: uppercase;
+}
+.table-rows:nth-child(odd){
+    background-color: rgb(250,250,250);
+}
+.table-rows:nth-child(n):hover{
+    background-color: rgb(244,246,245)
 }
 th {
   text-transform: uppercase;
 }
+p {
+  text-align: center;
+}
 </style>
+
