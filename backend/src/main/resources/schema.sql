@@ -62,13 +62,13 @@ CREATE TABLE dietary(
   CHECK (dietary IN ('HALAL', 'VEGAN', 'VEGETARIAN', 'GLUTENFREE'))
 );
 
--- CREATE TABLE customer (
---     id INT PRIMARY KEY,
---     table_id INT,
---     name VARCHAR(100) NOT NULL,
---     email VARCHAR(100),
---     phone VARCHAR(20)
--- );
+CREATE TABLE customer (
+    id INT PRIMARY KEY,
+    table_id INT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100),
+    phone VARCHAR(20)
+);
 
 CREATE TABLE user_allergies (
     user_id INT,
@@ -98,7 +98,7 @@ CREATE TABLE orders (
   user_id INT NOT NULL,
   table_id INT NOT NULL,
   order_timestamp BIGINT NOT NULL,
-  order_status VARCHAR(20) CHECK (order_status IN ('DRAFT', 'CONFIRMED', 'PREPARING', 'READY', 'SERVED', 'COMPLETED', 'CANCELLED'))
+  order_status VARCHAR(21) DEFAULT 'AWAITING_CONFIRMATION' CHECK (order_status IN ('AWAITING_CONFIRMATION', 'CONFIRMED', 'PREPARING', 'READY', 'SERVED', 'CANCELLED', 'REMOVED'))
 );
 
 CREATE TABLE order_items (
@@ -216,3 +216,43 @@ INSERT INTO dietary (baseitem_id, dietary) VALUES
 
 INSERT INTO app_user (firstname, lastname, username, password, role) VALUES
 ('John', 'Smith', 'admin@gmail.com', '$2a$10$aXEBY6zOQPj/8SXQyHlTQOkqH3s/hrp9xLTFB38G0kaR2hI/FGY5.', 'ADMIN');
+
+
+-- Insert customer relationships
+INSERT INTO customer (id, table_id, name) VALUES
+(1, 5, 'Ahad'),
+(2, 3, 'Alex'),
+(3, 2, 'Jim'),
+(4, 1, 'Jack'),
+(5, 6, 'Jamie'),
+(6, 4, 'Hamza');
+
+-- Insert order relationships
+INSERT INTO orders (user_id, table_id, order_timestamp, order_status) VALUES
+(1, 5, 1743680973, 'AWAITING_CONFIRMATION'),
+(2, 3, 1743680950, 'PREPARING'),
+(3, 2, 1743680920, 'READY'),
+(4, 1, 1743680900, 'SERVED'),
+(5, 6, 1743680860, 'CANCELLED'),
+(6, 4, 1743680833, 'CONFIRMED'),
+(1, 5, 1743680801, 'PREPARING'),
+(2, 3, 1743680673, 'AWAITING_CONFIRMATION'),
+(3, 2, 1743680573, 'SERVED'),
+(4, 1, 1743680424, 'CANCELLED'),
+(5, 6, 1743680377, 'CONFIRMED'),
+(6, 4, 1743680115, 'PREPARING');
+
+-- Insert ordered items relationships
+INSERT INTO order_items (order_id, item_id, quantity) VALUES
+(1, 1, 2), (1, 6, 1), (1, 10, 2),
+(2, 2, 1), (2, 7, 2),
+(3, 3, 1), (3, 8, 1), (3, 11, 2),
+(4, 4, 2), (4, 9, 1),
+(5, 5, 1), (5, 10, 2), (5, 12, 1),
+(6, 6, 2), (6, 11, 1),
+(7, 7, 3), (7, 13, 1),
+(8, 8, 1), (8, 14, 2), (8, 15, 1),
+(9, 9, 1), (9, 16, 1),
+(10, 10, 2), (10, 3, 1), (10, 7, 1),
+(11, 11, 1), (11, 12, 2),
+(12, 12, 1), (12, 14, 1), (12, 15, 2);

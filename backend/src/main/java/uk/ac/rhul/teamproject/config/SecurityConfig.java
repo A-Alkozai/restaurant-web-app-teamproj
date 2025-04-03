@@ -74,7 +74,7 @@ public class SecurityConfig {
         // Admin endpoints
         .requestMatchers("/api/auth/admin/**", "/api/admin/**").hasRole("ADMIN")
         // Staff endpoints
-        .requestMatchers("/api/staff/**", "api/menu/**").hasAnyRole("STAFF", "ADMIN")
+        .requestMatchers("/api/staff/**", "api/menu/**", "api/order/**").hasAnyRole("STAFF", "ADMIN")
         // Customer endpoints - including profile
         .requestMatchers("/api/customer/**").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
         .requestMatchers("/api/alerts/customer").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
