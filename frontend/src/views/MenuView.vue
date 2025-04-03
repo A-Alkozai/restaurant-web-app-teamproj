@@ -1,26 +1,41 @@
 <script setup>
 import MenuList from '@/components/MenuList.vue';
+import CallWaiterButton from '@/components/CallWaiterButton.vue';
 import { ref } from 'vue';
 
-let isWaiterCalled = ref(false);
+const tableNumber = ref('');
+const showTableInput = ref(true);
 
-let callWaiter = () => {
-  isWaiterCalled.value = true;
-  setTimeout(() => {
-    isWaiterCalled.value = false;
-  }, 5000);
+const handleTableNumberSubmit = () => {
+  if (tableNumber.value) {
+    showTableInput.value = false;
+  }
 };
 </script>
 
 <template>
   <div class="menu-view">
     <div class="waiter-section">
-      <button @click="callWaiter" class="btn btn-waiter">
-       Call Waiter
-      </button>
-      <p v-if="isWaiterCalled" class="waiter-message">
-        Waiter is on the way!
-      </p>
+      <div v-if="showTableInput" class="table-input-container">
+        <input 
+          type="number" 
+          v-model="tableNumber" 
+          placeholder="Enter Table Number"
+          min="1"
+          class="table-input"
+        />
+        <button 
+          @click="handleTableNumberSubmit"
+          :disabled="!tableNumber"
+          class="btn btn-primary"
+        >
+          Confirm Table
+        </button>
+      </div>
+      <div v-else>
+        <p class="table-display">Table {{ tableNumber }}</p>
+        <CallWaiterButton :tableNumber="parseInt(tableNumber)" />
+      </div>
     </div>
     <MenuList />
   </div>
@@ -36,19 +51,45 @@ let callWaiter = () => {
   margin-bottom: 2rem;
 }
 
-.btn-waiter {
+.table-input-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.table-input {
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  width: 200px;
+  font-size: 1rem;
+}
+
+.table-display {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: var(--secondary);
+}
+
+.btn {
   background-color: var(--accent);
   padding: 0.75rem 1.5rem;
   font-size: 1.1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
-.btn-waiter:hover {
+.btn:hover {
   background-color: #ff6b35;
 }
 
-.waiter-message {
-  margin-top: 0.5rem;
-  color: var(--secondary);
-  font-weight: 500;
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 </style>

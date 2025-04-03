@@ -214,3 +214,6 @@ INSERT INTO dietary (baseitem_id, dietary) VALUES
 (14, 'VEGETARIAN'),
 (15, 'VEGETARIAN'),
 (16, 'HALAL');
+
+INSERT INTO app_user (firstname, lastname, username, password, role) VALUES
+('John', 'Smith', 'admin@gmail.com', '$2a$10$aXEBY6zOQPj/8SXQyHlTQOkqH3s/hrp9xLTFB38G0kaR2hI/FGY5.', 'ADMIN');
