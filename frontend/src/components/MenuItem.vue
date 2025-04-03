@@ -18,8 +18,6 @@ const props = defineProps({
 });
 
 let showNutritionalInfo = ref(false);
-let showMessage = ref(false);
-let message = ref('');
 const router = useRouter();
 
 function addToCart() {
@@ -39,18 +37,10 @@ function addToCart() {
   }
 
   localStorage.setItem('cart', JSON.stringify(cart));
-
-  message.value = `${props.name} added to cart!`;
-  showMessage.value = true;
-  
-  setTimeout(() => {
-    showMessage.value = false;
-  }, 1000);
 }
 </script>
 
 <template>
-  <p v-if="showMessage" class="cart-message">{{ message }}</p>
   <div class="menu-card">
     <div class="card-image">
       <img :src="props.imageUrl" :alt="props.name" class="food-image">
@@ -98,7 +88,6 @@ function addToCart() {
       </div>
     </div>
   </div>
-  
 </template>
 
 <style scoped>
@@ -189,21 +178,6 @@ function addToCart() {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--primary);
-}
-
-.cart-message {
-  position: fixed;
-  inset: 0px;
-  height: 3rem;
-  width: fit-content;
-  margin: auto;
-  background-color: #4CAF50;
-  color: white;
-  padding: 10px 10px;
-  text-align: center;
-  border-radius: 5px;
-  z-index: 2;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
 }
 
 .slide-enter-active,

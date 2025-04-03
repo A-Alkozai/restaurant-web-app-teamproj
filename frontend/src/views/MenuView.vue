@@ -106,7 +106,6 @@ onMounted(() => {
   border-radius: 4px;
   width: 200px;
   font-size: 1rem;
-  border: 1px solid black;
 }
 
 .table-display {
