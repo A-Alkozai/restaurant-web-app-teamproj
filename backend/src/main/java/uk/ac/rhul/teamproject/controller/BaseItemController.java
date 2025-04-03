@@ -74,7 +74,7 @@ public class BaseItemController {
    * 
    * @return menu item just saved to database
    */
-  @PostMapping
+  @PostMapping("/addItem")
   public BaseItem addItem(@RequestBody BaseItem item) {
     return this.baseItemRepository.save(item);
   }
@@ -88,7 +88,7 @@ public class BaseItemController {
    * 
    * @return updated menu item
    */
-  @PutMapping("/{id}")
+  @PutMapping("/updateItem/{id}")
   public ResponseEntity<BaseItem> updateItem(
       @PathVariable Integer id, @RequestBody BaseItem updatedItem) {
     return baseItemRepository.findById(id)
@@ -115,7 +115,7 @@ public class BaseItemController {
    * @return a {@link ResponseEntity} with the all {@link BaseItem} objects saved in the database,
    *         status 200 if the operation is successful
    */
-  @GetMapping
+  @GetMapping("/getMenu")
   public ResponseEntity<List<BaseItem>> getMenu() {
     return ResponseEntity.ok(this.baseItemRepository.findAll());
   }
@@ -127,7 +127,7 @@ public class BaseItemController {
    * 
    * @return status code
    */
-  @DeleteMapping("/{id}")
+  @DeleteMapping("/deleteItem/{id}")
   public ResponseEntity<Void> deleteItem(@PathVariable Integer id) {
     if (baseItemRepository.existsById(id)) {
       baseItemRepository.deleteById(id);

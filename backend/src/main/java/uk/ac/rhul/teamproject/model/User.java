@@ -1,9 +1,11 @@
-
 package uk.ac.rhul.teamproject.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -11,12 +13,16 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 /**
- * User class.
+ * User class representing a user database record and additional functionality.
+ *
+ * @author Jim Marris, Jamie Cullen
  */
 @Entity
 @Table(name = "app_user")
@@ -33,8 +39,20 @@ public class User implements UserDetails {
   @Enumerated(EnumType.STRING)
   private Role role;
 
-  @OneToMany(mappedBy = "user")
+  @JsonManagedReference
+  @OneToMany(mappedBy = "user", fetch = FetchType.EAGER)
   private List<Token> tokens;
+
+  @ElementCollection(fetch = FetchType.EAGER)
+  @Enumerated(EnumType.STRING)
+  private Set<Allergen> allergies;
+
+  @ElementCollection(fetch = FetchType.EAGER)
+  @Enumerated(EnumType.STRING)
+  private Set<Dietary> dietary;
+
+  @ElementCollection(fetch = FetchType.EAGER)
+  private List<Integer> orders;
 
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -56,9 +74,13 @@ public class User implements UserDetails {
    * @param password password
    * @param role role
    * @param tokens tokens
+   * @param allergies allergies
+   * @param dietary dietary
+   * @param orders orders
    */
   public User(Integer id, String firstname, String lastname, String username, String password,
-      Role role, List<Token> tokens) {
+      Role role, List<Token> tokens, Set<Allergen> allergies, Set<Dietary> dietary,
+      List<Integer> orders) {
     super();
     this.id = id;
     this.firstname = firstname;
@@ -67,6 +89,9 @@ public class User implements UserDetails {
     this.password = password;
     this.role = role;
     this.tokens = tokens;
+    this.allergies = allergies;
+    this.dietary = dietary;
+    this.orders = orders;
   }
 
   /**
@@ -89,6 +114,9 @@ public class User implements UserDetails {
     private String password;
     private Role role;
     private List<Token> tokens = new ArrayList<>();
+    private Set<Allergen> allergies = new HashSet<>();
+    private Set<Dietary> dietary = new HashSet<>();
+    private List<Integer> orders = new ArrayList<>();
 
     /**
      * Builds id.
@@ -168,12 +196,46 @@ public class User implements UserDetails {
     }
 
     /**
+     * Builds allergies.
+     *
+     * @param allergies allergies
+     * @return Built allergies.
+     */
+    public Builder allergies(Set<Allergen> allergies) {
+      this.allergies = allergies;
+      return this;
+    }
+
+    /**
+     * Builds dietary.
+     *
+     * @param dietary dietary
+     * @return Built dietary.
+     */
+    public Builder dietary(Set<Dietary> dietary) {
+      this.dietary = dietary;
+      return this;
+    }
+
+    /**
+     * Builds orders.
+     *
+     * @param orders orders
+     * @return Built orders.
+     */
+    public Builder orders(List<Integer> orders) {
+      this.orders = orders;
+      return this;
+    }
+
+    /**
      * Built User.
      *
      * @return Built.
      */
     public User build() {
-      return new User(id, firstname, lastname, username, password, role, tokens);
+      return new User(id, firstname, lastname, username, password, role, tokens, allergies, dietary,
+          orders);
     }
   }
 
@@ -253,6 +315,58 @@ public class User implements UserDetails {
 
   public void setPassword(String password) {
     this.password = password;
+  }
+
+  public Set<Allergen> getAllergies() {
+    return allergies;
+  }
+
+  public void setAllergies(Set<Allergen> allergies) {
+    this.allergies = allergies;
+  }
+
+  public Set<Dietary> getDietary() {
+    return dietary;
+  }
+
+  public void setDietary(Set<Dietary> dietary) {
+    this.dietary = dietary;
+  }
+
+  public List<Integer> getOrders() {
+    return orders;
+  }
+
+  public void setOrders(List<Integer> orders) {
+    this.orders = orders;
+  }
+
+  public void addOrder(int orderId) {
+    this.orders.add(orderId);
+  }
+
+  public void removeOrder(int orderId) {
+    this.orders.remove(orderId);
+  }
+
+  public void addAllergy(Allergen allergy) {
+    this.allergies.add(allergy);
+  }
+
+  public void removeAllergy(Allergen allergy) {
+    this.allergies.remove(allergy);
+  }
+
+  public void addDietary(Dietary dietary) {
+    this.dietary.add(dietary);
+  }
+
+  public void removeDietary(Dietary dietary) {
+    this.dietary.remove(dietary);
+  }
+
+  public void clearOrders() {
+    this.orders.clear();
   }
 
 }

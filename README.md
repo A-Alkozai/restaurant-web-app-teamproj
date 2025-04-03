@@ -20,3 +20,10 @@ To run this project please follow the instructions below to run both the fronten
 1. `cd backend`
 
 2. `mvn spring-boot:run`
+
+## Notes
+### Swagger-ui
+Please note that the swagger-ui endpoint testing suite located at http://localhost:2800/swagger-ui.html does not work. This is because certain API calls require authentication which the testing suite does not take into consideration therefore many enpoints return status 403.
+
+### Attribution
+Please read ATTRIBUTION.txt located in frontend/public/images/ as it contains important information regarding the source of the images used in this project and contains the necessary information to conform to RHUL's policies.
