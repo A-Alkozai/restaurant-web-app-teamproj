@@ -16,9 +16,9 @@
                         <img class="review__star" src="/public/images/star.png">
                     </div>
                 </div>
-                <h4 class="review__title">Exceptional Dining Experience at The Restaurant!</h4>
+                <h4 class="review__title">Teddy says 5 stars!</h4>
                 <p class="review__description">
-                    From the moment I entered the restaurant, I was welcomed with warmth and exceptional hospitality. The ambiance was cozy yet sophisticated, making it the perfect spot for a special evening. I tried the Vegetarian Burrito with Chips & Salsa, and it was nothing short of incredible. It was perfectly seasoned, and the salsa was so spicy it practically made my tongue vibrate. I also tried the chef's signature dessert, a rich Flan that left me craving more. The staff was attentive and made sure my dining experience was perfect from start to finish. I would definitely recommend this restaurant to anyone looking for a high-quality meal in a comfortable, welcoming environment. Five stars all around!
+                    The restaurant was very nice hehe. I was welcomed with warmth and exceptional hospitality. The ambiance was cozy yet sophisticated, making it the perfect spot for a special evening with my beloved Teddy. I tried the Vegetarian Burrito with Chips & Salsa, and it was incredible. It was perfectly seasoned. The salsa was so spicy it made me spit fire kekeke. I also tried the chef's signature dessert which was the Flan. The staff was attentive and made sure my dining experience was perfect. I would definitely recommend this restaurant to anyone looking for a high-quality meal!
                 </p>
                 <p class="review__time">Reviewed 2 days ago</p>
                 <p class="review__helpful">45 people found this helpful</p>
@@ -40,9 +40,9 @@
                         <img class="review__star" src="/public/images/star.png">
                     </div>
                 </div>
-                <h4 class="review__title">Amazing Food and Great Atmosphere</h4>
+                <h4 class="review__title">Food was better than eating Jerry</h4>
                 <p class="review__description">
-                    I had an incredible dinner at this restaurant. The food was delicious and beauty presented, and the service was outstanding. I had the Tacos al Pastor, which was cooked to perfection. The flavors were bold, and the texture of the pork was exquisite. The staff was very attentive and ensured we had everything we needed. The ambiance of the restaurant added a lot to the overall experience as well, with soft lighting and modern decor. Definitely a 5-star experience!
+                    I had an incredible dinner at this restaurant. The food was delicious and beauty presented, and the service was outstanding. I had the Tacos al Pastor, which was cooked to perfection. The flavors were amazing - too bad Jerry didn't like it. The staff was very attentive and ensured we had everything we needed. Jerry tried all the deserts and he loved it! Can't wait until he fattens up more hehehe.
                 </p>
                 <p class="review__time">Reviewed 3 days ago</p>
                 <p class="review__helpful">50 people found this helpful</p>
@@ -65,7 +65,7 @@
                 </div>
                 <h4 class="review__title">A Wonderful Dining Experience</h4>
                 <p class="review__description">
-                    This was an incredible experience. The atmosphere was elegant but welcoming, and the staff made sure that we felt at home. The Enchiladas Verdes was absolutely amazing, with a variety of fresh, high-quality chicken and lovely cream. I highly recommend the Elote (Mexican Street Corn), which was perfectly charred and flavorful. The dessert, a squishy Tres Leches Cake, was to die for. The best part was the impeccable service. The waiters were friendly and knowledgeable, and they made great recommendations. I will definitely return for another amazing meal here!
+                    This was an incredible experience. The atmosphere was elegant and welcoming, and the staff made sure that we felt at home - back where I came from. The Enchiladas Verdes was absolutely amazing. I highly recommend the Elote (Mexican Street Corn), which was perfectly charred and flavorful. The dessert, a squishy Tres Leches Cake, was to die for, but I'm too strong to die. The best part was the impeccable service. The waiters were friendly and knowledgeable, and they made great recommendations in return for my autograph. I will definitely return for another amazing meal here!
                 </p>
                 <p class="review__time">Reviewed 1 week ago</p>
                 <p class="review__helpful">60 people found this helpful</p>
@@ -88,7 +88,7 @@
                 </div>
                 <h4 class="review__title">A Delightful Meal</h4>
                 <p class="review__description">
-                    We had an amazing time at this restaurant. The food was phenomenal, with generous portions and delicious flavors. I ordered the Carne Asada, which was cooked perfectly to my liking. The Mexican Rice and Refried Beans on the side were just as good, complementing the steak beauty. The desert selection was extensive, and the waiter’s recommendation was spot on. The restaurant’s environment was cozy, making it feel like a home away from home. I will be coming back for sure!
+                    I had an amazing time at this restaurant. The food was phenomenal, with generous portions and delicious flavors. I ordered the Carne Asada, which was cooked perfectly to my liking. The Mexican Rice and Refried Beans on the side were just as good, complementing the steak beauty. The desert selection was extensive, and the waiter’s recommendation was spot on. Can't wait to bring my new grandchild here!
                 </p>
                 <p class="review__time">Reviewed 2 days ago</p>
                 <p class="review__helpful">40 people found this helpful</p>
@@ -110,9 +110,9 @@
                         <img class="review__star" src="/public/images/star.png">
                     </div>
                 </div>
-                <h4 class="review__title">Highly Recommend This Place!</h4>
+                <h4 class="review__title">YUMMY YUMMY YUMMY</h4>
                 <p class="review__description">
-                    What a fantastic experience! The food was fresh, flavorful, and cooked to perfection. I had the Chilles Rellenos, and it was one of the best I’ve ever had. The sauce was light yet rich, with the perfect balance of spices. The atmosphere was cozy and intimate, making it a great place for a date night. The waitstaff were incredibly friendly and knowledgeable, making great recommendations. I left feeling very satisfied and already planning my next visit!
+                    MOREEEE! I WANT MORE FOOOOOOOOD! The meat was AMAZING! Everything was tasty! I heard from Sanji that he decided to become a cook here to learn the recipes. That would be great, then I can eat this everyday when I go back to the sea. When I become the King Of The Pirates, I will come and feast here once more!!!!!!
                 </p>
                 <p class="review__time">Reviewed 1 week ago</p>
                 <p class="review__helpful">55 people found this helpful</p>
