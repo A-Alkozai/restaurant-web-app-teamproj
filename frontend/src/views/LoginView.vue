@@ -100,7 +100,15 @@
 </template>
 
 <script>
+import { useRouter } from "vue-router";
+import axios from "@/utils/axios";
+
 export default {
+  setup() {
+    const router = useRouter();
+    return { router };
+  },
+  
   data() {
     return {
       email: "", // Stores user email input
@@ -127,15 +135,35 @@ export default {
     /**
      * Handles login form submission
      * - Stores email in localStorage if 'Remember Me' is checked
-     * - Currently shows alert (to be replaced with actual auth)
+     * - Authenticates with the server
+     * - Stores tokens and redirects on success
      */
-    login() {
+    async login() {
+      // Handle remember me functionality
       if (this.rememberMe) {
         localStorage.setItem('rememberedEmail', this.email);
       } else {
         localStorage.removeItem('rememberedEmail');
       }
-      alert("Login submitted!");
+      
+      // Authenticate with server
+      try {
+        const response = await axios.post(`/auth/authenticate`, {
+          username: this.email,
+          password: this.password,
+        });
+        
+        if (response.status === 200) {
+          localStorage.setItem("accessToken", response.data.access_token);
+          localStorage.setItem("refreshToken", response.data.refresh_token);
+          localStorage.setItem("userRole", response.data.userRole);
+          this.router.push("/");
+        }
+      } catch (error) {
+        console.log(error);
+        const errorMessage = error.response?.data?.message || "Invalid credentials";
+        alert(errorMessage);
+      }
     },
 
     /**
@@ -178,7 +206,7 @@ export default {
         this.strengthClass = "strong";
       }
     }
-  },
+  }
 };
 </script>
 
