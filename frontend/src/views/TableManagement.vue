@@ -18,12 +18,12 @@ const staffList = ref(["Unassigned", "John Doe", "Jane Smith", "Emily Johnson", 
 const isLoading = ref(false);
 const error = ref(null);
 
-const fetchTables = async () => {
+const fetchTables = async (table) => {
     try{
         isLoading.value = true;
         error.value = null;
 
-        const response = await axios.get ("/api/getTables");
+        const response = await axios.get ("/getTables");
 
         tables.value = response.data.map(table => ({
             id: table.id,
@@ -61,10 +61,11 @@ const showOrders = async (table) => {
         table.isLoadingOrders = false;
     }
 };
-
+/* Toggle Occupancy Function for table status */
 const toggleOccupancy = async (table) => {
     try {
-        await axios.post(`/updateTableOccupancy/${table.id}`, { isOccupied: !table.isOccupied });
+        /* New endpoint needs to be made in the Table Controller to update Occupied status of the table*/
+        await axios.post(`/updateTable/{tableid}`, { isOccupied: !table.isOccupied });
         table.isOccupied = !table.isOccupied;
     } catch(err) {
         console.error("Error updating occupancy:", err);
@@ -74,7 +75,7 @@ const toggleOccupancy = async (table) => {
 
 const fetchAlerts = async () => {
     try{
-        const response = await axios.get('api/alerts/getAlerts');
+        const response = await axios.get('alerts/getAlerts');
         alerts.value = response.data;
     } catch (err){
         error.value = "Failed to fetch alerts.";
@@ -135,7 +136,9 @@ onUnmounted (() =>{
                                 Not fetched
                             </div>
                         </td>
+                        
                         <td class="border p-4 flex justify-center space-x-2">
+                            
                             <button
                                 class="px-4 py-2 rounded text-white font-semibold transition hover:opacity-80"
                                 :class="table.isOccupied ? 'bg-red-600' : 'bg-green-600'"
