@@ -3,6 +3,7 @@ import HomeView from '@/views/HomeView.vue'
 import MenuView from '@/views/MenuView.vue'
 import CartView from '@/views/CartView.vue'
 import LoginView from '@/views/LoginView.vue'
+import TableManagement from '@/views/TableManagement.vue'
 import SignUpView from '@/views/SignUpView.vue'
 import MyOrdersView from '@/views/MyOrdersView.vue'
 import StaffView from '@/views/StaffView.vue'
@@ -34,6 +35,11 @@ const router = createRouter({
       path: '/signup',
       name: 'signup',
       component: SignUpView
+    },
+    {
+      path: '/table-management',
+      name: 'table-management',
+      component: TableManagement
     },
     {
       path: '/my-orders',
