@@ -14,11 +14,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import uk.ac.rhul.teamproject.model.Allergen;
 import uk.ac.rhul.teamproject.model.Dietary;
+import uk.ac.rhul.teamproject.model.Order;
 import uk.ac.rhul.teamproject.model.User;
+import uk.ac.rhul.teamproject.repository.OrderRepository;
 import uk.ac.rhul.teamproject.repository.UserRepository;
 import uk.ac.rhul.teamproject.service.JwtService;
-import uk.ac.rhul.teamproject.repository.OrderRepository;
-import uk.ac.rhul.teamproject.model.Order;
 
 /**
  * CustomerController implemeting user related endpoints.
@@ -34,7 +34,15 @@ public class CustomerController {
   private final JwtService jwtService;
   private final OrderRepository orderRepository;
 
-  public CustomerController(UserRepository userRepository, JwtService jwtService, OrderRepository orderRepository) {
+  /**
+   * Constructs a new CustomerController with repository and service classes from required objects.
+   *
+   * @param userRepository the repository class for users
+   * @param jwtService the service class for tokens
+   * @param orderRepository the repository class for orders
+   */
+  public CustomerController(UserRepository userRepository, JwtService jwtService,
+      OrderRepository orderRepository) {
     this.userRepository = userRepository;
     this.jwtService = jwtService;
     this.orderRepository = orderRepository;
