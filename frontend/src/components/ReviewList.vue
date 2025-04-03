@@ -7,7 +7,7 @@
             </div>
             <div class="review__content">
                 <div class="review__header">
-                    <h2 class="review__name">Mr Bean</h2>
+                    <h2 class="review__name">Ahad H.</h2>
                     <div class="review__stars">
                         <img class="review__star" src="/public/images/star.png">
                         <img class="review__star" src="/public/images/star.png">
@@ -16,12 +16,12 @@
                         <img class="review__star" src="/public/images/star.png">
                     </div>
                 </div>
-                <h4 class="review__title">Teddy says 5 stars!</h4>
+                <h4 class="review__title">I met my wife at this restaurant!</h4>
                 <p class="review__description">
-                    The restaurant was very nice hehe. I was welcomed with warmth and exceptional hospitality. The ambiance was cozy yet sophisticated, making it the perfect spot for a special evening with my beloved Teddy. I tried the Vegetarian Burrito with Chips & Salsa, and it was incredible. It was perfectly seasoned. The salsa was so spicy it made me spit fire kekeke. I also tried the chef's signature dessert which was the Flan. The staff was attentive and made sure my dining experience was perfect. I would definitely recommend this restaurant to anyone looking for a high-quality meal!
+                    I ended up meeting my future wife at this restaurant, the service was great, the food was delicious and the atmosphere amazing!
                 </p>
                 <p class="review__time">Reviewed 2 days ago</p>
-                <p class="review__helpful">45 people found this helpful</p>
+                <p class="review__helpful">3 people found this helpful</p>
             </div>
         </div>
 
@@ -31,7 +31,7 @@
             </div>
             <div class="review__content">
                 <div class="review__header">
-                    <h2 class="review__name">Tom & Jerry</h2>
+                    <h2 class="review__name">Bella Doe</h2>
                     <div class="review__stars">
                         <img class="review__star" src="/public/images/star.png">
                         <img class="review__star" src="/public/images/star.png">
@@ -40,82 +40,12 @@
                         <img class="review__star" src="/public/images/star.png">
                     </div>
                 </div>
-                <h4 class="review__title">Food was better than eating Jerry</h4>
+                <h4 class="review__title">Quality food and good service</h4>
                 <p class="review__description">
-                    I had an incredible dinner at this restaurant. The food was delicious and beauty presented, and the service was outstanding. I had the Tacos al Pastor, which was cooked to perfection. The flavors were amazing - too bad Jerry didn't like it. The staff was very attentive and ensured we had everything we needed. Jerry tried all the deserts and he loved it! Can't wait until he fattens up more hehehe.
+                    I had a good meal at this restaurant and would 100% recommend it to anyone who likes good mexican food. The Tamales were delicious!
                 </p>
-                <p class="review__time">Reviewed 3 days ago</p>
-                <p class="review__helpful">50 people found this helpful</p>
-            </div>
-        </div>
-
-        <div class="review">
-            <div>
-                <img class="review__profile-icon" src="/public/images/pfp.png"/>
-            </div>
-            <div class="review__content">
-                <div class="review__header">
-                    <h2 class="review__name">Super Man</h2>
-                    <div class="review__stars">
-                        <img class="review__star" src="/public/images/star.png">
-                        <img class="review__star" src="/public/images/star.png">
-                        <img class="review__star" src="/public/images/star.png">
-                        <img class="review__star" src="/public/images/star.png">
-                    </div>
-                </div>
-                <h4 class="review__title">A Wonderful Dining Experience</h4>
-                <p class="review__description">
-                    This was an incredible experience. The atmosphere was elegant and welcoming, and the staff made sure that we felt at home - back where I came from. The Enchiladas Verdes was absolutely amazing. I highly recommend the Elote (Mexican Street Corn), which was perfectly charred and flavorful. The dessert, a squishy Tres Leches Cake, was to die for, but I'm too strong to die. The best part was the impeccable service. The waiters were friendly and knowledgeable, and they made great recommendations in return for my autograph. I will definitely return for another amazing meal here!
-                </p>
-                <p class="review__time">Reviewed 1 week ago</p>
-                <p class="review__helpful">60 people found this helpful</p>
-            </div>
-        </div>
-
-        <div class="review">
-            <div>
-                <img class="review__profile-icon" src="/public/images/pfp.png"/>
-            </div>
-            <div class="review__content">
-                <div class="review__header">
-                    <h2 class="review__name">Grandpa Pig</h2>
-                    <div class="review__stars">
-                        <img class="review__star" src="/public/images/star.png">
-                        <img class="review__star" src="/public/images/star.png">
-                        <img class="review__star" src="/public/images/star.png">
-                        <img class="review__star" src="/public/images/star.png">
-                    </div>
-                </div>
-                <h4 class="review__title">A Delightful Meal</h4>
-                <p class="review__description">
-                    I had an amazing time at this restaurant. The food was phenomenal, with generous portions and delicious flavors. I ordered the Carne Asada, which was cooked perfectly to my liking. The Mexican Rice and Refried Beans on the side were just as good, complementing the steak beauty. The desert selection was extensive, and the waiter’s recommendation was spot on. Can't wait to bring my new grandchild here!
-                </p>
-                <p class="review__time">Reviewed 2 days ago</p>
-                <p class="review__helpful">40 people found this helpful</p>
-            </div>
-        </div>
-
-        <div class="review">
-            <div>
-                <img class="review__profile-icon" src="/public/images/pfp.png"/>
-            </div>
-            <div class="review__content">
-                <div class="review__header">
-                    <h2 class="review__name">Monkey D' Luffy</h2>
-                    <div class="review__stars">
-                        <img class="review__star" src="/public/images/star.png">
-                        <img class="review__star" src="/public/images/star.png">
-                        <img class="review__star" src="/public/images/star.png">
-                        <img class="review__star" src="/public/images/star.png">
-                        <img class="review__star" src="/public/images/star.png">
-                    </div>
-                </div>
-                <h4 class="review__title">YUMMY YUMMY YUMMY</h4>
-                <p class="review__description">
-                    MOREEEE! I WANT MORE FOOOOOOOOD! The meat was AMAZING! Everything was tasty! I heard from Sanji that he decided to become a cook here to learn the recipes. That would be great, then I can eat this everyday when I go back to the sea. When I become the King Of The Pirates, I will come and feast here once more!!!!!!
-                </p>
-                <p class="review__time">Reviewed 1 week ago</p>
-                <p class="review__helpful">55 people found this helpful</p>
+                <p class="review__time">Reviewed 24 days ago</p>
+                <p class="review__helpful">5 people found this helpful</p>
             </div>
         </div>
     </div>

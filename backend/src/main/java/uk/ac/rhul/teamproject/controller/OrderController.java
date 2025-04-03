@@ -2,7 +2,6 @@ package uk.ac.rhul.teamproject.controller;
 
 import java.util.List;
 import java.util.Map;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -165,19 +164,20 @@ public class OrderController {
    * @return The updated order or error message
    */
   @PutMapping("/updateStatus/{id}")
-  public ResponseEntity<?> updateStatus(@PathVariable Long id, @RequestBody Map<String, String> payload) {
-      String status = payload.get("status");
-      try {
-          OrderStatus orderStatus = OrderStatus.valueOf(status.toUpperCase());
+  public ResponseEntity<?> updateStatus(@PathVariable Long id,
+      @RequestBody Map<String, String> payload) {
+    String status = payload.get("status");
+    try {
+      OrderStatus orderStatus = OrderStatus.valueOf(status.toUpperCase());
 
-          return orderRepository.findById(id).map(existingOrder -> {
-              existingOrder.setOrderStatus(orderStatus);
-              Order updatedOrder = orderRepository.save(existingOrder);
-              return ResponseEntity.ok(updatedOrder);
-          }).orElse(ResponseEntity.notFound().build());
-      } catch (IllegalArgumentException e) {
-          return ResponseEntity.badRequest().body("Invalid order status: " + status);
-      }
+      return orderRepository.findById(id).map(existingOrder -> {
+        existingOrder.setOrderStatus(orderStatus);
+        Order updatedOrder = orderRepository.save(existingOrder);
+        return ResponseEntity.ok(updatedOrder);
+      }).orElse(ResponseEntity.notFound().build());
+    } catch (IllegalArgumentException e) {
+      return ResponseEntity.badRequest().body("Invalid order status: " + status);
+    }
   }
 
   /**
