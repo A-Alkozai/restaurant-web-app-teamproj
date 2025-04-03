@@ -1,13 +1,33 @@
 <template>
     <div class="alert-table-container">
-      <button 
-        @click="alertTable" 
-        :disabled="status !== 'idle'"
-        class="alert-table-button"
-        :class="buttonStateClass"
-      >
-        {{ buttonText }}
-      </button>
+      <div class="message-input-container">
+        <label for="alertMessage" class="message-label">Alert Message:</label>
+        <textarea 
+          id="alertMessage"
+          v-model="alertMessage"
+          placeholder="Enter your message here..."
+          class="message-input"
+          rows="3"
+        ></textarea>
+      </div>
+      
+      <div class="button-container">
+        <button 
+          @click="alertTable" 
+          :disabled="status !== 'idle' || !alertMessage.trim()"
+          class="alert-table-button"
+          :class="buttonStateClass"
+        >
+          <span v-if="status === 'pending'">Sending...</span>
+          <span v-else>Send Alert</span>
+        </button>
+        <button 
+          @click="cancelAlert"
+          class="cancel-button"
+        >
+          Cancel
+        </button>
+      </div>
       <p v-if="error" class="error-text">{{ error }}</p>
       <p v-if="status !== 'idle'" class="status-text">{{ statusText }}</p>
     </div>
@@ -26,10 +46,14 @@
         required: true
       }
     },
-    setup(props) {
+    emits: ['cancel'],
+    setup(props, { emit }) {
       const router = useRouter()
-      const status = ref('idle') // idle, pending, acknowledged, completed
+      const status = ref('idle')
       const error = ref(null)
+      const alertMessage = ref('')
+      const isLoading = ref(false)
+      const success = ref(false)
   
       const buttonStateClass = computed(() => ({
         'is-pending': status.value === 'pending',
@@ -56,6 +80,11 @@
       })
   
       const alertTable = async () => {
+        if (!alertMessage.value.trim()) {
+          error.value = "Please enter a message."
+          return
+        }
+        
         error.value = null
         
         // Check if user is logged in
@@ -65,15 +94,25 @@
         }
   
         try {
+          isLoading.value = true
           status.value = 'pending'
-          await axios.post('/api/alerts/waiter', {
+          await axios.post('/alerts/waiter', {
             tableNumber: props.tableNumber,
-            message: 'Waiter needs to notify table'
+            message: alertMessage.value
           })
+          success.value = true
+          alertMessage.value = ''
         } catch (err) {
-        error.value = 'Failed to alert table. Please try again.'
-        status.value = 'idle'
+          console.error('Error calling waiter:', err)
+          error.value = 'Failed to send alert. Please try again.'
+          status.value = 'idle'
+        } finally {
+          isLoading.value = false
         }
+      }
+  
+      const cancelAlert = () => {
+        emit('cancel')
       }
   
       return {
@@ -82,7 +121,11 @@
         buttonStateClass,
         buttonText,
         statusText,
-        alertTable
+        alertTable,
+        alertMessage,
+        isLoading,
+        success,
+        cancelAlert
       }
     }
   }
@@ -96,6 +139,39 @@
     gap: 1rem;
   }
   
+  .message-input-container {
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .message-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #4b5563;
+  }
+  
+  .message-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    resize: vertical;
+  }
+  
+  .message-input:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+  }
+  
+  .button-container {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  
   .alert-table-button {
     padding: 1rem 2rem;
     border-radius: 8px;
@@ -103,6 +179,22 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
+  }
+  
+  .cancel-button {
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #d1d5db;
+  }
+  
+  .cancel-button:hover {
+    background-color: #e5e7eb;
   }
   
   .alert-table-button:disabled {

@@ -62,17 +62,10 @@ const showOrders = async (table) => {
     }
 };
 /* Toggle Occupancy Function for table status */
-const toggleOccupancy = async (table) => {
-    try {
-        /* New endpoint needs to be made in the Table Controller to update Occupied status of the table*/
-        await axios.post(`/updateTable/{tableid}`, { isOccupied: !table.isOccupied });
-        table.isOccupied = !table.isOccupied;
-    } catch(err) {
-        console.error("Error updating occupancy:", err);
-        error.value = "Failed to update table occupancy";
-    }
+const toggleOccupancy = (table) => {
+    table.occupied = !table.occupied;
 };
-/* Fetch alerts function here - fails to fetch from endpoint*/
+
 const fetchAlerts = async () => {
     try{
         const response = await axios.get('alerts/getAlerts');
@@ -93,8 +86,47 @@ onMounted(() => {
 });
 
 onUnmounted (() =>{
-    clearInterval(intervalId); //Cleanup for when component is unmounted
+    clearInterval(intervalId);
 })
+
+const resetTableSelection = () => {
+    showTableInput.value = true;
+    tableNumber.value = '';
+};
+
+const formatTime = (timestamp) => {
+  if (!timestamp) return 'Unknown time';
+  
+  const date = new Date(timestamp);
+  
+  if (isNaN(date.getTime())) return 'Invalid date';
+  
+  return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')} - ${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getFullYear()}`;
+};
+
+const dismissAlert = async (alertId) => {
+    try {
+        console.log("Attempting to delete alert with ID:", alertId);
+        
+        const alert = alerts.value.find(a => a.id === alertId);
+        if (alert) {
+            alert.isProcessing = true;
+        }
+        
+        await axios.delete(`/alerts/delete/${alertId}`);
+        
+        alerts.value = alerts.value.filter(a => a.id !== alertId);
+    } catch (err) {
+        console.error("Error dismissing alert:", err);
+        console.error("Error details:", err.response?.data || err.message);
+        error.value = "Failed to dismiss alert";
+        
+        const alert = alerts.value.find(a => a.id === alertId);
+        if (alert) {
+            alert.isProcessing = false;
+        }
+    }
+};
 </script>
 
 <template>
@@ -104,25 +136,23 @@ onUnmounted (() =>{
             <table class="w-full border-collapse">
                 <thead class="bg-green-600 text-white text-lg">
                     <tr>
-                        <th class="border p-4">Table ID</th>
-                    <th class="border p-4">Seats</th>
-                    <th class="border p-4">User ID</th>
-                    <th class="border p-4">Occupied</th>
-                    <th class="border p-4">Order IDs</th>
-                    <th class="border p-4 text-center">Actions</th>
+                        <th class="p-4 text-left">Table Number</th>
+                        <th class="p-4 text-left">Seats</th>
+                        <th class="p-4 text-left">Occupied</th>
+                        <th class="p-4 text-left">Order Numbers</th>
+                        <th class="p-4 text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="text-gray-700">
-                    <tr v-for="table in tables" :key="table.id" class="hover:bg-gray-100 transition">
-                        <td class="border p-4 text-center">{{ table.id }}</td>
-                        <td class="border p-4 text-center">{{ table.seats }}</td>
-                        <td class="border p-4 text-center">{{ table.userId || 'N/A' }}</td>
-                        <td class="border p-4 text-center">
+                    <tr v-for="table in tables" :key="table.id" class="hover:bg-gray-50 border-b border-gray-200">
+                        <td class="p-4">{{ table.id }}</td>
+                        <td class="p-4">{{ table.seats }}</td>
+                        <td class="p-4">
                             <span 
-                                class="px-3 py-1 rounded text-white text-sm font-semibold"
+                                class="px-3 py-1 rounded-full text-white text-sm font-medium"
                                 :class="table.occupied ? 'bg-red-500' : 'bg-green-500'"
                             >
-                            {{ table.occupied ? "Occupied" : "Available" }}
+                                {{ table.occupied ? "Occupied" : "Available" }}
                             </span>
                         </td>
                         <td class="border p-4 text-center">
@@ -136,26 +166,27 @@ onUnmounted (() =>{
                                 Not fetched
                             </div>
                         </td>
-                        
-                        <!-- Toggle Occupancy Button Here-->
-                        <td class="border p-4 flex justify-center space-x-2">
-                            
-                            <button
-                                class="px-4 py-2 rounded text-white font-semibold transition hover:opacity-80"
-                                :class="table.isOccupied ? 'bg-red-600' : 'bg-green-600'"
-                                @click="toggleOccupancy(table)"
-                            >
-                            {{ table.occupied ? "Free" : "Occupy" }}
-                            </button>
+                        <td class="p-4">
+                            <div class="flex justify-center space-x-3">
+                                <button
+                                    class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2"
+                                    :class="table.occupied ? 
+                                        'bg-red-100 text-red-700 hover:bg-red-200 focus:ring-red-500' : 
+                                        'bg-green-100 text-green-700 hover:bg-green-200 focus:ring-green-500'"
+                                    @click="toggleOccupancy(table)"
+                                >
+                                    {{ table.occupied ? "Free" : "Occupy" }}
+                                </button>
 
-                            <button
-                                class="px-4 py-2 bg-blue-600 text-white rounded font-semibold transition hover:opacity-80"
-                                @click="showOrders(table)"
-                                :disabled="table.isLoadingOrders"
-                            >
-                                <span v-if="table.isLoadingOrders">Loading...</span>
-                                <span v-else>Refresh Orders</span>
-                            </button>
+                                <button
+                                    class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium shadow-sm bg-blue-100 text-blue-700 hover:bg-blue-200 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                                    @click="showOrders(table)"
+                                    :disabled="table.isLoadingOrders"
+                                >
+                                    <span v-if="table.isLoadingOrders">Loading...</span>
+                                    <span v-else>Refresh Orders</span>
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 </tbody>
@@ -163,15 +194,43 @@ onUnmounted (() =>{
         </div>
     </div>
     <!-- Alert List here-->
-    <div>
-        <h2> Alerts </h2>
-        <div v-if="isLoading">Loading alerts...</div>
-        <div v-else-if="error"> {{ error }}</div>
-        <ul v-else>
-            <li v-for="(alert,index) in alerts" :key="index">
-                <strong> Table {{ alert.tableNumber }}</strong>: {{ alert.description }} 
-            </li>
-        </ul>
+    <div class="alerts-section p-6 bg-white shadow-md rounded-lg mt-6">
+        <h2 class="text-xl font-bold mb-4 text-gray-800">Alerts</h2>
+        <div v-if="isLoading" class="text-gray-500">Loading alerts...</div>
+        <div v-else-if="error" class="text-red-500">{{ error }}</div>
+        <div v-else-if="alerts.length === 0" class="text-gray-500 italic">
+            No alerts at this time.
+        </div>
+        <div v-else class="alerts-grid">
+            <div 
+                v-for="(alert, index) in alerts" 
+                :key="index" 
+                class="alert-card"
+                :class="{'alert-customer': alert.source === 'CUSTOMER', 'alert-waiter': alert.source === 'WAITER', 'alert-system': alert.source === 'SYSTEM'}"
+            >
+                <div class="alert-header">
+                    <span class="table-number">Table {{ alert.tableNumber }}</span>
+                    <span class="alert-status" :class="'status-' + alert.status.toLowerCase()">{{ alert.status }}</span>
+                </div>
+                <div class="alert-body">
+                    {{ alert.description }}
+                </div>
+                <div class="alert-footer">
+                    <span class="alert-time">{{ formatTime(alert.createdAt) }}</span>
+                    <span class="alert-source">{{ alert.source }}</span>
+                </div>
+                <div class="alert-actions">
+                    <button 
+                        @click="dismissAlert(alert.id)" 
+                        class="dismiss-button"
+                        :disabled="isLoading || alert.isProcessing"
+                    >
+                        <span v-if="alert.isProcessing">Processing...</span>
+                        <span v-else>Dismiss</span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!--Alert Table Button Here-->
@@ -195,11 +254,12 @@ onUnmounted (() =>{
             </div>
             <div v-else>
                 <p class="table-display">Table {{ tableNumber }}</p>
-                <!-- Use the new AlertTableButton component here -->
-                <AlertTableButton :tableNumber="parseInt(tableNumber)" />
+                <AlertTableButton 
+                    :tableNumber="parseInt(tableNumber)" 
+                    @cancel="resetTableSelection" 
+                />
             </div>
         </div>
-        <!-- Error alert if fetch fails -->
         <div v-if="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
             {{ error }}
         </div>
@@ -235,6 +295,159 @@ th {
 }
 p {
   text-align: center;
+}
+
+/* Alert grid styling */
+.alerts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.alert-card {
+  flex: 0 0 calc(25% - 1rem);
+  min-width: 250px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.alert-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Alert card styling */
+.alert-customer {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+}
+
+.alert-waiter {
+  background-color: #d1e7dd;
+  border-left: 4px solid #198754;
+}
+
+.alert-system {
+  background-color: #cfe2ff;
+  border-left: 4px solid #0d6efd;
+}
+
+.alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.table-number {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.alert-status {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.status-in_progress {
+  background-color: #0dcaf0;
+  color: #000;
+}
+
+.status-completed {
+  background-color: #198754;
+  color: #fff;
+}
+
+.status-cancelled {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.alert-body {
+  flex-grow: 1;
+  margin: 0.5rem 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.alert-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #6c757d;
+  margin-top: 0.5rem;
+}
+
+.alert-time {
+  font-style: italic;
+}
+
+.alert-source {
+  text-transform: lowercase;
+}
+
+.alert-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.dismiss-button {
+    padding: 0.5rem 1rem;
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.dismiss-button:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+.dismiss-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+button:focus {
+    outline: none;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 </style>
 
