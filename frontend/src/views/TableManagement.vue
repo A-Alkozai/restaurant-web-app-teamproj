@@ -29,7 +29,8 @@ const fetchTables = async (table) => {
             id: table.id,
             seats: table.seats,
             occupied: table.isOccupied,
-            orderIdsText: "Not fetched"
+            orderIdsText: "Not fetched",
+            waiter: "Unassigned"
         }));
     }catch (err) {
         console.error ("Error fetching tables:", err);
@@ -140,6 +141,7 @@ const dismissAlert = async (alertId) => {
                         <th class="p-4 text-left">Seats</th>
                         <th class="p-4 text-left">Occupied</th>
                         <th class="p-4 text-left">Order Numbers</th>
+                        <th class="p-4 text-left">Waiter</th>
                         <th class="p-4 text-center">Actions</th>
                     </tr>
                 </thead>
@@ -165,6 +167,16 @@ const dismissAlert = async (alertId) => {
                             <div v-else class="text-gray-400 italic">
                                 Not fetched
                             </div>
+                        </td>
+                        <td class="p-4">
+                            <select 
+                                v-model="table.waiter" 
+                                class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                            >
+                                <option v-for="waiter in staffList" :key="waiter" :value="waiter">
+                                    {{ waiter }}
+                                </option>
+                            </select>
                         </td>
                         <td class="p-4">
                             <div class="flex justify-center space-x-3">
