@@ -9,6 +9,8 @@ const props = defineProps({
   }
 });
 const menu = ref([]);
+const showMessage = ref(false);
+const message = ref('');
 let selectedItemId = "";
 
 function setStatusClass(status) {
@@ -140,7 +142,9 @@ const updateStatus = async (order, status, verify = true) => {
     try {
       await axios.put(`order/updateStatus/${order.id}`, { status: order.orderStatus });
       if (verify) {
-        alert("Order status updated successfully.");
+        message.value = "Order status updated successfully.";
+        showMessage.value = true;
+        setTimeout(() => showMessage.value = false, 2000);
       }
     } catch (error) {
       console.error("Error updating order status:", error);
@@ -156,6 +160,7 @@ onMounted(() => {
 
 <template>
   <div>
+    <p v-if="showMessage" class="cart-message">{{ message }}</p>
 
     <!-- Key Table -->
     <div class="key">
@@ -495,5 +500,20 @@ onMounted(() => {
 
 .item__icon {
   width: 1rem;
+}
+
+.cart-message {
+  position: fixed;
+  inset: 0px;
+  height: 3rem;
+  width: fit-content;
+  margin: auto;
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 10px;
+  text-align: center;
+  border-radius: 5px;
+  z-index: 2;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
 }
 </style>

@@ -11,6 +11,9 @@ let confirmPassword = "";
 let showPassword = ref(false);
 const router = useRouter();
 
+const showMessage = ref(false);
+const message = ref('');
+
 // Password strength related refs
 const strengthPercentage = ref(0);
 const strengthText = ref("");
@@ -72,8 +75,14 @@ const signUp = async () => {
       role: "CUSTOMER", // Default role for signup
     });
     if (response.status === 200) {
-      alert("Account Registered Successfully.");
-      router.push("/login");
+      message.value = "Account Registered Successfully!";
+      showMessage.value = true;
+      
+      // Hide message and redirect after delay
+      setTimeout(() => {
+        showMessage.value = false;
+        router.push("/login");
+      }, 1000);
     }
   } catch (error) {
     console.log(error);
@@ -85,6 +94,7 @@ const signUp = async () => {
 </script>
 
 <template>
+  <p v-if="showMessage" class="cart-message">{{ message }}</p>
   <div class="signup-container">
     <div class="signup-card">
       <h2>Sign Up</h2>
@@ -292,5 +302,20 @@ const signUp = async () => {
   color: #666;
   text-align: right;
   margin-top: 3px;
+}
+
+.cart-message {
+  position: fixed;
+  inset: 0px;
+  height: 3rem;
+  width: fit-content;
+  margin: auto;
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 10px;
+  text-align: center;
+  border-radius: 5px;
+  z-index: 2;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
 }
 </style>

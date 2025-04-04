@@ -225,8 +225,10 @@ INSERT INTO dietary (baseitem_id, dietary) VALUES
 (15, 'VEGETARIAN'),
 (16, 'HALAL');
 
+-- Demo staff and admin accounts
 INSERT INTO app_user (firstname, lastname, username, password, role) VALUES
-('John', 'Smith', 'admin@gmail.com', '$2a$10$aXEBY6zOQPj/8SXQyHlTQOkqH3s/hrp9xLTFB38G0kaR2hI/FGY5.', 'ADMIN');
+('John', 'Smith', 'admin@oaxaca.com', '$2a$10$aXEBY6zOQPj/8SXQyHlTQOkqH3s/hrp9xLTFB38G0kaR2hI/FGY5.', 'ADMIN'),
+('Sarah', 'Johnson', 'staff@oaxaca.com', '$2a$10$aXEBY6zOQPj/8SXQyHlTQOkqH3s/hrp9xLTFB38G0kaR2hI/FGY5.', 'STAFF');
 
 -- Insert customer relationships
 INSERT INTO customer (id, table_id, name) VALUES

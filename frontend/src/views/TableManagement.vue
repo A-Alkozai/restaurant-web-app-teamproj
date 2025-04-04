@@ -46,7 +46,7 @@ const showOrders = async (table) => {
         table.isLoadingOrders = true;
         
         const tableId = table.id;
-        const response = await axios.get(`/getOrdersByTable/${tableId}`);
+        const response = await axios.get(`/order/getOrdersByTable/${tableId}`);
         
         table.orders = response.data;
         table.orderIdsText = table.orders.length > 0 

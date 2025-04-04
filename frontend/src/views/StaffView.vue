@@ -8,11 +8,29 @@
 
   const orders = ref([]);
   const section = ref('order');
+  const showMessage = ref(false);
+  const message = ref('');
+  const orderNumber = ref('');
 
-  function notifyWaiters() {
-    if (!isNaN(orderId)) {
-      alert(`Waiters notified for order number: ${orderId}`);
-      orderId = "";
+  async function notifyWaiters() {
+    if (!isNaN(orderNumber.value)) {
+      try {
+        const order = orders.value.find(order => order.id === parseInt(orderNumber.value));
+        const response = await axios.post('alerts/waiter', {
+          tableNumber: order.tableId,
+          message: `Order Ready to Serve #${orderNumber.value}`
+        });
+        
+        message.value = `Waiters notified for Order #${orderNumber.value}`;
+        showMessage.value = true;
+        orderNumber.value = "";
+        setTimeout(() => {
+          showMessage.value = false;
+        }, 2000);
+      } catch (error) {
+        console.error('Error details:', error);
+        alert("Failed to notify waiters.");
+      }
     } else {
       alert("Please enter a valid order number.");
     }
@@ -39,7 +57,7 @@
 
     <!-- Notify Waiters Section -->
     <div class="notify__waiter">
-      <input v-model="orderId" type="text" placeholder="Order ID" />
+      <input v-model="orderNumber" type="text" placeholder="Order #" />
       <button @click="notifyWaiters">Notify Waiters</button>
     </div>
 
@@ -61,6 +79,7 @@
       <AdminMenu></AdminMenu>
     </div>
     
+    <p v-if="showMessage" class="cart-message">{{ message }}</p>
   </div>
 </template>
 
@@ -111,5 +130,20 @@
       max-width: 90px;
       text-align: center;
     }
+  }
+
+  .cart-message {
+    position: fixed;
+    inset: 0px;
+    height: 3rem;
+    width: fit-content;
+    margin: auto;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 10px;
+    text-align: center;
+    border-radius: 5px;
+    z-index: 2;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
   }
 </style>
