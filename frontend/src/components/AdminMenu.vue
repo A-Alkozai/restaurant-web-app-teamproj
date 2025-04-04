@@ -21,6 +21,8 @@ const menuItems = ref([]);
 const allergens = ref([]);
 const categories = ref([]);
 const dietary = ref([]);
+const showMessage = ref(false);
+const message = ref('');
 
 const validatePriceChange = (newPrice, productionCost) => {
   return newPrice > productionCost * 1.4
@@ -76,9 +78,11 @@ const addItem = async () => {
   if (confirm("Are you sure that you want to add this item?") == true) {
     try {
       await axios.post(`menu/addItem`, menuItem.value);
-      fetchMenuItems(); // Refresh menu
-      resetForm(); // Clear input fields
-      alert("Menu item added to menu successfully.");
+      fetchMenuItems();
+      resetForm();
+      message.value = "Menu item added to menu successfully.";
+      showMessage.value = true;
+      setTimeout(() => showMessage.value = false, 2000);
     } catch (error) {
       console.error("Error adding item:", error);
       alert("Failed to add item to menu.");
@@ -102,9 +106,11 @@ const updateItem = async () => {
   if (confirm("Are you sure that you want to update this item?") == true) {
     try {
       await axios.put(`menu/updateItem/${menuItem.value.id}`, menuItem.value);
-      fetchMenuItems(); // Refresh menu
-      resetForm(); // Clear input fields
-      alert("Menu item updated successfully!");
+      fetchMenuItems();
+      resetForm();
+      message.value = "Menu item updated successfully!";
+      showMessage.value = true;
+      setTimeout(() => showMessage.value = false, 2000);
     } catch (error) {
       console.error("Error updating menu item:", error);
       alert("Failed to update menu item.");
@@ -117,8 +123,10 @@ const deleteItem = async (id) => {
   if (confirm("Are you sure that you want to delete this item?") == true) {
     try {
       await axios.delete(`menu/deleteItem/${id}`);
-      fetchMenuItems(); // Refresh menu
-      alert("Menu item removed from menu successfully.");
+      fetchMenuItems();
+      message.value = "Menu item removed from menu successfully.";
+      showMessage.value = true;
+      setTimeout(() => showMessage.value = false, 2000);
     } catch (error) {
       console.error("Error deleting item:", error);
       alert("Failed to delete item from menu.");
@@ -273,6 +281,7 @@ onMounted(() => {
       </div>
     </div>
   </div>
+  <p v-if="showMessage" class="cart-message">{{ message }}</p>
 </template>
 
 <style scoped>
@@ -362,5 +371,20 @@ button:hover {
   width: 100%;
   height: 200px;
   object-fit: cover;
+}
+
+.cart-message {
+  position: fixed;
+  inset: 0px;
+  height: 3rem;
+  width: fit-content;
+  margin: auto;
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 10px;
+  text-align: center;
+  border-radius: 5px;
+  z-index: 2;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
 }
 </style>

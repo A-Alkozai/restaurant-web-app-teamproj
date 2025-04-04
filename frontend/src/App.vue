@@ -44,9 +44,9 @@ watch(
         <RouterLink to="/menu" class="nav-link">Menu</RouterLink>
         <RouterLink to="/cart" class="nav-link">Cart</RouterLink>
         <template v-if="isLoggedIn">
-          <RouterLink to="/table-management" class="nav-link">Tables</RouterLink>
           <RouterLink v-if="userRole === 'CUSTOMER'" to="/my-orders" class="nav-link">My Orders</RouterLink>
-          <RouterLink v-if="userRole === 'ADMIN'" to="/staff-page" class="nav-link">Staff Page</RouterLink>
+          <RouterLink v-if="userRole === 'STAFF'" to="/staff-page" class="nav-link">Staff Page</RouterLink>
+          <RouterLink v-if="userRole === 'STAFF'" to="/table-management" class="nav-link">Tables</RouterLink>
           <button @click="logout" class="nav-link logout-btn">Logout</button>
         </template>
         <template v-else>
