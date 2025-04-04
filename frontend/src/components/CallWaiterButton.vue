@@ -16,7 +16,6 @@
   <script>
   import { ref, computed } from 'vue'
   import { useRouter } from 'vue-router'
-  import { useWaiterStore } from '@/stores/waiter'
   import axios from '@/utils/axios';
   
   export default {
@@ -29,7 +28,6 @@
     },
     setup(props) {
       const router = useRouter()
-      const waiterStore = useWaiterStore()
       const status = ref('idle') // idle, pending, acknowledged, completed
       const error = ref(null)
   
