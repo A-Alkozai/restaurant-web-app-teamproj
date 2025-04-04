@@ -22,8 +22,12 @@ To run this project please follow the instructions below to run both the fronten
 2. `mvn spring-boot:run`
 
 ## Notes
-### Swagger-ui
-Please note that the swagger-ui endpoint testing suite located at http://localhost:2800/swagger-ui.html does not work. This is because certain API calls require authentication which the testing suite does not take into consideration therefore many enpoints return status 403.
+### Default Credentials
+If you would like to access staff pages and functionality, you must be logged in as a user with the STAFF role. An example account is provided here:
+`staff@oaxaca.com`
+`AdminPass1!`
+
+To access customer functionality such as placing orders, please register an account using the Sign Up page and then Login. You must follow the data structure specified on the login page such as reasonable length name, valid email, secure password.
 
 ### Attribution
 Please read ATTRIBUTION.txt located in frontend/public/images/ as it contains important information regarding the source of the images used in this project and contains the necessary information to conform to RHUL's policies.
