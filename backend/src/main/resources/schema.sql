@@ -64,14 +64,6 @@ CREATE TABLE dietary(
   CHECK (dietary IN ('HALAL', 'VEGAN', 'VEGETARIAN', 'GLUTENFREE'))
 );
 
-CREATE TABLE customer (
-    id INT PRIMARY KEY,
-    table_id INT,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(100),
-    phone VARCHAR(20)
-);
-
 CREATE TABLE user_allergies (
     user_id INT,
     allergies VARCHAR(30),
@@ -229,15 +221,6 @@ INSERT INTO dietary (baseitem_id, dietary) VALUES
 INSERT INTO app_user (firstname, lastname, username, password, role) VALUES
 ('John', 'Smith', 'admin@oaxaca.com', '$2a$10$aXEBY6zOQPj/8SXQyHlTQOkqH3s/hrp9xLTFB38G0kaR2hI/FGY5.', 'ADMIN'),
 ('Sarah', 'Johnson', 'staff@oaxaca.com', '$2a$10$aXEBY6zOQPj/8SXQyHlTQOkqH3s/hrp9xLTFB38G0kaR2hI/FGY5.', 'STAFF');
-
--- Insert customer relationships
-INSERT INTO customer (id, table_id, name) VALUES
-(1, 5, 'Ahad'),
-(2, 3, 'Alex'),
-(3, 2, 'Jim'),
-(4, 1, 'Jack'),
-(5, 6, 'Jamie'),
-(6, 4, 'Hamza');
 
 -- Insert order relationships
 INSERT INTO orders (user_id, table_id, order_timestamp, order_status) VALUES
