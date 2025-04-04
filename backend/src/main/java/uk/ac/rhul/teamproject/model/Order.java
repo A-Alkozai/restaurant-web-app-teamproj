@@ -51,7 +51,7 @@ public class Order {
   public Order() {
     this.userId = -1;
     this.tableId = -1;
-    this.orderTimestamp = System.currentTimeMillis();
+    this.orderTimestamp = System.currentTimeMillis() / 1000;
   }
 
   /**
@@ -68,7 +68,7 @@ public class Order {
     this.tableId = tableId;
     this.orderItems = orderItems;
     this.orderStatus = OrderStatus.CONFIRMED;
-    this.orderTimestamp = System.currentTimeMillis();
+    this.orderTimestamp = System.currentTimeMillis() / 1000;
   }
 
   /**
