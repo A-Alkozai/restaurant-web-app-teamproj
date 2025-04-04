@@ -2,10 +2,8 @@
   import { ref, onMounted } from "vue";
   import axios from "@/utils/axios";
   import OrderList from "../components/OrderList.vue";
-  import orderHistory from "../components/OrderHistory.vue";
-
   import AdminMenu from "../components/AdminMenu.vue";
-import OrderHistory from "../components/OrderHistory.vue";
+  import OrderHistory from "../components/OrderHistory.vue";
 
 
   const orders = ref([]);
@@ -38,16 +36,6 @@ import OrderHistory from "../components/OrderHistory.vue";
 <template>
   <div class="staff">
     <h1>Staff Page</h1>
-
-    <!-- Role Selector -->
-    <div class="roles">
-      <p>Role:</p>
-      <select>
-        <option value="admin">Admin</option>
-        <option value="kitchen">Kitchen</option>
-        <option value="waiter">Waiter</option>
-      </select>
-    </div>
 
     <!-- Notify Waiters Section -->
     <div class="notify__waiter">
@@ -98,23 +86,8 @@ import OrderHistory from "../components/OrderHistory.vue";
     color: var(--secondary);
   }
 
-
-
-  .roles {
-    display: flex;
-    justify-content: center;
-    margin-block: 1rem;
-    font-size: 1.2rem;
-    column-gap: 0.4rem;
-
-    select {
-      font-size: 1rem;
-      border: 1px solid rgb(0, 0, 0, 0.4);
-    }
-  }
-
   .notify__waiter {
-    margin-bottom: 20px;
+    margin-block: 20px;
 
     button {
       font-size: 1rem;
